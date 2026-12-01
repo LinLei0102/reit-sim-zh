@@ -6,7 +6,7 @@
   <title>REIT SIM 2.0: run a real estate company for 15 years</title>
   <meta name="description" content="A free browser game. You are CEO of a listed real estate company: borrow, buy buildings, pay a rising dividend, keep a moody board on your side, and survive a financial crisis. 15 years, many endings. Desktop.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="REIT SIM 2.0: run a real estate company for 15 years">
+  <meta property="og:title" content="REIT 大亨 2.0：用 15 年经营一家上市地产公司">
   <meta property="og:description" content="Free browser game. Borrow, buy buildings, keep a moody board on your side, survive a financial crisis. 15 years, many endings.">
   <meta property="og:url" content="https://albanacht.github.io/reit-game-2/">
   <meta property="og:image" content="https://albanacht.github.io/reit-game-2/assets/preview.jpg">
@@ -618,6 +618,8 @@
 <div id="toast-container"></div>
 
 <!-- SCRIPTS -->
+<script src="js/i18n-zh.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/properties_master.js"></script>
 <script src="js/tenants_master.js"></script>
 <script src="js/state.js"></script>
@@ -695,7 +697,7 @@
     if (name === "map") { if (ib.parentNode !== rail) rail.appendChild(ib); dr.classList.add("hidden"); document.body.classList.remove("ib-open"); }
     else { var box = dr.querySelector(".ibd-box"); if (ib.parentNode !== box) box.appendChild(ib); dr.classList.remove("hidden"); }
     var n = document.querySelector('.tb-tab[data-view="map"] .tb-badge');
-    var h = document.getElementById("ibd-handle"); if (h) h.innerHTML = "Inbox" + (n ? " <b>" + n.textContent + "</b>" : "");
+    var h = document.getElementById("ibd-handle"); if (h) h.innerHTML = __LS("Inbox") + (n ? " <b>" + n.textContent + "</b>" : "");
   }
   document.addEventListener("click", function (e) {
     var h = e.target.closest && e.target.closest("#ibd-handle"); if (!h) return;

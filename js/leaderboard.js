@@ -33,8 +33,8 @@ window.Leaderboard = (() => {
   // ----------------------------------------------------------
   // CONFIG
   // ----------------------------------------------------------
-  const BIN_ID  = "6a1940b2ddf5aa59f7732d46";
-  const API_KEY = "$2a$10$nav59ju0KVTvhg9N/NoXout8zV7VXoORRnSbSH7ur7uwW5D7M7Ycq";
+  const BIN_ID  = __LS("6a1940b2ddf5aa59f7732d46");
+  const API_KEY = __LS("$2a$10$nav59ju0KVTvhg9N/NoXout8zV7VXoORRnSbSH7ur7uwW5D7M7Ycq");
   const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
   const MAX_SCORES = 100; // store top 100, display top 10
   var _cachedScores = [];  // cache for the leaderboard detail view
@@ -107,13 +107,13 @@ window.Leaderboard = (() => {
   // LETTER GRADE
   // ----------------------------------------------------------
   function getGrade(score, quarters) {
-    if (quarters < 4)  return { grade: "F", label: "Abysmal" };
-    if (score < 1000)  return { grade: "F", label: "Abysmal" };
-    if (score < 2500)  return { grade: "D", label: "Poor" };
-    if (score < 5000)  return { grade: "C", label: "Average" };
-    if (score < 8000)  return { grade: "B", label: "Good" };
-    if (score < 12000) return { grade: "A", label: "Excellent" };
-    return { grade: "S", label: "Legendary" };
+    if (quarters < 4)  return { grade: "F", label: __LS("Abysmal") };
+    if (score < 1000)  return { grade: "F", label: __LS("Abysmal") };
+    if (score < 2500)  return { grade: "D", label: __LS("Poor") };
+    if (score < 5000)  return { grade: "C", label: __LS("Average") };
+    if (score < 8000)  return { grade: "B", label: __LS("Good") };
+    if (score < 12000) return { grade: "A", label: __LS("Excellent") };
+    return { grade: "S", label: __LS("Legendary") };
   }
 
   // ----------------------------------------------------------
@@ -123,18 +123,18 @@ window.Leaderboard = (() => {
     if (!ENABLED) return [];                       // 2.0: detached
     try {
       const response = await fetch(API_URL, {
-        method: "GET",
+        method: __LS("GET"),
         headers: {
           "X-Access-Key": API_KEY,
-          "X-Bin-Meta":   "false",
+          "X-Bin-Meta":   __LS("false"),
         },
       });
 
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) throw new Error(__L`HTTP ${response.status}`);
       const data = await response.json();
       return data.scores || [];
     } catch (err) {
-      console.error("Leaderboard fetch failed:", err);
+      console.error(__LS("Leaderboard fetch failed:"), err);
       return [];
     }
   }
@@ -143,7 +143,7 @@ window.Leaderboard = (() => {
   // WRITE SCORE to JSONBin
   // ----------------------------------------------------------
   async function submitScore(playerName, reitName, scoreData) {
-    if (!ENABLED) return { success: false, message: "Leaderboard is disabled in 2.0." };
+    if (!ENABLED) return { success: false, message: __LS("Leaderboard is disabled in 2.0.") };
     try {
       // First fetch existing scores
       const existing = await fetchScores();
@@ -170,18 +170,18 @@ window.Leaderboard = (() => {
 
       // Write back
       const response = await fetch(API_URL, {
-        method: "PUT",
+        method: __LS("PUT"),
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": __LS("application/json"),
           "X-Access-Key":  API_KEY,
         },
         body: JSON.stringify({ scores: updated }),
       });
 
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) throw new Error(__L`HTTP ${response.status}`);
       return { success: true, rank: updated.findIndex(e => e === newEntry) + 1 };
     } catch (err) {
-      console.error("Score submission failed:", err);
+      console.error(__LS("Score submission failed:"), err);
       return { success: false, message: err.message };
     }
   }
@@ -194,23 +194,23 @@ window.Leaderboard = (() => {
     if (!ENABLED) {
       var elx = document.getElementById(containerId);
       if (elx) elx.innerHTML =
-        '<div class="lb-loading" style="line-height:1.6">' +
-        '<strong>Leaderboard offline for 2.0</strong><br>' +
-        'The v1 board is still live and untouched at ' +
-        '<a href="https://albanacht.github.io/reit-game/" target="_blank" rel="noopener">the original game</a>.<br>' +
-        '2.0 scores personal wealth <em>and</em> shareholder return, so the two are not comparable. ' +
-        'A separate board arrives with that system.</div>';
+        __LS('<div class="lb-loading" style="line-height:1.6">') +
+        __LS('<strong>Leaderboard offline for 2.0</strong><br>') +
+        __LS('The v1 board is still live and untouched at ') +
+        __LS('<a href="https://albanacht.github.io/reit-game/" target="_blank" rel="noopener">the original game</a>.<br>') +
+        __LS('2.0 scores personal wealth <em>and</em> shareholder return, so the two are not comparable. ') +
+        __LS('A separate board arrives with that system.</div>');
       return;
     }
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    container.innerHTML = `<div class="lb-loading">Loading scores...</div>`;
+    container.innerHTML = __L`<div class="lb-loading">Loading scores...</div>`;
 
     const scores = await fetchScores();
 
     if (scores.length === 0) {
-      container.innerHTML = `
+      container.innerHTML = __L`
         <div class="lb-empty">
           No scores yet. Be the first to play and submit!
         </div>`;
@@ -219,7 +219,7 @@ window.Leaderboard = (() => {
 
     const top10 = scores.slice(0, 10);
 
-    container.innerHTML = `
+    container.innerHTML = __L`
       <table class="lb-table">
         <thead>
           <tr>
@@ -235,8 +235,8 @@ window.Leaderboard = (() => {
           </tr>
         </thead>
         <tbody>
-          ${top10.map((entry, i) => `
-            <tr class="lb-row ${i === 0 ? "lb-gold" : i === 1 ? "lb-silver" : i === 2 ? "lb-bronze" : ""}"
+          ${top10.map((entry, i) => __L`
+            <tr class="lb-row ${i === 0 ? __LS("lb-gold") : i === 1 ? __LS("lb-silver") : i === 2 ? __LS("lb-bronze") : ""}"
                 onclick="Leaderboard.showEntryDetail(${i})">
               <td class="lb-rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
               <td class="lb-name">${escapeHtml(entry.playerName)}</td>
@@ -265,14 +265,14 @@ window.Leaderboard = (() => {
 
     UI.showModal(
       `${entry.playerName} — ${entry.reitName}`,
-      `Score: ${Number(entry.score).toLocaleString()} (Grade ${entry.grade})\n` +
-      `Survived: ${entry.quarters} quarters (${entry.years} years)\n` +
-      `Final FFO/share: $${entry.finalFFO}\n` +
-      `Final Occupancy: ${entry.finalOcc}%\n` +
-      `Final Credit Rating: ${entry.finalRating}\n` +
-      `Peak Market Cap: $${entry.peakMarketCap}M\n` +
-      `Date: ${entry.date}\n\n` +
-      `Termination reason:\n"${entry.fireReason}"`,
+      __L`Score: ${Number(entry.score).toLocaleString()} (Grade ${entry.grade})\n` +
+      __L`Survived: ${entry.quarters} quarters (${entry.years} years)\n` +
+      __L`Final FFO/share: $${entry.finalFFO}\n` +
+      __L`Final Occupancy: ${entry.finalOcc}%\n` +
+      __L`Final Credit Rating: ${entry.finalRating}\n` +
+      __L`Peak Market Cap: $${entry.peakMarketCap}M\n` +
+      __L`Date: ${entry.date}\n\n` +
+      __L`Termination reason:\n"${entry.fireReason}"`,
       []
     );
   }
@@ -286,39 +286,39 @@ window.Leaderboard = (() => {
     const grade = getGrade(scoreData.total, GameState.meta.totalQuarters);
 
     UI.showModal(
-      `Game Over — Submit Your Score`,
-      `Your Legacy Score: ${scoreData.total.toLocaleString()}\n` +
-      `Grade: ${grade.grade} — ${grade.label}\n\n` +
-      `Score Breakdown:\n` +
-      `  Survival (${GameState.meta.totalQuarters}q): +${scoreData.breakdown.baseScore}\n` +
-      `  FFO Growth:                +${scoreData.breakdown.ffoScore}\n` +
-      `  Dividend Coverage:         +${scoreData.breakdown.coverageScore}\n` +
-      `  Peak Market Cap:           +${scoreData.breakdown.capScore}\n` +
-      `  Credit Rating (${GameState.credit.rating}):      ${scoreData.breakdown.ratingScore >= 0 ? "+" : ""}${scoreData.breakdown.ratingScore}\n` +
-      `  Portfolio Peak:            +${scoreData.breakdown.propScore}\n\n` +
-      `Submit to the global leaderboard?`,
+      __L`Game Over — Submit Your Score`,
+      __L`Your Legacy Score: ${scoreData.total.toLocaleString()}\n` +
+      __L`Grade: ${grade.grade} — ${grade.label}\n\n` +
+      __L`Score Breakdown:\n` +
+      __L`  Survival (${GameState.meta.totalQuarters}q): +${scoreData.breakdown.baseScore}\n` +
+      __L`  FFO Growth:                +${scoreData.breakdown.ffoScore}\n` +
+      __L`  Dividend Coverage:         +${scoreData.breakdown.coverageScore}\n` +
+      __L`  Peak Market Cap:           +${scoreData.breakdown.capScore}\n` +
+      __L`  Credit Rating (${GameState.credit.rating}):      ${scoreData.breakdown.ratingScore >= 0 ? "+" : ""}${scoreData.breakdown.ratingScore}\n` +
+      __L`  Portfolio Peak:            +${scoreData.breakdown.propScore}\n\n` +
+      __L`Submit to the global leaderboard?`,
       [
         {
-          label:   "Submit Score",
-          style:   "btn-primary",
+          label:   __LS("Submit Score"),
+          style:   __LS("btn-primary"),
           onClick: async () => {
             const result = await submitScore(
               GameState.player.name,
-              GameState.player.reitName + " REIT",
+              GameState.player.reitName + __LS(" REIT"),
               scoreData
             );
             if (result.success) {
-              UI.showToast(`Score submitted! You ranked #${result.rank} globally.`, "success");
+              UI.showToast(__L`Score submitted! You ranked #${result.rank} globally.`, __LS("success"));
               // Refresh leaderboard on start screen
-              Leaderboard.renderLeaderboard("leaderboard-container");
+              Leaderboard.renderLeaderboard(__LS("leaderboard-container"));
             } else {
-              UI.showToast("Submission failed. Check your connection.", "error");
+              UI.showToast(__LS("Submission failed. Check your connection."), __LS("error"));
             }
           },
         },
         {
-          label:   "Skip",
-          style:   "btn-secondary",
+          label:   __LS("Skip"),
+          style:   __LS("btn-secondary"),
           onClick: () => {},
         },
       ]

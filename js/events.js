@@ -82,9 +82,9 @@ window.Events = (() => {
     // ---- MACRO EVENTS ----------------------------------------
 
     {
-      id: "fed_rate_hike",
-      name: "Federal Reserve Rate Hike",
-      type: "macro",
+      id: __LS("fed_rate_hike"),
+      name: __LS("Federal Reserve Rate Hike"),
+      type: __LS("macro"),
       target: null,
       baseProbability: 0.15,
       cycleBias: { expanding: 2.0, stable: 1.0, contracting: 0.3, recession: 0.1 },
@@ -94,18 +94,18 @@ window.Events = (() => {
           Math.min(12, GameState.market.baseInterestRate + hike)
         );
         const msg = pick([
-          `The Federal Reserve raised its benchmark rate by ${hike*100}bps to ${GameState.market.baseInterestRate}%, citing persistent inflation. New debt issuance will be more expensive.`,
-          `In a widely anticipated move, the Fed hiked rates ${hike*100}bps. Your floating-rate exposure is now a concern.`,
-          `The Fed delivered a ${hike*100}bps hike, pushing the base rate to ${GameState.market.baseInterestRate}%. Refinancing costs are rising.`,
+          __L`The Federal Reserve raised its benchmark rate by ${hike*100}bps to ${GameState.market.baseInterestRate}%, citing persistent inflation. New debt issuance will be more expensive.`,
+          __L`In a widely anticipated move, the Fed hiked rates ${hike*100}bps. Your floating-rate exposure is now a concern.`,
+          __L`The Fed delivered a ${hike*100}bps hike, pushing the base rate to ${GameState.market.baseInterestRate}%. Refinancing costs are rising.`,
         ]);
-        return { isMacro: true, harmful: true, headline: "🏦 Fed Raises Rates", body: msg, impact: "Base rate now " + GameState.market.baseInterestRate + "% — borrowing costs up" };
+        return { isMacro: true, harmful: true, headline: __LS("🏦 Fed Raises Rates"), body: msg, impact: __LS("Base rate now ") + GameState.market.baseInterestRate + __LS("% — borrowing costs up") };
       },
     },
 
     {
-      id: "fed_rate_cut",
-      name: "Federal Reserve Rate Cut",
-      type: "macro",
+      id: __LS("fed_rate_cut"),
+      name: __LS("Federal Reserve Rate Cut"),
+      type: __LS("macro"),
       target: null,
       baseProbability: 0.12,
       cycleBias: { expanding: 0.1, stable: 0.5, contracting: 2.0, recession: 3.0 },
@@ -115,24 +115,24 @@ window.Events = (() => {
           Math.max(2, GameState.market.baseInterestRate - cut)
         );
         const msg = pick([
-          `The Federal Reserve cut rates by ${cut*100}bps to ${GameState.market.baseInterestRate}%, providing relief on new borrowings.`,
-          `A surprise ${cut*100}bps cut from the Fed. Your refinancing window just got more attractive.`,
-          `Fed eases by ${cut*100}bps. Cap rates may follow over coming quarters.`,
+          __L`The Federal Reserve cut rates by ${cut*100}bps to ${GameState.market.baseInterestRate}%, providing relief on new borrowings.`,
+          __L`A surprise ${cut*100}bps cut from the Fed. Your refinancing window just got more attractive.`,
+          __L`Fed eases by ${cut*100}bps. Cap rates may follow over coming quarters.`,
         ]);
-        return { isMacro: true, headline: "🏦 Fed Cuts Rates", body: msg, impact: "Base rate now " + GameState.market.baseInterestRate + "% — borrowing cheaper" };
+        return { isMacro: true, headline: __LS("🏦 Fed Cuts Rates"), body: msg, impact: __LS("Base rate now ") + GameState.market.baseInterestRate + __LS("% — borrowing cheaper") };
       },
     },
 
     {
-      id: "credit_crunch",
-      name: "Credit Market Freeze",
-      type: "macro",
+      id: __LS("credit_crunch"),
+      name: __LS("Credit Market Freeze"),
+      type: __LS("macro"),
       target: null,
       baseProbability: 0.05,
       cycleBias: { expanding: 0.1, stable: 0.3, contracting: 1.5, recession: 3.0 },
       apply() {
         // Temporarily widen all spreads by forcing a rating drop
-        const ratingOrder = ["AAA","AA","A","BBB","BB","B","CCC"];
+        const ratingOrder = [__LS("AAA"),__LS("AA"),"A",__LS("BBB"),__LS("BB"),"B",__LS("CCC")];
         const idx = ratingOrder.indexOf(GameState.credit.rating);
         if (idx < ratingOrder.length - 1) {
           GameState.credit.rating = ratingOrder[idx + 1];
@@ -141,17 +141,17 @@ window.Events = (() => {
         }
         addUnusualItem(-randBetween(2, 6));
         const msg = pick([
-          "Credit markets have seized up following a banking sector scare. Lenders are pulling back and spreads have blown out. Your effective credit rating has been marked down one notch.",
-          "A sudden risk-off move in credit markets has tightened lending standards. Your borrowing costs have increased and one tranche was repriced at a higher spread.",
+          __LS("Credit markets have seized up following a banking sector scare. Lenders are pulling back and spreads have blown out. Your effective credit rating has been marked down one notch."),
+          __LS("A sudden risk-off move in credit markets has tightened lending standards. Your borrowing costs have increased and one tranche was repriced at a higher spread."),
         ]);
-        return { isMacro: true, headline: "🔒 Credit Market Freeze", body: msg, impact: "Rating marked down 1 notch" };
+        return { isMacro: true, headline: __LS("🔒 Credit Market Freeze"), body: msg, impact: __LS("Rating marked down 1 notch") };
       },
     },
 
     {
-      id: "pandemic_shock",
-      name: "Pandemic / Public Health Crisis",
-      type: "macro",
+      id: __LS("pandemic_shock"),
+      name: __LS("Pandemic / Public Health Crisis"),
+      type: __LS("macro"),
       target: null,
       baseProbability: 0.03,
       cycleBias: { expanding: 0.5, stable: 1.0, contracting: 1.0, recession: 0.5 },
@@ -168,15 +168,15 @@ window.Events = (() => {
         // round 35: the one-off, explained
         const total = randBetween(5, 15), relief = fmt(total * 0.55), safety = fmt(total * 0.30), legal = fmt(total - relief - safety);
         addUnusualItem(-fmt(total));
-        const msg = `A public health emergency has been declared. Shops are under forced closure and office workers have gone home. Industrial is busier than ever: everyone is ordering online.<br><br><b>What it cost us this quarter: $${fmt(total)}M.</b> Rent relief for tenants ordered to close: $${relief}M. Cleaning, ventilation and safety work in our buildings: $${safety}M. Lawyers for tenants who stopped paying: $${legal}M.<br><br>Jenkins: "Boss, the closures will pass. The empty space will take longer. Watch the cash."`;
-        return { isMacro: true, headline: "🦠 Pandemic Shock", body: msg, impact: "Retail & Office occupancy -15–30%; one-off $" + fmt(total) + "M (rent relief, safety work, legal)" };
+        const msg = __L`A public health emergency has been declared. Shops are under forced closure and office workers have gone home. Industrial is busier than ever: everyone is ordering online.<br><br><b>What it cost us this quarter: $${fmt(total)}M.</b> Rent relief for tenants ordered to close: $${relief}M. Cleaning, ventilation and safety work in our buildings: $${safety}M. Lawyers for tenants who stopped paying: $${legal}M.<br><br>Jenkins: "Boss, the closures will pass. The empty space will take longer. Watch the cash."`;
+        return { isMacro: true, headline: __LS("🦠 Pandemic Shock"), body: msg, impact: __LS("Retail & Office occupancy -15–30%; one-off $") + fmt(total) + __LS("M (rent relief, safety work, legal)") };
       },
     },
 
     {
-      id: "interest_rate_shock",
-      name: "Unexpected Rate Shock",
-      type: "macro",
+      id: __LS("interest_rate_shock"),
+      name: __LS("Unexpected Rate Shock"),
+      type: __LS("macro"),
       target: null,
       baseProbability: 0.06,
       cycleBias: { expanding: 1.5, stable: 0.8, contracting: 0.5, recession: 0.3 },
@@ -185,18 +185,18 @@ window.Events = (() => {
         GameState.market.baseInterestRate = fmt(
           Math.min(12, GameState.market.baseInterestRate + shock)
         );
-        const msg = `Inflation data came in dramatically above expectations, forcing an emergency rate response. The base rate jumped ${fmt(shock*100)}bps to ${GameState.market.baseInterestRate}%. Bond markets are repricing and cap rates are expected to follow.`;
-        return { isMacro: true, headline: "⚡ Rate Shock", body: msg, impact: `+${fmt(shock*100)}bps emergency hike` };
+        const msg = __L`Inflation data came in dramatically above expectations, forcing an emergency rate response. The base rate jumped ${fmt(shock*100)}bps to ${GameState.market.baseInterestRate}%. Bond markets are repricing and cap rates are expected to follow.`;
+        return { isMacro: true, headline: __LS("⚡ Rate Shock"), body: msg, impact: __L`+${fmt(shock*100)}bps emergency hike` };
       },
     },
 
     // ---- SECTOR EVENTS ----------------------------------------
 
     {
-      id: "retail_oversupply",
-      name: "Retail Oversupply Crisis",
-      type: "sector",
-      target: { sector: "retail" },
+      id: __LS("retail_oversupply"),
+      name: __LS("Retail Oversupply Crisis"),
+      type: __LS("sector"),
+      target: { sector: __LS("retail") },
       baseProbability: 0.12,
       cycleBias: { expanding: 0.5, stable: 1.0, contracting: 2.0, recession: 2.5 },
       apply() {
@@ -205,19 +205,19 @@ window.Events = (() => {
         applyOccupancyHit(props, 0.05, 0.15);
         applyNOIChange(props, -0.05, -0.10);
         const msg = pick([
-          "A wave of retailer bankruptcies has hit the sector. Several anchor tenants have vacated, and your retail properties are seeing significant occupancy pressure.",
-          "Online competition has accelerated store closures across the retail sector. Your shopping centers are feeling the heat with rising vacancies and falling rents.",
-          "National retail chains announced mass store closure programs this quarter, directly impacting occupancy across your retail portfolio.",
+          __LS("A wave of retailer bankruptcies has hit the sector. Several anchor tenants have vacated, and your retail properties are seeing significant occupancy pressure."),
+          __LS("Online competition has accelerated store closures across the retail sector. Your shopping centers are feeling the heat with rising vacancies and falling rents."),
+          __LS("National retail chains announced mass store closure programs this quarter, directly impacting occupancy across your retail portfolio."),
         ]);
-        return { headline: "🏬 Retail Sector Crisis", body: msg, impact: "Retail occupancy & NOI down" };
+        return { headline: __LS("🏬 Retail Sector Crisis"), body: msg, impact: __LS("Retail occupancy & NOI down") };
       },
     },
 
     {
-      id: "office_wfh",
-      name: "Work-From-Home Structural Shift",
-      type: "sector",
-      target: { sector: "office" },
+      id: __LS("office_wfh"),
+      name: __LS("Work-From-Home Structural Shift"),
+      type: __LS("sector"),
+      target: { sector: __LS("office") },
       baseProbability: 0.10,
       cycleBias: { expanding: 0.7, stable: 1.2, contracting: 1.5, recession: 1.8 },
       apply() {
@@ -229,18 +229,18 @@ window.Events = (() => {
         applyOccupancyHit(suburban, 0.08, 0.18);
         applyOccupancyHit(others,   0.03, 0.08);
         const msg = pick([
-          "Major corporations announced permanent hybrid work policies this quarter, triggering lease non-renewals across suburban office markets. Your CBD assets are more resilient but not immune.",
-          "A survey of Fortune 500 tenants shows significant planned footprint reductions. Suburban office is most exposed; flight-to-quality continues to benefit Tier 1 assets.",
+          __LS("Major corporations announced permanent hybrid work policies this quarter, triggering lease non-renewals across suburban office markets. Your CBD assets are more resilient but not immune."),
+          __LS("A survey of Fortune 500 tenants shows significant planned footprint reductions. Suburban office is most exposed; flight-to-quality continues to benefit Tier 1 assets."),
         ]);
-        return { headline: "🏠 WFH Structural Shift", body: msg, impact: "Office occupancy down, suburban worst" };
+        return { headline: __LS("🏠 WFH Structural Shift"), body: msg, impact: __LS("Office occupancy down, suburban worst") };
       },
     },
 
     {
-      id: "industrial_boom",
-      name: "Industrial / Logistics Boom",
-      type: "sector",
-      target: { sector: "industrial" },
+      id: __LS("industrial_boom"),
+      name: __LS("Industrial / Logistics Boom"),
+      type: __LS("sector"),
+      target: { sector: __LS("industrial") },
       baseProbability: 0.14,
       cycleBias: { expanding: 2.0, stable: 1.5, contracting: 0.8, recession: 0.4 },
       apply() {
@@ -251,18 +251,18 @@ window.Events = (() => {
           p.occupancy = Math.min(1.0, fmt(p.occupancy + randBetween(0.01, 0.04)));
         });
         const msg = pick([
-          "E-commerce demand continues to surge, driving record absorption of industrial space. Your logistics assets are benefiting from strong rent growth and near-full occupancy.",
-          "Supply chain restructuring is driving demand for last-mile logistics facilities. Your industrial portfolio is commanding premium rents at lease renewal.",
+          __LS("E-commerce demand continues to surge, driving record absorption of industrial space. Your logistics assets are benefiting from strong rent growth and near-full occupancy."),
+          __LS("Supply chain restructuring is driving demand for last-mile logistics facilities. Your industrial portfolio is commanding premium rents at lease renewal."),
         ]);
-        return { headline: "📦 Industrial Boom", body: msg, impact: "Industrial NOI & occupancy up" };
+        return { headline: __LS("📦 Industrial Boom"), body: msg, impact: __LS("Industrial NOI & occupancy up") };
       },
     },
 
     {
-      id: "multifamily_oversupply",
-      name: "Housing Oversupply",
-      type: "sector",
-      target: { sector: "multifamily" },
+      id: __LS("multifamily_oversupply"),
+      name: __LS("Housing Oversupply"),
+      type: __LS("sector"),
+      target: { sector: __LS("multifamily") },
       baseProbability: 0.10,
       cycleBias: { expanding: 1.5, stable: 1.0, contracting: 0.8, recession: 0.5 },
       apply() {
@@ -273,18 +273,18 @@ window.Events = (() => {
         applyOccupancyHit(props, 0.04, 0.10);
         applyNOIChange(props, -0.03, -0.07);
         const msg = pick([
-          "A construction boom over the past two years has flooded suburban apartment markets with new supply. Concessions are rising and renewal rents are flat to down.",
-          "Suburban multifamily is absorbing a surge of new completions. Your suburban apartment communities are facing higher vacancy and lower effective rents.",
+          __LS("A construction boom over the past two years has flooded suburban apartment markets with new supply. Concessions are rising and renewal rents are flat to down."),
+          __LS("Suburban multifamily is absorbing a surge of new completions. Your suburban apartment communities are facing higher vacancy and lower effective rents."),
         ]);
-        return { headline: "🏘️ Multifamily Oversupply", body: msg, impact: "Suburban multifamily NOI & occupancy down" };
+        return { headline: __LS("🏘️ Multifamily Oversupply"), body: msg, impact: __LS("Suburban multifamily NOI & occupancy down") };
       },
     },
 
     {
-      id: "multifamily_shortage",
-      name: "Housing Shortage Windfall",
-      type: "sector",
-      target: { sector: "multifamily" },
+      id: __LS("multifamily_shortage"),
+      name: __LS("Housing Shortage Windfall"),
+      type: __LS("sector"),
+      target: { sector: __LS("multifamily") },
       baseProbability: 0.10,
       cycleBias: { expanding: 1.5, stable: 1.2, contracting: 0.8, recession: 0.3 },
       apply() {
@@ -294,17 +294,17 @@ window.Events = (() => {
         props.forEach(p => {
           p.occupancy = Math.min(1.0, fmt(p.occupancy + randBetween(0.01, 0.03)));
         });
-        const msg = "A chronic shortage of housing supply combined with strong population growth has pushed rents sharply higher. Your multifamily portfolio is seeing strong mark-to-market rent gains at lease expiry.";
-        return { headline: "🏠 Housing Shortage Windfall", body: msg, impact: "Multifamily NOI & occupancy up" };
+        const msg = __LS("A chronic shortage of housing supply combined with strong population growth has pushed rents sharply higher. Your multifamily portfolio is seeing strong mark-to-market rent gains at lease expiry.");
+        return { headline: __LS("🏠 Housing Shortage Windfall"), body: msg, impact: __LS("Multifamily NOI & occupancy up") };
       },
     },
 
     // ---- PROPERTY-LEVEL EVENTS ----------------------------------------
 
     {
-      id: "major_tenant_bankruptcy",
-      name: "Major Tenant Bankruptcy",
-      type: "property",
+      id: __LS("major_tenant_bankruptcy"),
+      name: __LS("Major Tenant Bankruptcy"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.18,
       cycleBias: { expanding: 0.5, stable: 0.8, contracting: 1.8, recession: 2.5 },
@@ -322,17 +322,17 @@ window.Events = (() => {
         const cost = randBetween(0.5, 2.0);
         addUnusualItem(-fmt(cost));
         const msg = pick([
-          `A major tenant at ${prop.name} filed for Chapter 11 bankruptcy protection, vacating ${fmt(hit*100)}% of leasable area. We incurred $${fmt(cost)}M in lease termination and re-leasing costs.`,
-          `${prop.name} lost its anchor tenant to insolvency this quarter. Occupancy fell from ${fmt(oldOcc*100)}% to ${fmt(prop.occupancy*100)}%. Re-leasing efforts are underway but will take 2–3 quarters.`,
+          __L`A major tenant at ${prop.name} filed for Chapter 11 bankruptcy protection, vacating ${fmt(hit*100)}% of leasable area. We incurred $${fmt(cost)}M in lease termination and re-leasing costs.`,
+          __L`${prop.name} lost its anchor tenant to insolvency this quarter. Occupancy fell from ${fmt(oldOcc*100)}% to ${fmt(prop.occupancy*100)}%. Re-leasing efforts are underway but will take 2–3 quarters.`,
         ]);
-        return { headline: "💥 Tenant Bankruptcy", body: msg, impact: `${prop.name} occupancy -${fmt(hit*100)}%` };
+        return { headline: __LS("💥 Tenant Bankruptcy"), body: msg, impact: __L`${prop.name} occupancy -${fmt(hit*100)}%` };
       },
     },
 
     {
-      id: "major_repair",
-      name: "Unexpected Capital Repair",
-      type: "property",
+      id: __LS("major_repair"),
+      name: __LS("Unexpected Capital Repair"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.15,
       cycleBias: { expanding: 1.0, stable: 1.0, contracting: 1.0, recession: 1.0 },
@@ -346,18 +346,18 @@ window.Events = (() => {
         const cost = randBetween(1.0, fmt(prop.currentValue * 0.04));
         addUnusualItem(-fmt(cost));
         const msg = pick([
-          `${prop.name} (age ${prop.age} years) required emergency roof replacement and HVAC system upgrade this quarter, resulting in a $${fmt(cost)}M unplanned capital expense.`,
-          `An inspection at ${prop.name} revealed significant structural issues requiring immediate remediation. The $${fmt(cost)}M repair program has been expensed this quarter.`,
-          `Fire suppression system failure at ${prop.name} required full system replacement. Insurance covered 40% of the $${fmt(cost*1.67)}M cost; our net expense was $${fmt(cost)}M.`,
+          __L`${prop.name} (age ${prop.age} years) required emergency roof replacement and HVAC system upgrade this quarter, resulting in a $${fmt(cost)}M unplanned capital expense.`,
+          __L`An inspection at ${prop.name} revealed significant structural issues requiring immediate remediation. The $${fmt(cost)}M repair program has been expensed this quarter.`,
+          __L`Fire suppression system failure at ${prop.name} required full system replacement. Insurance covered 40% of the $${fmt(cost*1.67)}M cost; our net expense was $${fmt(cost)}M.`,
         ]);
-        return { headline: "🔧 Emergency Repair Required", body: msg, impact: `-$${fmt(cost)}M unusual expense` };
+        return { headline: __LS("🔧 Emergency Repair Required"), body: msg, impact: __L`-$${fmt(cost)}M unusual expense` };
       },
     },
 
     {
-      id: "new_lease_windfall",
-      name: "Major New Lease Signed",
-      type: "property",
+      id: __LS("new_lease_windfall"),
+      name: __LS("Major New Lease Signed"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.14,
       cycleBias: { expanding: 2.0, stable: 1.2, contracting: 0.6, recession: 0.3 },
@@ -371,17 +371,17 @@ window.Events = (() => {
         prop.occupancy = Math.min(1.0, fmt(prop.occupancy + gain));
         applyNOIChange([prop], 0.02, 0.05);
         const msg = pick([
-          `We are pleased to announce a long-term lease agreement at ${prop.name} with a creditworthy national tenant. Occupancy at the property has increased to ${fmt(prop.occupancy*100)}%.`,
-          `${prop.name} signed a 10-year anchor lease this quarter, meaningfully improving occupancy and locking in above-market rents for the next decade.`,
+          __L`We are pleased to announce a long-term lease agreement at ${prop.name} with a creditworthy national tenant. Occupancy at the property has increased to ${fmt(prop.occupancy*100)}%.`,
+          __L`${prop.name} signed a 10-year anchor lease this quarter, meaningfully improving occupancy and locking in above-market rents for the next decade.`,
         ]);
-        return { headline: "✅ Major Lease Signed", body: msg, impact: `${prop.name} occupancy +${fmt(gain*100)}%` };
+        return { headline: __LS("✅ Major Lease Signed"), body: msg, impact: __L`${prop.name} occupancy +${fmt(gain*100)}%` };
       },
     },
 
     {
-      id: "zoning_approval",
-      name: "Zoning / Development Approval",
-      type: "property",
+      id: __LS("zoning_approval"),
+      name: __LS("Zoning / Development Approval"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.08,
       cycleBias: { expanding: 1.5, stable: 1.2, contracting: 0.8, recession: 0.5 },
@@ -390,15 +390,15 @@ window.Events = (() => {
         const prop = pick(GameState.portfolio);
         const valueGain = randBetween(0.03, 0.08);
         prop.currentValue = fmt(prop.currentValue * (1 + valueGain));
-        const msg = `Planning authorities approved a density uplift application at ${prop.name}, allowing for additional development rights. Independent appraisers have marked the property up ${fmt(valueGain*100)}% to reflect the enhanced entitlement value.`;
-        return { headline: "📋 Zoning Approval", body: msg, impact: `${prop.name} value +${fmt(valueGain*100)}%` };
+        const msg = __L`Planning authorities approved a density uplift application at ${prop.name}, allowing for additional development rights. Independent appraisers have marked the property up ${fmt(valueGain*100)}% to reflect the enhanced entitlement value.`;
+        return { headline: __LS("📋 Zoning Approval"), body: msg, impact: __L`${prop.name} value +${fmt(valueGain*100)}%` };
       },
     },
 
     {
-      id: "natural_disaster",
-      name: "Natural Disaster / Extreme Weather",
-      type: "property",
+      id: __LS("natural_disaster"),
+      name: __LS("Natural Disaster / Extreme Weather"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.06,
       cycleBias: { expanding: 1.0, stable: 1.0, contracting: 1.0, recession: 1.0 },
@@ -414,17 +414,17 @@ window.Events = (() => {
         prop.occupancy = Math.max(0.30, fmt(prop.occupancy - occHit));
         addUnusualItem(-fmt(cost));
         const msg = pick([
-          `Severe flooding caused significant damage to ${prop.name}. Insurance claims are underway but the net uninsured cost is estimated at $${fmt(cost)}M. Occupancy has been temporarily impacted while repairs are completed.`,
-          `${prop.name} sustained structural damage from an extreme weather event. Emergency repairs are costing $${fmt(cost)}M. Several tenants have invoked force majeure clauses on their leases.`,
+          __L`Severe flooding caused significant damage to ${prop.name}. Insurance claims are underway but the net uninsured cost is estimated at $${fmt(cost)}M. Occupancy has been temporarily impacted while repairs are completed.`,
+          __L`${prop.name} sustained structural damage from an extreme weather event. Emergency repairs are costing $${fmt(cost)}M. Several tenants have invoked force majeure clauses on their leases.`,
         ]);
-        return { headline: "🌪️ Natural Disaster", body: msg, impact: `-$${fmt(cost)}M + occupancy hit` };
+        return { headline: __LS("🌪️ Natural Disaster"), body: msg, impact: __L`-$${fmt(cost)}M + occupancy hit` };
       },
     },
 
     {
-      id: "hurricane_citywide",
-      name: "Hurricane Sweeps the City",
-      type: "property",
+      id: __LS("hurricane_citywide"),
+      name: __LS("Hurricane Sweeps the City"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.05,
       cycleBias: { expanding: 1.0, stable: 1.0, contracting: 1.0, recession: 1.0 },
@@ -443,14 +443,14 @@ window.Events = (() => {
         });
         if (hits === 0) return null;
         addUnusualItem(-fmt(totalCost));
-        return { headline: "🌀 Hurricane Hits the City", body: "A major hurricane swept across the metro area, damaging " + hits + " of our properties. Cleanup, repairs and tenant disruption cost $" + fmt(totalCost) + "M this quarter, with occupancy dented across the affected assets. Recovery will be gradual.", impact: "-$" + fmt(totalCost) + "M, " + hits + " properties hit" };
+        return { headline: __LS("🌀 Hurricane Hits the City"), body: __LS("A major hurricane swept across the metro area, damaging ") + hits + __LS(" of our properties. Cleanup, repairs and tenant disruption cost $") + fmt(totalCost) + __LS("M this quarter, with occupancy dented across the affected assets. Recovery will be gradual."), impact: "-$" + fmt(totalCost) + "M, " + hits + __LS(" properties hit") };
       },
     },
 
     {
-      id: "obsolete_equipment",
-      name: "Obsolete Equipment (Industrial)",
-      type: "property",
+      id: __LS("obsolete_equipment"),
+      name: __LS("Obsolete Equipment (Industrial)"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.10,
       cycleBias: { expanding: 1.2, stable: 1.0, contracting: 0.8, recession: 0.6 },
@@ -461,14 +461,14 @@ window.Events = (() => {
         var cost = randBetween(1.0, fmt(prop.currentValue * 0.05));
         addUnusualItem(-fmt(cost));
         // Upgrading preserves NOI; we model auto-upgrade (keeps the tenant)
-        return { headline: "🏭 Equipment Modernization", body: prop.name + "'s anchor tenant demanded modernization of aging loading docks and climate systems to renew their lease. We funded the $" + fmt(cost) + "M upgrade to retain them — the alternative was losing a major tenant.", impact: "-$" + fmt(cost) + "M capital upgrade" };
+        return { headline: __LS("🏭 Equipment Modernization"), body: prop.name + __LS("'s anchor tenant demanded modernization of aging loading docks and climate systems to renew their lease. We funded the $") + fmt(cost) + __LS("M upgrade to retain them — the alternative was losing a major tenant."), impact: "-$" + fmt(cost) + __LS("M capital upgrade") };
       },
     },
 
     {
-      id: "crime_wave_suburban",
-      name: "Crime Wave (Suburban)",
-      type: "property",
+      id: __LS("crime_wave_suburban"),
+      name: __LS("Crime Wave (Suburban)"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.09,
       cycleBias: { expanding: 0.6, stable: 1.0, contracting: 1.4, recession: 1.8 },
@@ -480,14 +480,14 @@ window.Events = (() => {
         var occHit = randBetween(0.03, 0.08);
         prop.occupancy = Math.max(0.30, fmt(prop.occupancy - occHit));
         addUnusualItem(-fmt(cost));
-        return { headline: "🚨 Rising Crime Hits Suburb", body: "A spike in property crime around " + prop.name + " has spooked tenants. We've engaged a private security firm ($" + fmt(cost) + "M) but some tenants didn't renew — occupancy slipped " + fmt(occHit*100) + "%.", impact: prop.name + " occupancy -" + fmt(occHit*100) + "%" };
+        return { headline: __LS("🚨 Rising Crime Hits Suburb"), body: __LS("A spike in property crime around ") + prop.name + __LS(" has spooked tenants. We've engaged a private security firm ($") + fmt(cost) + __LS("M) but some tenants didn't renew — occupancy slipped ") + fmt(occHit*100) + "%.", impact: prop.name + __LS(" occupancy -") + fmt(occHit*100) + "%" };
       },
     },
 
     {
-      id: "anchor_renegotiation",
-      name: "Anchor Tenant Renegotiation (Retail)",
-      type: "property",
+      id: __LS("anchor_renegotiation"),
+      name: __LS("Anchor Tenant Renegotiation (Retail)"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.10,
       cycleBias: { expanding: 0.6, stable: 1.0, contracting: 1.5, recession: 2.0 },
@@ -498,14 +498,14 @@ window.Events = (() => {
         // Anchor demands rent cut; we model accepting a modest NOI reduction
         var noiCut = randBetween(0.04, 0.10);
         prop.annualNOI = fmt(prop.annualNOI * (1 - noiCut));
-        return { headline: "🏬 Anchor Tenant Squeeze", body: "The anchor tenant at " + prop.name + " leveraged soft retail conditions to renegotiate their lease downward. We accepted a " + fmt(noiCut*100) + "% rent reduction to keep them — losing them would have been worse.", impact: prop.name + " NOI -" + fmt(noiCut*100) + "%" };
+        return { headline: __LS("🏬 Anchor Tenant Squeeze"), body: __LS("The anchor tenant at ") + prop.name + __LS(" leveraged soft retail conditions to renegotiate their lease downward. We accepted a ") + fmt(noiCut*100) + __LS("% rent reduction to keep them — losing them would have been worse."), impact: prop.name + __LS(" NOI -") + fmt(noiCut*100) + "%" };
       },
     },
 
     {
-      id: "environmental_remediation",
-      name: "Environmental Remediation",
-      type: "property",
+      id: __LS("environmental_remediation"),
+      name: __LS("Environmental Remediation"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.07,
       cycleBias: { expanding: 1.0, stable: 1.0, contracting: 1.0, recession: 1.0 },
@@ -515,14 +515,14 @@ window.Events = (() => {
         var prop = pick(eligible);
         var cost = randBetween(1.0, fmt(prop.currentValue * 0.045));
         addUnusualItem(-fmt(cost));
-        return { headline: "☣️ Environmental Cleanup", body: "Mandatory environmental testing at " + prop.name + " uncovered asbestos and soil contamination requiring remediation. Regulators gave us no choice — the $" + fmt(cost) + "M cleanup was expensed this quarter.", impact: "-$" + fmt(cost) + "M remediation" };
+        return { headline: __LS("☣️ Environmental Cleanup"), body: __LS("Mandatory environmental testing at ") + prop.name + __LS(" uncovered asbestos and soil contamination requiring remediation. Regulators gave us no choice — the $") + fmt(cost) + __LS("M cleanup was expensed this quarter."), impact: "-$" + fmt(cost) + __LS("M remediation") };
       },
     },
 
     {
-      id: "tax_reassessment",
-      name: "Property Tax Reassessment",
-      type: "market",
+      id: __LS("tax_reassessment"),
+      name: __LS("Property Tax Reassessment"),
+      type: __LS("market"),
       target: null,
       baseProbability: 0.09,
       cycleBias: { expanding: 1.4, stable: 1.0, contracting: 0.7, recession: 0.5 },
@@ -531,14 +531,14 @@ window.Events = (() => {
         // Citywide reassessment nudges NOI down a touch across the portfolio
         var noiCut = randBetween(0.01, 0.03);
         GameState.portfolio.forEach(function(p) { p.annualNOI = fmt(p.annualNOI * (1 - noiCut)); });
-        return { headline: "🏛️ Tax Reassessment", body: "The city reassessed commercial property values upward, raising our property tax burden across the portfolio. Net operating income takes a " + fmt(noiCut*100) + "% haircut. We could appeal, but the odds and legal costs rarely favor it.", impact: "Portfolio NOI -" + fmt(noiCut*100) + "%" };
+        return { headline: __LS("🏛️ Tax Reassessment"), body: __LS("The city reassessed commercial property values upward, raising our property tax burden across the portfolio. Net operating income takes a ") + fmt(noiCut*100) + __LS("% haircut. We could appeal, but the odds and legal costs rarely favor it."), impact: __LS("Portfolio NOI -") + fmt(noiCut*100) + "%" };
       },
     },
 
     {
-      id: "viral_prestige_moment",
-      name: "Viral / Prestige Moment",
-      type: "property",
+      id: __LS("viral_prestige_moment"),
+      name: __LS("Viral / Prestige Moment"),
+      type: __LS("property"),
       target: null,
       baseProbability: 0.08,
       cycleBias: { expanding: 1.5, stable: 1.0, contracting: 0.7, recession: 0.4 },
@@ -547,29 +547,29 @@ window.Events = (() => {
         var prop = pick(GameState.portfolio);
         var occBoost = randBetween(0.03, 0.07);
         prop.occupancy = Math.min(0.99, fmt(prop.occupancy + occBoost));
-        return { headline: "✨ A Property Goes Viral", body: prop.name + " caught fire on social media after a viral moment, and a prestige tenant signed on to be associated with it. Leasing demand surged — occupancy climbed " + fmt(occBoost*100) + "%. Sometimes you get lucky.", impact: prop.name + " occupancy +" + fmt(occBoost*100) + "%" };
+        return { headline: __LS("✨ A Property Goes Viral"), body: prop.name + __LS(" caught fire on social media after a viral moment, and a prestige tenant signed on to be associated with it. Leasing demand surged — occupancy climbed ") + fmt(occBoost*100) + __LS("%. Sometimes you get lucky."), impact: prop.name + __LS(" occupancy +") + fmt(occBoost*100) + "%" };
       },
     },
 
 
     {
-      id: "acquisition_offer",
-      name: "Unsolicited Acquisition Offer",
-      type: "property",
+      id: __LS("acquisition_offer"),
+      name: __LS("Unsolicited Acquisition Offer"),
+      type: __LS("property"),
       target: null,
       baseProbability: 1.0,   // gating handled inside apply() (once/year, skill-scaled)
       cycleBias: { expanding: 1.0, stable: 1.0, contracting: 1.0, recession: 1.0 },
       apply() {
         if (GameState.portfolio.length === 0) return null;
         // Requires Acquisitions Lead — they source the buyers
-        if (typeof Staff === "undefined" || !Staff.hasRole("acquisitions")) return null;
+        if (typeof Staff === "undefined" || !Staff.hasRole(__LS("acquisitions"))) return null;
 
         // Once per year only
         if (GameState._lastBuyerFindYear === GameState.meta.year) return null;
         GameState._lastBuyerFindYear = GameState.meta.year;
 
         // Chance of FINDING a buyer scales with skill: ~50% (low) to ~90% (high)
-        var findChance = 0.50 + Staff.skillFactor("acquisitions") * 0.40;
+        var findChance = 0.50 + Staff.skillFactor(__LS("acquisitions")) * 0.40;
         if (Math.random() > findChance) {
           // He looked but found nothing this year — quiet, no popup
           return null;
@@ -581,9 +581,9 @@ window.Events = (() => {
         if (prop.underConstruction) return null;
 
         // Premium scales with skill: ~10% (low) to ~25% (high)
-        const premium = 0.10 + Staff.skillFactor("acquisitions") * 0.15;
+        const premium = 0.10 + Staff.skillFactor(__LS("acquisitions")) * 0.15;
         const offerPrice = fmt(prop.currentValue * (1 + premium));
-        const al = Staff.getStaff("acquisitions");
+        const al = Staff.getStaff(__LS("acquisitions"));
         GameState._pendingOffer = {
           propertyId: prop.id,
           propertyName: prop.name,
@@ -593,8 +593,8 @@ window.Events = (() => {
           alName: al.name,
           alPortrait: al.portrait,
         };
-        const msg = al.name + " (Acquisitions): \"Boss, I found a buyer for " + prop.name + " at $" + offerPrice + "M — a " + fmt(premium*100) + "% premium to appraised value. " + (prop.occupancy < 0.82 ? "Good chance to offload an underperformer. " : "") + "We can accept or decline next quarter.\"";
-        return { headline: "💼 " + al.name + " Found a Buyer", body: msg, impact: "Offer: $" + offerPrice + "M for " + prop.name };
+        const msg = al.name + __LS(" (Acquisitions): \"Boss, I found a buyer for ") + prop.name + __LS(" at $") + offerPrice + "M — a " + fmt(premium*100) + __LS("% premium to appraised value. ") + (prop.occupancy < 0.82 ? __LS("Good chance to offload an underperformer. ") : "") + __LS("We can accept or decline next quarter.\"");
+        return { headline: "💼 " + al.name + __LS(" Found a Buyer"), body: msg, impact: __LS("Offer: $") + offerPrice + __LS("M for ") + prop.name };
       },
     },
 
@@ -662,7 +662,7 @@ window.Events = (() => {
           result.harmful = true;
           // round 35: a city-wide or sector shock is not your doing: the board judges the numbers gently for a year
           if ((evt.type === 'macro' || evt.type === 'sector' || evt.id === 'hurricane_citywide') && typeof Directors !== 'undefined' && Directors.shock)
-            Directors.shock(evt.id === 'hurricane_citywide' ? 'the hurricane hit us all' : evt.type === 'macro' ? 'the economy hit us all' : 'the whole sector took the hit');
+            Directors.shock(evt.id === 'hurricane_citywide' ? __LS('the hurricane hit us all') : evt.type === 'macro' ? __LS('the economy hit us all') : __LS('the whole sector took the hit'));
           firedIds.add(evt.id);
           firedEvents.push(result);
           firedNegativeThisQuarter++;

@@ -17,12 +17,12 @@
 
 window.Save = (() => {
 
-  const KEY = 'reitsim2.save';
+  const KEY = __LS('reitsim2.save');
   const FORMAT = 1;            // bump if the save layout changes incompatibly
   let active = false;          // only save once a game is actually running
 
   function available() {
-    try { localStorage.setItem('reitsim2.t', '1'); localStorage.removeItem('reitsim2.t'); return true; }
+    try { localStorage.setItem(__LS('reitsim2.t'), '1'); localStorage.removeItem(__LS('reitsim2.t')); return true; }
     catch (e) { return false; }
   }
 
@@ -43,7 +43,7 @@ window.Save = (() => {
     try {
       localStorage.setItem(KEY, JSON.stringify({
         format: FORMAT, savedAt: Date.now(),
-        label: (GameState.company.name || 'My REIT') + ' · Year ' + GameState.meta.year + ' Q' + GameState.meta.quarter,
+        label: (GameState.company.name || __LS('My REIT')) + __LS(' · Year ') + GameState.meta.year + ' Q' + GameState.meta.quarter,
         state: snapshot()
       }));
       return true;
@@ -68,7 +68,7 @@ window.Save = (() => {
     const d = s.state;
     Object.keys(d).forEach(k => { GameState[k] = d[k]; });
     // saves made before the photo faces point at v1 cartoon files
-    const fix = f => /^port(\d+)\.png$/.test(f || '') ? 's' + ('0' + Math.min(15, +RegExp.$1)).slice(-2) + '.jpg' : f;
+    const fix = f => /^port(\d+)\.png$/.test(f || '') ? 's' + ('0' + Math.min(15, +RegExp.$1)).slice(-2) + __LS('.jpg') : f;
     (GameState.staff || []).forEach(s => { s.portrait = fix(s.portrait); });
     (GameState._talentMarket || []).forEach(c => { if (c) c.portrait = fix(c.portrait); });
 
@@ -88,7 +88,7 @@ window.Save = (() => {
         if (evt) { evt.id = card.id; evt.headline = evt.title; evt.isWorld = true; }
       }
       if (evt) { GameState._pendingDecision = evt; Inbox.rebind(evt); }
-      else Inbox.expirePending('The offer lapsed while you were away.');
+      else Inbox.expirePending(__LS('The offer lapsed while you were away.'));
     }
     if (GameState.board && GameState.board.maxCapital === 5) GameState.board.maxCapital = 8;   // round 12
     if (!GameState._staffCostV) {                                     // round 29: staff cost half; older saves catch up

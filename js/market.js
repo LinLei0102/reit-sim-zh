@@ -19,44 +19,44 @@ window.Market = (() => {
   // ----------------------------------------------------------
   const CYCLES = {
     expanding: {
-      label: "Expanding",
-      description: "Economy growing, demand strong, values rising.",
+      label: __LS("Expanding"),
+      description: __LS("Economy growing, demand strong, values rising."),
       durationRange: [6, 12],
-      rateDirection: "rising",      // rates rise as economy heats up
+      rateDirection: __LS("rising"),      // rates rise as economy heats up
       baseRateDelta: +0.10,         // rates drift up 0.10% per quarter
       capRateDelta: -0.05,          // cap rates compress (values rise)
       occupancyBoost: +0.005,       // slight occupancy tailwind
-      next: ["stable", "stable"],   // weighted toward stable next
+      next: [__LS("stable"), __LS("stable")],   // weighted toward stable next
     },
     stable: {
-      label: "Stable",
-      description: "Steady environment, predictable cash flows.",
+      label: __LS("Stable"),
+      description: __LS("Steady environment, predictable cash flows."),
       durationRange: [4, 8],
-      rateDirection: "flat",
+      rateDirection: __LS("flat"),
       baseRateDelta: 0,
       capRateDelta: 0,
       occupancyBoost: 0,
-      next: ["expanding", "contracting"],
+      next: [__LS("expanding"), __LS("contracting")],
     },
     contracting: {
-      label: "Contracting",
-      description: "Growth slowing, vacancies rising, values under pressure.",
+      label: __LS("Contracting"),
+      description: __LS("Growth slowing, vacancies rising, values under pressure."),
       durationRange: [4, 8],
-      rateDirection: "falling",     // central bank starts cutting
+      rateDirection: __LS("falling"),     // central bank starts cutting
       baseRateDelta: -0.10,
       capRateDelta: +0.08,          // cap rates widen (values fall)
       occupancyBoost: -0.008,
-      next: ["recession", "stable"],
+      next: [__LS("recession"), __LS("stable")],
     },
     recession: {
-      label: "Recession",
-      description: "Severe downturn. Vacancies spike, values drop, credit tightens.",
+      label: __LS("Recession"),
+      description: __LS("Severe downturn. Vacancies spike, values drop, credit tightens."),
       durationRange: [3, 6],
-      rateDirection: "falling",
+      rateDirection: __LS("falling"),
       baseRateDelta: -0.20,
       capRateDelta: +0.15,
       occupancyBoost: -0.015,
-      next: ["contracting", "stable"],
+      next: [__LS("contracting"), __LS("stable")],
     },
   };
 
@@ -65,13 +65,13 @@ window.Market = (() => {
   // Maps debt/asset and coverage ratios to a rating and spread
   // ----------------------------------------------------------
   const CREDIT_RATINGS = [
-    { rating: "AAA", spread: 0.50, maxDebtToAssets: 0.25, minCoverage: 5.0 },
-    { rating: "AA",  spread: 0.80, maxDebtToAssets: 0.30, minCoverage: 4.0 },
+    { rating: __LS("AAA"), spread: 0.50, maxDebtToAssets: 0.25, minCoverage: 5.0 },
+    { rating: __LS("AA"),  spread: 0.80, maxDebtToAssets: 0.30, minCoverage: 4.0 },
     { rating: "A",   spread: 1.20, maxDebtToAssets: 0.38, minCoverage: 3.0 },
-    { rating: "BBB", spread: 1.80, maxDebtToAssets: 0.45, minCoverage: 2.2 },
-    { rating: "BB",  spread: 3.00, maxDebtToAssets: 0.52, minCoverage: 1.6 },
+    { rating: __LS("BBB"), spread: 1.80, maxDebtToAssets: 0.45, minCoverage: 2.2 },
+    { rating: __LS("BB"),  spread: 3.00, maxDebtToAssets: 0.52, minCoverage: 1.6 },
     { rating: "B",   spread: 4.50, maxDebtToAssets: 0.60, minCoverage: 1.1 },
-    { rating: "CCC", spread: 7.00, maxDebtToAssets: 1.00, minCoverage: 0.0 },
+    { rating: __LS("CCC"), spread: 7.00, maxDebtToAssets: 1.00, minCoverage: 0.0 },
   ];
 
   // ----------------------------------------------------------
@@ -126,21 +126,21 @@ window.Market = (() => {
 
     // Map blended score to rating band
     var qualifiedRating, qualifiedSpread;
-    if      (score >= 90) { qualifiedRating = "AAA"; qualifiedSpread = 0.50; }
-    else if (score >= 80) { qualifiedRating = "AA";  qualifiedSpread = 0.80; }
+    if      (score >= 90) { qualifiedRating = __LS("AAA"); qualifiedSpread = 0.50; }
+    else if (score >= 80) { qualifiedRating = __LS("AA");  qualifiedSpread = 0.80; }
     else if (score >= 68) { qualifiedRating = "A";   qualifiedSpread = 1.20; }
-    else if (score >= 54) { qualifiedRating = "BBB"; qualifiedSpread = 1.80; }
-    else if (score >= 38) { qualifiedRating = "BB";  qualifiedSpread = 3.00; }
+    else if (score >= 54) { qualifiedRating = __LS("BBB"); qualifiedSpread = 1.80; }
+    else if (score >= 38) { qualifiedRating = __LS("BB");  qualifiedSpread = 3.00; }
     else if (score >= 22) { qualifiedRating = "B";   qualifiedSpread = 4.50; }
-    else                  { qualifiedRating = "CCC"; qualifiedSpread = 7.00; }
+    else                  { qualifiedRating = __LS("CCC"); qualifiedSpread = 7.00; }
 
-    var ratingOrder = ["AAA","AA","A","BBB","BB","B","CCC"];
+    var ratingOrder = [__LS("AAA"),__LS("AA"),"A",__LS("BBB"),__LS("BB"),"B",__LS("CCC")];
     var spreads     = { AAA:0.50, AA:0.80, A:1.20, BBB:1.80, BB:3.00, B:4.50, CCC:7.00 };
     var currentIdx  = ratingOrder.indexOf(GameState.credit.rating);
     if (currentIdx < 0) currentIdx = 3; // default BBB
     // 2.0 round 3: no REIT is rated AAA or AA in practice; the best are around A.
     // Without this ceiling a company that paid down debt borrowed at +0.5%.
-    if (["AAA", "AA"].indexOf(qualifiedRating) !== -1) { qualifiedRating = "A"; qualifiedSpread = 1.20; }
+    if ([__LS("AAA"), __LS("AA")].indexOf(qualifiedRating) !== -1) { qualifiedRating = "A"; qualifiedSpread = 1.20; }
     var targetIdx   = ratingOrder.indexOf(qualifiedRating);
 
     // Downgrade stickiness: only allow a downgrade every 2-3 quarters, so a
@@ -231,9 +231,9 @@ window.Market = (() => {
       market.rateHoldQuarters = (ph === "crisis" || ph === "warning" || ph === "aftershock")
         ? (Math.random() < 0.6 ? 1 : 2) : (Math.random() < 0.25 ? 1 : (Math.random() < 0.6 ? 2 : 3));
       if (rateMsg && typeof News !== "undefined" && News.add) {
-        if (rateMsg === "shock_up") News.add("The central bank hikes sharply to " + market.baseInterestRate.toFixed(2) + "% — REIT valuations under pressure.", "rating");
-        else if (rateMsg === "hike") News.add("Central bank raises its benchmark rate to " + market.baseInterestRate.toFixed(2) + "%.", "rating");
-        else if (rateMsg === "cut") News.add("Central bank cuts to " + market.baseInterestRate.toFixed(2) + "%.", "rating");
+        if (rateMsg === "shock_up") News.add(__LS("The central bank hikes sharply to ") + market.baseInterestRate.toFixed(2) + __LS("% — REIT valuations under pressure."), "rating");
+        else if (rateMsg === "hike") News.add(__LS("Central bank raises its benchmark rate to ") + market.baseInterestRate.toFixed(2) + "%.", "rating");
+        else if (rateMsg === "cut") News.add(__LS("Central bank cuts to ") + market.baseInterestRate.toFixed(2) + "%.", "rating");
       }
     } else if (market.rateHoldQuarters <= 0) {
       var roll = Math.random();
@@ -241,18 +241,18 @@ window.Market = (() => {
       if (roll < 0.06) {
         // Surprise inflation shock: +0.75 to +1.00
         delta = Math.random() < 0.5 ? 0.75 : 1.00;
-        rateMsg = "shock_up";
+        rateMsg = __LS("shock_up");
       } else if (roll < 0.66) {
         // Typical hike: +0.25 (sometimes +0.50)
         delta = Math.random() < 0.75 ? 0.25 : 0.50;
-        rateMsg = "hike";
+        rateMsg = __LS("hike");
       } else if (roll < 0.84) {
         // Hold — no change
         delta = 0;
       } else {
         // Relief cut: -0.25 (a breather)
         delta = -0.25;
-        rateMsg = "cut";
+        rateMsg = __LS("cut");
       }
       market.baseInterestRate = Math.round(
         clamp(market.baseInterestRate + delta, 0.5, 9.0) * 100
@@ -263,9 +263,9 @@ window.Market = (() => {
 
       // News headline for rate moves
       if (rateMsg && typeof News !== "undefined" && News.add) {
-        if (rateMsg === "shock_up") News.add("Inflation surprise: the Fed hikes rates sharply to " + market.baseInterestRate.toFixed(2) + "% — REIT valuations under pressure.", "rating");
-        else if (rateMsg === "hike") News.add("Fed raises its benchmark rate to " + market.baseInterestRate.toFixed(2) + "%.", "rating");
-        else if (rateMsg === "cut") News.add("Fed trims rates to " + market.baseInterestRate.toFixed(2) + "% — modest relief for property owners.", "rating");
+        if (rateMsg === "shock_up") News.add(__LS("Inflation surprise: the Fed hikes rates sharply to ") + market.baseInterestRate.toFixed(2) + __LS("% — REIT valuations under pressure."), "rating");
+        else if (rateMsg === "hike") News.add(__LS("Fed raises its benchmark rate to ") + market.baseInterestRate.toFixed(2) + "%.", "rating");
+        else if (rateMsg === "cut") News.add(__LS("Fed trims rates to ") + market.baseInterestRate.toFixed(2) + __LS("% — modest relief for property owners."), "rating");
       }
     }
     market.rateDirection = cycleDef.rateDirection;
@@ -280,8 +280,8 @@ window.Market = (() => {
     var ratePass     = baseRateMove * passK;      // normally ~60% of the rate move passes into cap rates
     var cycleComponent = cycleDef.capRateDelta * 0.35; // small residual cycle mood
     const capDelta = ratePass + cycleComponent + randBetween(-0.02, 0.02);
-    const sectors = ["office", "industrial", "multifamily", "retail"];
-    const locations = ["tier1", "tier2", "suburban"];
+    const sectors = [__LS("office"), __LS("industrial"), __LS("multifamily"), __LS("retail")];
+    const locations = [__LS("tier1"), __LS("tier2"), __LS("suburban")];
 
     // Sector-specific sensitivity (retail and office more volatile)
     const sectorSensitivity = {
@@ -375,17 +375,17 @@ window.Market = (() => {
     const direction = market.rateDirection;
 
     const cycleComment = {
-      expanding:   "Market fundamentals remain strong with healthy demand across most sectors.",
-      stable:      "Market conditions are broadly stable with few macro surprises this quarter.",
-      contracting: "Economic momentum is fading, and we are seeing early signs of tenant stress.",
-      recession:   "Recessionary conditions are weighing heavily on occupancy and valuations.",
+      expanding:   __LS("Market fundamentals remain strong with healthy demand across most sectors."),
+      stable:      __LS("Market conditions are broadly stable with few macro surprises this quarter."),
+      contracting: __LS("Economic momentum is fading, and we are seeing early signs of tenant stress."),
+      recession:   __LS("Recessionary conditions are weighing heavily on occupancy and valuations."),
     }[cycle];
 
     const rateComment = direction === "rising"
-      ? `Base rates ticked up to ${rate.toFixed(2)}%, increasing refinancing costs.`
+      ? __L`Base rates ticked up to ${rate.toFixed(2)}%, increasing refinancing costs.`
       : direction === "falling"
-      ? `Base rates eased to ${rate.toFixed(2)}%, providing some relief on new issuances.`
-      : `Base rates held steady at ${rate.toFixed(2)}%.`;
+      ? __L`Base rates eased to ${rate.toFixed(2)}%, providing some relief on new issuances.`
+      : __L`Base rates held steady at ${rate.toFixed(2)}%.`;
 
     return `${cycleComment} ${rateComment}`;
   }
@@ -410,9 +410,9 @@ window.Market = (() => {
   // ----------------------------------------------------------
   function init() {
     GameState.market.baseInterestRate = 3.0;   // mirror of state.js (round 3)
-    GameState.market.cycle = "stable";
+    GameState.market.cycle = __LS("stable");
     GameState.market.cycleQuartersRemaining = randInt(4, 8);
-    GameState.market.rateDirection = "flat";
+    GameState.market.rateDirection = __LS("flat");
     GameState.market.rateHoldQuarters = 3;   // no rate move for the first few quarters
 
     // Draw this run's macro storyline (arc.js). Difficulty defaults to normal
@@ -427,7 +427,7 @@ window.Market = (() => {
       retail:      { tier1: 8.4, tier2: 9.0, suburban: 10.35 },
     };
 
-    GameState.credit.rating = "BBB";
+    GameState.credit.rating = __LS("BBB");
     GameState.credit.spread = 1.80;
     GameState.credit.watchNegative = false;
     GameState.credit.covenantLimit = 0.60;     // round 10: a CFO can amend it to 65% once

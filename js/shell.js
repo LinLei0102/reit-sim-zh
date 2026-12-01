@@ -14,40 +14,43 @@
 
 window.REIT = (() => {
 
-  const TN = { office:'Office', industrial:'Industrial', retail:'Retail', multifamily:'Multifamily' };
-  const TI = { tier1:'Tier 1', tier2:'Tier 2', suburban:'Suburban' };
+  const TN = { office:__LS('Office'), industrial:__LS('Industrial'), retail:__LS('Retail'), multifamily:__LS('Multifamily') };
+  const TI = { tier1:__LS('Tier 1'), tier2:__LS('Tier 2'), suburban:__LS('Suburban') };
 
   /* Owners: taken from the master list so colours match the map legend. */
   const OWNERS = (window.PROPERTIES_MASTER && window.PROPERTIES_MASTER.OWNERS) || {
-    you:{ short:'You', color:'#1f9d55' }, none:{ short:'Private', color:'#8393a3' }
+    you:{ short:__LS('You'), color:'#1f9d55' }, none:{ short:__LS('Private'), color:'#8393a3' }
   };
 
   /* -- formatting --------------------------------------------------------- */
   const money = v => '$' + Number(v || 0).toFixed(1) + 'M';
   const pct   = v => Number(v || 0).toFixed(1) + '%';
   const esc   = s => String(s == null ? '' : s)
-                      .replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+                      .replace(/[<>&"]/g, c => ({'<':__LS('&lt;'),'>':__LS('&gt;'),'&':__LS('&amp;'),'"':__LS('&quot;')}[c]));
 
   function heldLabel(q) {
     if (q == null) return '—';
     const y = Math.floor(q / 4), r = q % 4;
-    if (!y) return q + ' qtr' + (q === 1 ? '' : 's');
-    return y + 'y' + (r ? ' ' + r + 'q' : '');
+    /* built by concatenation, so the units go through __UN (direct language
+       pick) rather than the dictionary: a bare " qtr" key would collide with
+       every other place that appends a unit. */
+    if (!y) return q + __UN(' qtrs', ' 个季度');
+    return y + __UN('y', '年') + (r ? ' ' + r + __UN('q', '季') : '');
   }
 
-  const photoSrc = key => 'assets/photos/' + key + '.jpg';
+  const photoSrc = key => 'assets/photos/' + key + __LS('.jpg');
   function photoImg(key, cls) {
-    if (!key) return '<div class="' + (cls || '') + '" style="background:#dde7f0;width:40px;height:40px;border-radius:6px"></div>';
-    return '<img class="' + (cls || '') + '" src="' + photoSrc(key) + '" alt="" loading="lazy">';
+    if (!key) return __LS('<div class="') + (cls || '') + __LS('" style="background:#dde7f0;width:40px;height:40px;border-radius:6px"></div>');
+    return __LS('<img class="') + (cls || '') + __LS('" src="') + photoSrc(key) + __LS('" alt="" loading="lazy">');
   }
 
   /* -- colour ramps ------------------------------------------------------- */
   const lerp = (a, b, t) => Math.round(a + (b - a) * t);
   const cl01 = t => Math.max(0, Math.min(1, t));
   /* round 35b: colours by cap rate again */
-  const capColor = c => { const t = cl01((c - 6.5) / 4);   return `rgb(${lerp(40,240,t)},${lerp(150,60,t)},${lerp(205,55,t)})`; };
-  const occColor = o => { const t = cl01((o - 74) / 24);   return `rgb(${lerp(214,45,t)},${lerp(70,165,t)},${lerp(60,90,t)})`; };
-  const valColor = v => { const t = cl01((v - 15) / 110);  return `rgb(${lerp(150,20,t)},${lerp(190,70,t)},${lerp(225,140,t)})`; };
+  const capColor = c => { const t = cl01((c - 6.5) / 4);   return __L`rgb(${lerp(40,240,t)},${lerp(150,60,t)},${lerp(205,55,t)})`; };
+  const occColor = o => { const t = cl01((o - 74) / 24);   return __L`rgb(${lerp(214,45,t)},${lerp(70,165,t)},${lerp(60,90,t)})`; };
+  const valColor = v => { const t = cl01((v - 15) / 110);  return __L`rgb(${lerp(150,20,t)},${lerp(190,70,t)},${lerp(225,140,t)})`; };
 
   /* -- the clock, now real ------------------------------------------------ */
   const clock = {
@@ -78,7 +81,7 @@ window.REIT = (() => {
       n:      p.name,
       t:      p.sector,
       ti:     p.location,
-      o:      owner || 'none',
+      o:      owner || __LS('none'),
       v:      Math.round(value * 10) / 10,
       /* Live cap rate, not the baseline — what the asset actually yields now. */
       cap:    price > 0 ? Math.round(stab / price * 1000) / 10 : 0,      // round 35b: cap rate on the price (asking, or value)
@@ -96,7 +99,7 @@ window.REIT = (() => {
       basis:  p.purchasePrice,
       held:   p.quarterOwned,
       yoc:    (p.purchasePrice > 0) ? Math.round(noi / p.purchasePrice * 1000) / 10 : null,
-      status: p.reno ? 'renovating' : p.constructionType === 'land' ? 'land' : p.constructionType === 'development' ? 'building' : p.underConstruction ? (p.renovating ? 'renovating' : 'leaseup') : 'active',
+      status: p.reno ? __LS('renovating') : p.constructionType === 'land' ? __LS('land') : p.constructionType === 'development' ? __LS('building') : p.underConstruction ? (p.renovating ? __LS('renovating') : __LS('leaseup')) : __LS('active'),
       story:  p.story || '',
       traits: p.traits || [],
       count:  window.Tenants ? Tenants.countLabel(p) : '',
@@ -110,8 +113,8 @@ window.REIT = (() => {
 
   /* The whole city, rebuilt from live state each time it is asked for. */
   function city() {
-    const mine   = (GameState.portfolio     || []).map(p => view(p, 'you'));
-    const market = (GameState.propertyMarket || []).map(p => view(p, 'none'));
+    const mine   = (GameState.portfolio     || []).map(p => view(p, __LS('you')));
+    const market = (GameState.propertyMarket || []).map(p => view(p, __LS('none')));
     const rivals = (GameState.cityRivals     || []).map(p => view(p, p.owner));
     const lots   = (GameState.devLots        || [])
                      .filter(l => l.unlockQuarter <= clock.quarter);
@@ -151,15 +154,15 @@ window.REIT = (() => {
      real Properties.buyProperty(); the rest are not wired to the engine yet. */
   function closeModal() {
     const m = document.getElementById('v2mask');
-    if (m) m.style.display = 'none';
+    if (m) m.style.display = __LS('none');
   }
 
   function ensureMask() {
     let m = document.getElementById('v2mask');
     if (!m) {
-      m = document.createElement('div');
-      m.id = 'v2mask';
-      m.innerHTML = '<div id="v2modal"></div>';
+      m = document.createElement(__LS('div'));
+      m.id = __LS('v2mask');
+      m.innerHTML = __LS('<div id="v2modal"></div>');
       document.body.appendChild(m);
       m.onclick = e => { if (e.target.id === 'v2mask') closeModal(); };
     }
@@ -171,43 +174,43 @@ window.REIT = (() => {
     if (!o) return;
     const isLot = !o.t;
     const name  = o.n || o.name;
-    let title = '', cta = 'Confirm', body = '', base = 0, min = 85, max = 140, start = 100;
+    let title = '', cta = __LS('Confirm'), body = '', base = 0, min = 85, max = 140, start = 100;
 
     if (action === 'list') {
-      title = 'List for sale'; cta = 'List property'; base = o.v; min = 80; max = 130; start = 105;
-      body = note('Set an asking price. Below valuation sells fast; above it may sit for quarters.');
+      title = __LS('List for sale'); cta = __LS('List property'); base = o.v; min = 80; max = 130; start = 105;
+      body = note(__LS('Set an asking price. Below valuation sells fast; above it may sit for quarters.'));
     } else if (action === 'buy') {
-      title = 'Buy this property'; cta = 'Complete purchase'; base = o.ask || o.v;
-      body = note('Cash purchase at the asking price, plus transaction fees. This one is live — it will actually buy the building.');
+      title = __LS('Buy this property'); cta = __LS('Complete purchase'); base = o.ask || o.v;
+      body = note(__LS('Cash purchase at the asking price, plus transaction fees. This one is live — it will actually buy the building.'));
     } else if ((action === 'offer' || action === 'bid') && window.Deals) {   // round 22: wired (deals.js)
       if (action === 'offer') Deals.openOffer(id); else Deals.openLot(id);
       return;
     } else if (action === 'offer') {
-      title = 'Unsolicited offer'; cta = 'Submit offer'; base = o.v;
-      body = note('Not yet wired to the engine. In the finished game the owner takes one to two quarters to accept, counter or refuse.');
+      title = __LS('Unsolicited offer'); cta = __LS('Submit offer'); base = o.v;
+      body = note(__LS('Not yet wired to the engine. In the finished game the owner takes one to two quarters to accept, counter or refuse.'));
     } else if (action === 'bid') {
-      title = 'Bid for development land'; cta = 'Place bid'; base = o.cost; min = 90; max = 160;
-      body = note('Not yet wired to the engine. Auctions will resolve over two quarters, with rivals bidding against you.');
+      title = __LS('Bid for development land'); cta = __LS('Place bid'); base = o.cost; min = 90; max = 160;
+      body = note(__LS('Not yet wired to the engine. Auctions will resolve over two quarters, with rivals bidding against you.'));
     } else if (action === 'map') {
-      title = 'Locate on map'; cta = 'Go to map';
-      body = note('Switches to the map and highlights this property.');
+      title = __LS('Locate on map'); cta = __LS('Go to map');
+      body = note(__LS('Switches to the map and highlights this property.'));
     }
 
     if (base) {
-      body += '<div class="big" id="v2pv">' + money(base * start / 100) + '</div>' +
-              '<div class="sml" id="v2pn"></div>' +
-              '<input type="range" id="v2pr" min="' + min + '" max="' + max + '" value="' + start + '">';
+      body += __LS('<div class="big" id="v2pv">') + money(base * start / 100) + __LS('</div>') +
+              __LS('<div class="sml" id="v2pn"></div>') +
+              __LS('<input type="range" id="v2pr" min="') + min + __LS('" max="') + max + __LS('" value="') + start + '">';
     }
 
     ensureMask();
     document.getElementById('v2modal').innerHTML =
-      '<div class="mh">' + photoImg(o.ph) +
-        '<div><div style="font-weight:800">' + esc(name) + '</div>' +
-        '<div class="sml">' + title + '</div></div></div>' +
-      '<div class="mb">' + body + '</div>' +
-      '<div class="mf"><button class="btn2" id="v2mc">Cancel</button>' +
-      '<button class="btn2 p" id="v2mo">' + cta + '</button></div>';
-    document.getElementById('v2mask').style.display = 'flex';
+      __LS('<div class="mh">') + photoImg(o.ph) +
+        __LS('<div><div style="font-weight:800">') + esc(name) + __LS('</div>') +
+        __LS('<div class="sml">') + title + __LS('</div></div></div>') +
+      __LS('<div class="mb">') + body + __LS('</div>') +
+      __LS('<div class="mf"><button class="btn2" id="v2mc">Cancel</button>') +
+      __LS('<button class="btn2 p" id="v2mo">') + cta + __LS('</button></div>');
+    document.getElementById('v2mask').style.display = __LS('flex');
 
     const pr = document.getElementById('v2pr');
     if (pr) {
@@ -216,8 +219,8 @@ window.REIT = (() => {
         document.getElementById('v2pv').textContent = money(base * f);
         const d = (f - 1) * 100;
         document.getElementById('v2pn').textContent =
-          (d >= 0 ? '+' : '') + d.toFixed(0) + '% vs ' +
-          (action === 'list' ? 'valuation' : action === 'bid' ? 'guide price' : 'asking');
+          (d >= 0 ? '+' : '') + d.toFixed(0) + __LS('% vs ') +
+          (action === 'list' ? __LS('valuation') : action === 'bid' ? __LS('guide price') : __LS('asking'));
       };
       pr.oninput = upd; upd();
     }
@@ -226,7 +229,7 @@ window.REIT = (() => {
     document.getElementById('v2mo').onclick = () => {
       closeModal();
       if (action === 'map') {
-        if (typeof showView === 'function') showView('map');
+        if (typeof showView === 'function') showView(__LS('map'));
         if (window.MAP && MAP.flash) MAP.flash(id);
         return;
       }
@@ -239,7 +242,7 @@ window.REIT = (() => {
       }
     };
   }
-  const note = t => '<p style="margin:0 0 10px;color:var(--v2-muted);font-size:12px;">' + t + '</p>';
+  const note = t => __LS('<p style="margin:0 0 10px;color:var(--v2-muted);font-size:12px;">') + t + '</p>';
 
   /* Called by v1's newGame and after each quarter so the new tabs stay live. */
   function refresh() {
@@ -261,32 +264,32 @@ window.REIT = (() => {
     if (Revolver.settle) Revolver.settle();   // round 46: conditions already met are lifted
     const R = GameState.revolver, m = v => '$' + v.toFixed(1) + 'M';
     const used = Revolver.drawn(), pct = R.limit ? Math.min(100, used / R.limit * 100) : 0;
-    const row = (k, v, cls) => '<div class="rcf-r"><span class="has-tip-k">' + k + '</span><b class="' + (cls || '') + '">' + v + '</b></div>';
+    const row = (k, v, cls) => __LS('<div class="rcf-r"><span class="has-tip-k">') + k + __LS('</span><b class="') + (cls || '') + '">' + v + __LS('</b></div>');
     box.innerHTML =
-      '<div class="rcf-bar"><div style="width:' + pct.toFixed(0) + '%" class="' + (pct > 75 ? 'hi' : '') + '"></div></div>' +
-      row('Line', m(R.limit)) +
-      row('Drawn', m(used), used > 0 ? 'down' : '') +
-      row('Available', R.frozen ? 'frozen' : m(Revolver.available()), R.frozen ? 'down' : '') +
-      row('Rate on what you draw', Revolver.rate().toFixed(2) + '% (floating)') +
-      row('Fee on the unused line', Revolver.FEE.toFixed(2) + '% a year') +
-      row('Next review', 'Y' + Revolver.yq(R.renewAt)) +
+      __LS('<div class="rcf-bar"><div style="width:') + pct.toFixed(0) + __LS('%" class="') + (pct > 75 ? __LS('hi') : '') + __LS('"></div></div>') +
+      row(__LS('Line'), m(R.limit)) +
+      row(__LS('Drawn'), m(used), used > 0 ? __LS('down') : '') +
+      row(__LS('Available'), R.frozen ? __LS('frozen') : m(Revolver.available()), R.frozen ? __LS('down') : '') +
+      row(__LS('Rate on what you draw'), Revolver.rate().toFixed(2) + __LS('% (floating)')) +
+      row(__LS('Fee on the unused line'), Revolver.FEE.toFixed(2) + __LS('% a year')) +
+      row(__LS('Next review'), 'Y' + Revolver.yq(R.renewAt)) +
       (function () {   // round 10: the bond covenant, where you can see it
-        const lim = Financials.covenantLimit(), d2a = GameState.ratios.debtToAssets || 0, cfo = window.Staff && Staff.hasRole && Staff.hasRole('financial');
-        return '<div class="rcf-c"><b>Bond covenant:</b> total debt at most ' + Math.round(lim * 100) + '% of assets (you: ' + Math.round(d2a * 100) + '%).' +
-          (lim < 0.65 ? ' <button class="rcf-fav" id="rcf-amend"' + (cfo ? '' : ' disabled title="Needs a CFO"') + '>Ask bondholders for 65% (' + (cfo ? 'consent fee $' + Financials.consentFee() + 'M' : 'needs a CFO') + ')</button>' : ' <span class="sml-note">Amended once already.</span>') + '</div>';
+        const lim = Financials.covenantLimit(), d2a = GameState.ratios.debtToAssets || 0, cfo = window.Staff && Staff.hasRole && Staff.hasRole(__LS('financial'));
+        return __LS('<div class="rcf-c"><b>Bond covenant:</b> total debt at most ') + Math.round(lim * 100) + __LS('% of assets (you: ') + Math.round(d2a * 100) + '%).' +
+          (lim < 0.65 ? __LS(' <button class="rcf-fav" id="rcf-amend"') + (cfo ? '' : __LS(' disabled title="Needs a CFO"')) + __LS('>Ask bondholders for 65% (') + (cfo ? __LS('consent fee $') + Financials.consentFee() + 'M' : __LS('needs a CFO')) + __LS(')</button>') : __LS(' <span class="sml-note">Amended once already.</span>')) + __LS('</div>');
       })() +
-      (R.conditions.length ? '<div class="rcf-c"><b>Bank conditions</b>' + R.conditions.map((c, i) => '<div>\u2022 ' + Revolver.COND[c.id].text(c) +
-          ' <button class="rcf-fav" data-lift="' + i + '"' + (Revolver.canFavour('lift') ? '' : ' disabled') + ' title="The Chairman asks the bank to drop it">Lift (' + Revolver.FAVOUR.lift + ' capital)</button></div>').join('') + '</div>' : '') +
-      (R.frozen ? '<div class="rcf-c bad"><b>Frozen: repay only.</b> No new draws; profits pay down the ' + m(used) + ' you owe. Needing more than that is a default. Fully repaid for two quarters, the bank reopens the line, smaller.' +
-          '<div style="margin-top:6px"><button class="rcf-fav" data-thaw="1"' + (Revolver.canFavour('thaw') ? '' : ' disabled') + '>Call in a favour: reopen now (' + Revolver.FAVOUR.thaw + ' capital)</button> <span class="sml-note">line 80% of today, +0.50% rate</span></div></div>' : '') +
-      '<div class="sml-note">Political capital: ' + ((GameState.board && GameState.board.politicalCapital) || 0) + ' / ' + ((GameState.board && GameState.board.maxCapital) || 8) + '. The Chairman can call the bank for you. ' +
-        'More ways to earn and spend it in the Dealroom.</div>' +
-      '<div class="sml-note" style="margin-top:6px">Cash below zero draws on this line automatically; cash above zero repays it. Run past the line and the company defaults.</div>';
+      (R.conditions.length ? __LS('<div class="rcf-c"><b>Bank conditions</b>') + R.conditions.map((c, i) => __LS('<div>\u2022 ') + Revolver.COND[c.id].text(c) +
+          __LS(' <button class="rcf-fav" data-lift="') + i + '"' + (Revolver.canFavour(__LS('lift')) ? '' : __LS(' disabled')) + __LS(' title="The Chairman asks the bank to drop it">Lift (') + Revolver.FAVOUR.lift + __LS(' capital)</button></div>')).join('') + __LS('</div>') : '') +
+      (R.frozen ? __LS('<div class="rcf-c bad"><b>Frozen: repay only.</b> No new draws; profits pay down the ') + m(used) + __LS(' you owe. Needing more than that is a default. Fully repaid for two quarters, the bank reopens the line, smaller.') +
+          __LS('<div style="margin-top:6px"><button class="rcf-fav" data-thaw="1"') + (Revolver.canFavour(__LS('thaw')) ? '' : __LS(' disabled')) + __LS('>Call in a favour: reopen now (') + Revolver.FAVOUR.thaw + __LS(' capital)</button> <span class="sml-note">line 80% of today, +0.50% rate</span></div></div>') : '') +
+      __LS('<div class="sml-note">Political capital: ') + ((GameState.board && GameState.board.politicalCapital) || 0) + ' / ' + ((GameState.board && GameState.board.maxCapital) || 8) + __LS('. The Chairman can call the bank for you. ') +
+        __LS('More ways to earn and spend it in the Dealroom.</div>') +
+      __LS('<div class="sml-note" style="margin-top:6px">Cash below zero draws on this line automatically; cash above zero repays it. Run past the line and the company defaults.</div>');
     const am = document.getElementById('rcf-amend');
-    if (am) am.onclick = e => { e.stopPropagation(); const r = Financials.amendCovenant(); if (window.UI && UI.showToast) UI.showToast(r.message, r.success ? 'success' : 'error'); if (window.UI && UI.renderAll) UI.renderAll(); };
+    if (am) am.onclick = e => { e.stopPropagation(); const r = Financials.amendCovenant(); if (window.UI && UI.showToast) UI.showToast(r.message, r.success ? __LS('success') : __LS('error')); if (window.UI && UI.renderAll) UI.renderAll(); };
     box.querySelectorAll('.rcf-fav:not(#rcf-amend)').forEach(bt => bt.onclick = () => {
       const msg = bt.dataset.thaw ? Revolver.thaw() : Revolver.liftCondition(+bt.dataset.lift);
-      if (msg && window.UI && UI.showToast) UI.showToast(msg, 'success');
+      if (msg && window.UI && UI.showToast) UI.showToast(msg, __LS('success'));
       if (window.UI && UI.renderAll) UI.renderAll(); else creditLine();
     });
   }
@@ -306,8 +309,8 @@ window.REIT = (() => {
     });
     let note = document.getElementById('fin-first-q');
     if (!note) {
-      note = document.createElement('div'); note.id = 'fin-first-q'; note.className = 'fin-note';
-      note.textContent = 'Results appear after your first quarter. Make your moves, then press Advance quarter.';
+      note = document.createElement(__LS('div')); note.id = __LS('fin-first-q'); note.className = __LS('fin-note');
+      note.textContent = __LS('Results appear after your first quarter. Make your moves, then press Advance quarter.');
       const pnl = fin.querySelector('.pnl-table'); if (pnl) pnl.parentNode.insertBefore(note, pnl);
     }
   }
@@ -321,17 +324,17 @@ window.REIT = (() => {
     const t = G.meta || {}, hist = G.history || [];
 
     const nm = document.getElementById('tb-co');
-    if (nm) nm.textContent = (co.name || 'My REIT').toUpperCase();
+    if (nm) nm.textContent = (co.name || __LS('My REIT')).toUpperCase();
     const sub = document.getElementById('tb-sub');
     // round 41: the score, always in sight: your own wealth under the company's name
     if (sub) {
       const w = window.Pay && Pay.wealth ? Pay.wealth() : null;
-      if (w) { sub.textContent = 'You: $' + w.total.toFixed(1) + 'M'; sub.classList.add('tb-you');
-        sub.title = 'Your own money: salary, bonuses, vested shares and their dividends.' + (w.unvestedValue > 0 ? ' Unvested shares ($' + w.unvestedValue.toFixed(1) + 'M) are lost if you are fired.' : '') + ' This is your score at the end of Year 15.'; }
-      else sub.textContent = 'Riverton';
+      if (w) { sub.textContent = __LS('You: $') + w.total.toFixed(1) + 'M'; sub.classList.add('tb-you');
+        sub.title = __LS('Your own money: salary, bonuses, vested shares and their dividends.') + (w.unvestedValue > 0 ? __LS(' Unvested shares ($') + w.unvestedValue.toFixed(1) + __LS('M) are lost if you are fired.') : '') + __LS(' This is your score at the end of Year 15.'); }
+      else sub.textContent = __LS('Riverton');
     }
     const dt = document.getElementById('tb-date');
-    if (dt) dt.innerHTML = 'Year ' + Math.min(15, t.year || 1) + ' <b>Q' + (t.quarter || 1) + '</b><span>of 15</span>';
+    if (dt) dt.innerHTML = __LS('Year ') + Math.min(15, t.year || 1) + ' <b>Q' + (t.quarter || 1) + __LS('</b><span>of 15</span>');
 
     /* Starting price for TSR. Captured once per game; newGame() builds a
        fresh GameState, so this resets itself. */
@@ -348,36 +351,36 @@ window.REIT = (() => {
     /* Cash below zero is the credit line in use (revolver.js): say how much is left. */
     const cashCell = c => {
       const R = window.Revolver && G.revolver ? G.revolver : null;
-      if (c >= 0 || !R) return cell('Cash', '$' + c.toFixed(1) + 'M');
-      const left = R.frozen ? 'line frozen' : '$' + Revolver.available().toFixed(0) + 'M line left';
-      return '<div class="hud" title="Below zero you are drawing on your credit line. Run past it and the company defaults.">' +
-        '<div class="k">Cash</div><div class="v down">\u2212$' + (-c).toFixed(1) + 'M</div><div class="sub">' + left + '</div></div>';
+      if (c >= 0 || !R) return cell(__LS('Cash'), '$' + c.toFixed(1) + 'M');
+      const left = R.frozen ? __LS('line frozen') : '$' + Revolver.available().toFixed(0) + __LS('M line left');
+      return __LS('<div class="hud" title="Below zero you are drawing on your credit line. Run past it and the company defaults.">') +
+        __LS('<div class="k">Cash</div><div class="v down">\u2212$') + (-c).toFixed(1) + __LS('M</div><div class="sub">') + left + __LS('</div></div>');
     };
     /* round 37: the top bar shows the ECONOMY (the crisis storyline), not our company's own state */
     const ecoCell = () => {
-      const ph = window.Arc && Arc.phase ? Arc.phase() : 'cheap';
-      const E = { cheap: ['Calm', 'stable', 'Money is cheap and the economy is steady.'], late: ['Calm', 'stable', 'The economy is steady.'],
-                  warning: ['Storm warning', 'distress', 'Warning signs: banks and bond buyers are nervous. A downturn is coming.'],
-                  crisis: ['Crisis', 'crisis', 'The economy is in crisis: rents, values and lenders are all under pressure.'],
-                  recovery: ['Recovering', 'opportunity', 'The worst is over. Buildings are still cheap.'],
-                  aftershock: ['Aftershock', 'crisis', 'A second, smaller shock.'] }[ph] || ['Calm', 'stable', ''];
-      return '<div class="hud" title="' + E[2] + '"><div class="k">Economy</div><div class="v sit-' + E[1] + '">' + E[0] + '</div></div>';
+      const ph = window.Arc && Arc.phase ? Arc.phase() : __LS('cheap');
+      const E = { cheap: [__LS('Calm'), __LS('stable'), __LS('Money is cheap and the economy is steady.')], late: [__LS('Calm'), __LS('stable'), __LS('The economy is steady.')],
+                  warning: [__LS('Storm warning'), __LS('distress'), __LS('Warning signs: banks and bond buyers are nervous. A downturn is coming.')],
+                  crisis: [__LS('Crisis'), __LS('crisis'), __LS('The economy is in crisis: rents, values and lenders are all under pressure.')],
+                  recovery: [__LS('Recovering'), __LS('opportunity'), __LS('The worst is over. Buildings are still cheap.')],
+                  aftershock: [__LS('Aftershock'), __LS('crisis'), __LS('A second, smaller shock.')] }[ph] || [__LS('Calm'), __LS('stable'), ''];
+      return __LS('<div class="hud" title="') + E[2] + __LS('"><div class="k">Economy</div><div class="v sit-') + E[1] + '">' + E[0] + __LS('</div></div>');
     };
     const signed = (v, dp, unit) => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(dp) + unit;
     const cell = (k, v, extra, cls, opt) =>
-      '<div class="hud' + (opt ? ' opt' : '') + '"><div class="k">' + k + '</div>' +
-      '<div class="v' + (cls ? ' ' + cls : '') + '">' + v + (extra || '') + '</div></div>';
+      __LS('<div class="hud') + (opt ? __LS(' opt') : '') + __LS('"><div class="k">') + k + __LS('</div>') +
+      __LS('<div class="v') + (cls ? ' ' + cls : '') + '">' + v + (extra || '') + __LS('</div></div>');
 
     box.innerHTML =
       cashCell(bal.cash || 0) +
-      cell('Retained last qtr',
-           rc == null ? '\u2014' : '<span class="' + (rc >= 0 ? 'up' : 'down') + '">' +
-             (rc >= 0 ? '\u25b2 ' : '\u25bc ') + '$' + Math.abs(rc).toFixed(1) + 'M</span>', '', '', true) +
-      cell('Share price', '$' + price.toFixed(2),
-           hist.length ? '<span class="s ' + (tsr >= 0 ? 'up' : 'down') + '" title="Total return since you took over, dividends included">' +
-             signed(tsr, 0, '%') + '</span>' : '') +
-      cell('Debt / assets', d2a.toFixed(0) + '%', '', d2a > 60 ? 'down' : '', true) +
-      '<div class="hud" title="Your credit rating sets the spread you pay over the central bank base rate on new bonds and the credit line. It follows debt / assets and interest cover; like the real agencies, it counts preferred shares as half debt and their dividends next to interest."><div class="k">Rating \u00b7 base rate</div><div class="v"><span class="' + (/^A/.test(G.credit.rating) ? 'up' : /^B{1,2}$/.test(G.credit.rating) || /^C/.test(G.credit.rating) ? 'down' : '') + '">' + (G.credit.rating || '\u2014') + '</span> \u00b7 ' + (G.market.baseInterestRate || 0).toFixed(2) + '%</div></div>' +
+      cell(__LS('Retained last qtr'),
+           rc == null ? '\u2014' : __LS('<span class="') + (rc >= 0 ? __LS('up') : __LS('down')) + '">' +
+             (rc >= 0 ? '\u25b2 ' : '\u25bc ') + '$' + Math.abs(rc).toFixed(1) + __LS('M</span>'), '', '', true) +
+      cell(__LS('Share price'), '$' + price.toFixed(2),
+           hist.length ? __LS('<span class="s ') + (tsr >= 0 ? __LS('up') : __LS('down')) + __LS('" title="Total return since you took over, dividends included">') +
+             signed(tsr, 0, '%') + __LS('</span>') : '') +
+      cell(__LS('Debt / assets'), d2a.toFixed(0) + '%', '', d2a > 60 ? __LS('down') : '', true) +
+      __LS('<div class="hud" title="Your credit rating sets the spread you pay over the central bank base rate on new bonds and the credit line. It follows debt / assets and interest cover; like the real agencies, it counts preferred shares as half debt and their dividends next to interest."><div class="k">Rating \u00b7 base rate</div><div class="v"><span class="') + (/^A/.test(G.credit.rating) ? __LS('up') : /^B{1,2}$/.test(G.credit.rating) || /^C/.test(G.credit.rating) ? __LS('down') : '') + '">' + (G.credit.rating || '\u2014') + __LS('</span> \u00b7 ') + (G.market.baseInterestRate || 0).toFixed(2) + __LS('%</div></div>') +
       ecoCell();
     // round 20: the retained-cash cell is the first to go on narrower screens (the inbox shows it every quarter)
     box.innerHTML = box.innerHTML.replace('<div class="hud opt"><div class="k">Retained last qtr', '<div class="hud opt hud-rc"><div class="k">Retained last qtr');

@@ -9,8 +9,8 @@ window.GameState = {
   // PLAYER IDENTITY
   // ----------------------------------------------------------
   player: {
-    name:     "CEO",
-    reitName: "My",   // auto-appends REIT in display
+    name:     __LS("CEO"),
+    reitName: __LS("My"),   // auto-appends REIT in display
   },
 
   // ----------------------------------------------------------
@@ -31,7 +31,7 @@ window.GameState = {
   // COMPANY
   // ----------------------------------------------------------
   company: {
-    name:                 "My REIT",   // built from player.reitName
+    name:                 __LS("My REIT"),   // built from player.reitName
     sharePrice:           10.00,
     sharesOutstanding:    10,          // millions
     compShares:           0,           // round 24: of which paid as pay (CEO vesting, directors), mirrored in newGame()
@@ -77,7 +77,7 @@ window.GameState = {
       maturityQuarter:      2,
       maturityYear:         4,
       quartersUntilMaturity:13,
-      label:                "5.0% Sr Notes due Y4Q2",
+      label:                __LS("5.0% Sr Notes due Y4Q2"),
     },
     {
       id:                   "d002",
@@ -86,7 +86,7 @@ window.GameState = {
       maturityQuarter:      4,
       maturityYear:         6,
       quartersUntilMaturity:23,
-      label:                "5.5% Sr Notes due Y6Q4",
+      label:                __LS("5.5% Sr Notes due Y6Q4"),
     },
   ],
 
@@ -94,7 +94,7 @@ window.GameState = {
   // CREDIT RATING
   // ----------------------------------------------------------
   credit: {
-    rating:        "BBB",
+    rating:        __LS("BBB"),
     spread:        1.5,
     watchNegative: false,
   },
@@ -110,9 +110,9 @@ window.GameState = {
       multifamily: { tier1: 7.3, tier2: 7.9, suburban: 8.75 },
       retail:      { tier1: 8.4, tier2: 9.0, suburban: 10.35 },
     },
-    cycle:                  "stable",
+    cycle:                  __LS("stable"),
     cycleQuartersRemaining: 8,
-    rateDirection:          "flat",
+    rateDirection:          __LS("flat"),
   },
 
   // ----------------------------------------------------------
@@ -170,7 +170,7 @@ window.GameState = {
     // Legacy pressure display fields
     pressurePoints: 0,
     maxPressure:    8,
-    mood:           "neutral",
+    mood:           __LS("neutral"),
     pressureLog:    [],
     thresholds:     { dividendCoverage: 1.0, debtToAssets: 0.60, occupancy: 0.80, ffoGrowth: 0 },
     year1Score:     { dividendMaintained: true, occupancyOk: true, leverageOk: true, cashOk: true, noiGrowth: true },
@@ -218,7 +218,7 @@ window.GameState = {
   // HELPERS
   // ----------------------------------------------------------
   currentPeriodLabel() {
-    return `Year ${this.meta.year}, Q${this.meta.quarter}`;
+    return __L`Year ${this.meta.year}, Q${this.meta.quarter}`;
   },
 
   totalQuartersElapsed() {

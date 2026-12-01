@@ -20,18 +20,18 @@
 
 window.Rivals = (() => {
 
-  const KEYS = ['wex', 'ren', 'hal'];
+  const KEYS = [__LS('wex'), __LS('ren'), __LS('hal')];
   const STYLE = {
-    wex: { ceo: 'Eleanor Whitcombe', face: 'assets/faces/ceo_wex.jpg', quote: 'We buy quality, and we never overpay.',
-           style: 'Cautious. Low debt, quality industrial and apartments. Buys when others panic.',
+    wex: { ceo: __LS('Eleanor Whitcombe'), face: 'assets/faces/ceo_wex.jpg', quote: __LS('We buy quality, and we never overpay.'),
+           style: __LS('Cautious. Low debt, quality industrial and apartments. Buys when others panic.'),
            lev: 0.30, maxLev: 0.42, payout: 0.70, spread: 1.2, buyP: 0.10, crisisBuyP: 0.35, sellP: 0.03, crisisSellP: 0.0,
            wants: p => (p.sector === 'industrial' || p.sector === 'multifamily') && p.location !== 'suburban' },
-    ren: { ceo: 'Brett Kessler', face: 'assets/faces/ceo_ren.jpg', quote: 'Second place is the first loser.',
-           style: 'Aggressive. Heavy borrowing, office and retail trophies. Exposed when rates jump.',
+    ren: { ceo: __LS('Brett Kessler'), face: 'assets/faces/ceo_ren.jpg', quote: __LS('Second place is the first loser.'),
+           style: __LS('Aggressive. Heavy borrowing, office and retail trophies. Exposed when rates jump.'),
            lev: 0.50, maxLev: 0.62, payout: 0.85, spread: 2.2, buyP: 0.22, crisisBuyP: 0.04, sellP: 0.04, crisisSellP: 0.30,
            wants: p => p.sector === 'office' || p.sector === 'retail' },
-    hal: { ceo: 'Walter Halden', face: 'assets/faces/ceo_hal.jpg', quote: 'The suburbs pay the rent. Downtown pays the architects.',
-           style: 'Yield chaser. Cheap suburban property, almost all profit paid out. Fragile in a downturn.',
+    hal: { ceo: __LS('Walter Halden'), face: 'assets/faces/ceo_hal.jpg', quote: __LS('The suburbs pay the rent. Downtown pays the architects.'),
+           style: __LS('Yield chaser. Cheap suburban property, almost all profit paid out. Fragile in a downturn.'),
            lev: 0.40, maxLev: 0.52, payout: 0.92, spread: 1.8, buyP: 0.16, crisisBuyP: 0.06, sellP: 0.03, crisisSellP: 0.15,
            wants: p => p.location === 'suburban' },
   };
@@ -62,13 +62,13 @@ window.Rivals = (() => {
     KEYS.forEach(k => {
       const S = STYLE[k], V = value(k);
       const r = { key: k, cash: fmt(V * 0.05), debt: fmt(V * S.lev), rate: marketRate(k), shares: 0, dps: 0, price: 0, startPrice: 0,
-                  hist: [], moves: [], staff: [], rating: 'BBB', lowCover: 0 };
+                  hist: [], moves: [], staff: [], rating: __LS('BBB'), lowCover: 0 };
       GameState.rivals[k] = r;
       r.shares = Math.max(4, Math.round((V + r.cash - r.debt) / 16 * 10) / 10);      // NAV ~ $16 a share, like yours
       const affo = affoQ(k); r.dps = fmt(Math.max(0.01, S.payout * affo / r.shares));
       r.price = fmt(fair(k)); r.startPrice = r.price;
       // two key people each, from the shared face pool (never offered to you while they work there)
-      ['cfo', 'acquisitions'].forEach(role => {
+      [__LS('cfo'), __LS('acquisitions')].forEach(role => {
         if (!window.Staff || !Staff.generateCandidate) return;
         const c = Staff.generateCandidate(role, used); used.push(c.portrait);
         r.staff.push({ role, title: c.title, name: c.name, portrait: c.portrait, skill: c.skill, stars: c.stars });
@@ -115,7 +115,7 @@ window.Rivals = (() => {
       // dividend: cut after two uncovered quarters; otherwise creep toward the payout target
       if (r.lowCover >= 2 && r.dps > 0.01) {
         r.dps = fmt(r.dps * 0.7); r.lowCover = 0;
-        move(k, OWN(k).short + ' cut its dividend by 30%.', 4, out);
+        move(k, OWN(k).short + __LS(' cut its dividend by 30%.'), 4, out);
       } else {
         const target = S.payout * Math.max(0, affo) / r.shares;
         if (target > r.dps * 1.02) r.dps = fmt(Math.min(target, r.dps * 1.02));
@@ -132,22 +132,22 @@ window.Rivals = (() => {
       if (!holdsOn && (r.cash < -0.05 * V || lev > S.maxLev + 0.05)) {
         const p = bldg(k).sort((a, b) => a.occupancy - b.occupancy)[0];
         if (p && bldg(k).length > 2 && window.War && War.blockSale && War.blockSale(k, p, out)) { /* round 13: you talked the buyer out of it */ }
-        else if (p && bldg(k).length > 2) { const px = fmt(p.currentValue * 0.88); dispose(k, p, px); move(k, OWN(k).short + ' sold ' + p.name + ' under pressure, for ' + money(px) + '. It is on the market.', 6, out); }
+        else if (p && bldg(k).length > 2) { const px = fmt(p.currentValue * 0.88); dispose(k, p, px); move(k, OWN(k).short + __LS(' sold ') + p.name + __LS(' under pressure, for ') + money(px) + __LS('. It is on the market.'), 6, out); }
         else if (r.price > 0.5) {
           // down to its last buildings: a rescue share sale at a deep discount (it survives, its shareholders don't enjoy it)
           const n = fmt(r.shares * 0.35), px = fmt(r.price * 0.7), raised = fmt(n * px);
           r.shares = fmt(r.shares + n); r.cash = fmt(r.cash + raised); r.price = fmt(r.price * 0.85);
-          move(k, OWN(k).short + ' sold new shares at a 30% discount to stay afloat (' + money(raised) + ').', 7, out);
+          move(k, OWN(k).short + __LS(' sold new shares at a 30% discount to stay afloat (') + money(raised) + ').', 7, out);
         }
       } else if (!holdsOn && rnd() < (crisis ? S.crisisSellP : S.sellP)) {
         const pool = bldg(k).filter(p => !S.wants(p)); const p = (pool.length ? pool : bldg(k)).sort((a, b) => a.currentValue - b.currentValue)[0];
         if (p && bldg(k).length > 2 && window.War && War.blockSale && War.blockSale(k, p, out)) { /* blocked */ }
-        else if (p && bldg(k).length > 2) { const px = fmt(p.currentValue); dispose(k, p, px); move(k, OWN(k).short + ' put ' + p.name + ' up for sale (' + money(px) + ').', 2, out); }
+        else if (p && bldg(k).length > 2) { const px = fmt(p.currentValue); dispose(k, p, px); move(k, OWN(k).short + __LS(' put ') + p.name + __LS(' up for sale (') + money(px) + ').', 2, out); }
       } else if (lev < S.maxLev - 0.05 && rnd() < (crisis ? S.crisisBuyP : S.buyP)) {
         const room = Math.max(0, r.cash - 0.03 * V) + Math.max(0, S.maxLev * (V + 1) - r.debt);
         const p = (GameState.propertyMarket || []).filter(x => !x.underConstruction && S.wants(x) && (x.askingPrice || x.currentValue) <= room * 0.6)
                   .sort((a, b) => (b.annualNOI / (b.askingPrice || b.currentValue)) - (a.annualNOI / (a.askingPrice || a.currentValue)))[0];
-        if (p) { const px = fmt(p.askingPrice || p.currentValue); takeFromMarket(k, p, px); move(k, OWN(k).short + ' bought ' + p.name + ' for ' + money(px) + '.', 3, out); }
+        if (p) { const px = fmt(p.askingPrice || p.currentValue); takeFromMarket(k, p, px); move(k, OWN(k).short + __LS(' bought ') + p.name + __LS(' for ') + money(px) + '.', 3, out); }
       }
       // keep the books tidy: pay down debt with spare cash, borrow to cover a hole
       // pay debt down to its target level, never to zero (a yield chaser stays levered)
@@ -157,14 +157,14 @@ window.Rivals = (() => {
         // round 13: his lenders will not lend (the bank squeeze in a crisis): a rescue share sale at a deep discount
         const n = fmt(r.shares * 0.2), px = fmt(r.price * 0.65), raised = fmt(n * px);
         r.shares = fmt(r.shares + n); r.cash = fmt(r.cash + raised); r.price = fmt(r.price * 0.85);
-        move(k, OWN(k).short + '\u2019s banks refused to lend. It sold new shares at a 35% discount (' + money(raised) + ').', 7, out);
+        move(k, OWN(k).short + __LS('\u2019s banks refused to lend. It sold new shares at a 35% discount (') + money(raised) + ').', 7, out);
       }
       if (r.cash < 0) { r.debt = fmt(r.debt - r.cash + 0.02 * V); r.cash = fmt(0.02 * V); }
 
       // rating and price
       const cover = (noiQ(k) - V * 0.0025) / Math.max(0.01, r.debt * r.rate / 400);
       const L = d2a(k);
-      r.rating = L < 0.35 && cover > 3 ? 'A' : L < 0.45 && cover > 2.2 ? 'BBB' : L < 0.55 ? 'BB' : 'B';
+      r.rating = L < 0.35 && cover > 3 ? 'A' : L < 0.45 && cover > 2.2 ? __LS('BBB') : L < 0.55 ? __LS('BB') : 'B';
       r.price = fmt(Math.max(0.5, (r.price * 0.65 + fair(k) * 0.35) * (1 + (rnd() - 0.5) * 0.02)));
       r.hist.push({ q: tq(), price: r.price, dps: r.dps }); while (r.hist.length > 70) r.hist.shift();
     });
@@ -234,7 +234,7 @@ window.Rivals = (() => {
   function league(n) {
     const G = GameState, rows = live().map(k => ({ key: k, name: OWN(k).name, short: OWN(k).short, face: STYLE[k].face, ceo: STYLE[k].ceo,
         ret: ret(k, n), since: sinceStart(k), yld: R(k).price ? R(k).dps * 4 / R(k).price : 0, lev: d2a(k), count: bldg(k).length, value: value(k), rating: R(k).rating }));
-    rows.push({ key: 'you', name: G.company.name, short: 'You', face: null, ret: yourReturn(n), since: yourSinceStart(),
+    rows.push({ key: __LS('you'), name: G.company.name, short: __LS('You'), face: null, ret: yourReturn(n), since: yourSinceStart(),
                 yld: G.company.sharePrice ? G.company.dividendPerShare * 4 / G.company.sharePrice : 0,
                 lev: G.ratios.debtToAssets || 0, count: G.portfolio.length, value: G.portfolio.reduce((t, p) => t + p.currentValue, 0), rating: G.credit.rating });
     return rows.sort((a, b) => b.ret - a.ret).map((r, i) => Object.assign(r, { rank: i + 1 }));
@@ -246,21 +246,21 @@ window.Rivals = (() => {
   function profileHTML(k) {
     const r = R(k), S = STYLE[k], o = OWN(k), pc = v => (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%';
     const nav = (value(k) + r.cash - r.debt) / r.shares, n = (GameState.meta.quarter - 1) || 4;
-    return '<div class="rv">' +
-      '<div class="rv-head"><img src="' + S.face + '" alt=""><div><div class="rv-ceo">' + S.ceo + ', CEO</div>' +
-      '<div class="rv-quote">“' + S.quote + '”</div><div class="rv-style">' + S.style + '</div></div></div>' +
-      '<div class="rv-grid">' +
-        cellH('Share price', '$' + r.price.toFixed(2)) + cellH('Total return since you started', pc(sinceStart(k))) +
-        cellH('Return, ' + (GameState.meta.quarter === 1 ? 'last year' : 'this year'), pc(ret(k, n))) + cellH('Dividend yield', (r.price ? r.dps * 4 / r.price * 100 : 0).toFixed(1) + '%') +
-        cellH('Buildings', bldg(k).length + ' (' + money(value(k)) + ')') + cellH('Debt / assets', Math.round(d2a(k) * 100) + '%') +
-        cellH('Credit rating', r.rating) + cellH('Price / NAV', nav > 0 ? Math.round(r.price / nav * 100) + '%' : '—') +
-      '</div>' +
-      '<div class="rv-sub">Key people</div>' + r.staff.map(s => '<div class="rv-staff"><img src="assets/staff/' + s.portrait + '" alt=""><div><b>' + s.name + '</b><span>' + s.title + '</span></div></div>').join('') +
-      '<div class="rv-sub">Recent moves</div>' + (r.moves.length ? r.moves.slice(-4).reverse().map(m => '<div class="rv-move">' + m.text + '</div>').join('') : '<div class="rv-move">Nothing yet.</div>') +
+    return __LS('<div class="rv">') +
+      __LS('<div class="rv-head"><img src="') + S.face + __LS('" alt=""><div><div class="rv-ceo">') + S.ceo + __LS(', CEO</div>') +
+      __LS('<div class="rv-quote">“') + S.quote + __LS('”</div><div class="rv-style">') + S.style + __LS('</div></div></div>') +
+      __LS('<div class="rv-grid">') +
+        cellH(__LS('Share price'), '$' + r.price.toFixed(2)) + cellH(__LS('Total return since you started'), pc(sinceStart(k))) +
+        cellH(__LS('Return, ') + (GameState.meta.quarter === 1 ? __LS('last year') : __LS('this year')), pc(ret(k, n))) + cellH(__LS('Dividend yield'), (r.price ? r.dps * 4 / r.price * 100 : 0).toFixed(1) + '%') +
+        cellH(__LS('Buildings'), bldg(k).length + ' (' + money(value(k)) + ')') + cellH(__LS('Debt / assets'), Math.round(d2a(k) * 100) + '%') +
+        cellH(__LS('Credit rating'), r.rating) + cellH(__LS('Price / NAV'), nav > 0 ? Math.round(r.price / nav * 100) + '%' : '—') +
+      __LS('</div>') +
+      __LS('<div class="rv-sub">Key people</div>') + r.staff.map(s => __LS('<div class="rv-staff"><img src="assets/staff/') + s.portrait + __LS('" alt=""><div><b>') + s.name + __LS('</b><span>') + s.title + __LS('</span></div></div>')).join('') +
+      __LS('<div class="rv-sub">Recent moves</div>') + (r.moves.length ? r.moves.slice(-4).reverse().map(m => __LS('<div class="rv-move">') + m.text + __LS('</div>')).join('') : __LS('<div class="rv-move">Nothing yet.</div>')) +
       (window.War && War.profileHTML ? War.profileHTML(k) : '') +
-      '</div>';
+      __LS('</div>');
   }
-  const cellH = (k, v) => '<div class="rv-c"><span>' + k + '</span><b>' + v + '</b></div>';
+  const cellH = (k, v) => __LS('<div class="rv-c"><span>') + k + __LS('</span><b>') + v + __LS('</b></div>');
   function openProfile(k) {
     if (!R(k) || !window.UI) return;
     UI.showModal(OWN(k).name, profileHTML(k), []);

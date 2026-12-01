@@ -31,7 +31,7 @@ window.Telemetry = (() => {
     if (document.querySelector('script[data-goatcounter]')) return;
     // not from your own machine (a file opened from disk, or localhost): only the live site counts
     if (location.protocol === 'file:' || /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) return;
-    const s = document.createElement('script');
+    const s = document.createElement(__LS('script'));
     s.async = true; s.src = SCRIPT; s.setAttribute('data-goatcounter', SITE);
     s.setAttribute('data-goatcounter-settings', '{"allow_frame": true}');   // so it still counts if the game is embedded (itch.io)
     s.onload = flush;
@@ -55,39 +55,39 @@ window.Telemetry = (() => {
   }
 
   /* -- hooks, called from the game ------------------------------------------- */
-  function started() { if (window.GameState) GameState._tele = {}; once('game-start'); }
-  function continued() { ev('game-continue'); }
+  function started() { if (window.GameState) GameState._tele = {}; once(__LS('game-start')); }
+  function continued() { ev(__LS('game-continue')); }
   const MILES = [2, 3, 5, 8, 10, 13, 15];
   function quarter() {
     const G = window.GameState; if (!G) return;
-    once('q1-played');
-    MILES.forEach(y => { if (G.meta.year >= y) once('reached-y' + y); });
+    once(__LS('q1-played'));
+    MILES.forEach(y => { if (G.meta.year >= y) once(__LS('reached-y') + y); });
   }
-  function ending(kind) { once('ending-' + kind); }
-  const used = what => once('used-' + what);
+  function ending(kind) { once(__LS('ending-') + kind); }
+  const used = what => once(__LS('used-') + what);
 
   /* -- feedback: three taps, sent as counts; words go to the form ------------ */
-  const STUCK = [['finance', 'Money: bonds, the credit line, shares'], ['board', 'The board and its demands'], ['buildings', 'Buying, selling, leasing'],
-                 ['numbers', 'Too many numbers at once'], ['stories', 'The stories and decisions'], ['nothing', 'Nothing, it was clear']];
+  const STUCK = [[__LS('finance'), __LS('Money: bonds, the credit line, shares')], [__LS('board'), __LS('The board and its demands')], [__LS('buildings'), __LS('Buying, selling, leasing')],
+                 [__LS('numbers'), __LS('Too many numbers at once')], [__LS('stories'), __LS('The stories and decisions')], [__LS('nothing'), __LS('Nothing, it was clear')]];
   function openFeedback() {
     if (!window.UI) return;
     const pick = { stars: 0, stuck: null, again: null };
-    const btn = (group, val, label) => '<button class="fb-b" data-g="' + group + '" data-v="' + val + '">' + label + '</button>';
-    UI.showModal('How was it?',
-      '<div class="fb">' +
-      '<div class="fb-q">Your rating</div><div class="fb-row">' + [1, 2, 3, 4, 5].map(n => btn('stars', n, '★'.repeat(n))).join('') + '</div>' +
-      '<div class="fb-q">Where did you get stuck?</div><div class="fb-row">' + STUCK.map(s => btn('stuck', s[0], s[1])).join('') + '</div>' +
-      '<div class="fb-q">Would you play again?</div><div class="fb-row">' + btn('again', 'yes', 'Yes') + btn('again', 'maybe', 'Maybe') + btn('again', 'no', 'No') + '</div>' +
-      '<div class="sml-note">Anonymous: no names, no email. ' + (FORM_URL ? 'Want to say more? There is a short form for that.' : '') + '</div></div>',
-      [{ label: 'Send', style: 'btn-primary', onClick: () => {
-          if (pick.stars) ev('feedback-stars-' + pick.stars);
-          if (pick.stuck) ev('feedback-stuck-' + pick.stuck);
-          if (pick.again) ev('feedback-again-' + pick.again);
-          if (UI.showToast) UI.showToast(pick.stars || pick.stuck || pick.again ? 'Thank you. It helps more than you think.' : 'Nothing picked, nothing sent.', 'success');
-        } }].concat(FORM_URL ? [{ label: 'Write more (form)', onClick: () => window.open(FORM_URL, '_blank', 'noopener') }] : []));
+    const btn = (group, val, label) => __LS('<button class="fb-b" data-g="') + group + __LS('" data-v="') + val + '">' + label + __LS('</button>');
+    UI.showModal(__LS('How was it?'),
+      __LS('<div class="fb">') +
+      __LS('<div class="fb-q">Your rating</div><div class="fb-row">') + [1, 2, 3, 4, 5].map(n => btn(__LS('stars'), n, '★'.repeat(n))).join('') + __LS('</div>') +
+      __LS('<div class="fb-q">Where did you get stuck?</div><div class="fb-row">') + STUCK.map(s => btn(__LS('stuck'), s[0], s[1])).join('') + __LS('</div>') +
+      __LS('<div class="fb-q">Would you play again?</div><div class="fb-row">') + btn(__LS('again'), __LS('yes'), __LS('Yes')) + btn(__LS('again'), __LS('maybe'), __LS('Maybe')) + btn(__LS('again'), __LS('no'), __LS('No')) + __LS('</div>') +
+      __LS('<div class="sml-note">Anonymous: no names, no email. ') + (FORM_URL ? __LS('Want to say more? There is a short form for that.') : '') + __LS('</div></div>'),
+      [{ label: __LS('Send'), style: __LS('btn-primary'), onClick: () => {
+          if (pick.stars) ev(__LS('feedback-stars-') + pick.stars);
+          if (pick.stuck) ev(__LS('feedback-stuck-') + pick.stuck);
+          if (pick.again) ev(__LS('feedback-again-') + pick.again);
+          if (UI.showToast) UI.showToast(pick.stars || pick.stuck || pick.again ? __LS('Thank you. It helps more than you think.') : __LS('Nothing picked, nothing sent.'), __LS('success'));
+        } }].concat(FORM_URL ? [{ label: __LS('Write more (form)'), onClick: () => window.open(FORM_URL, __LS('_blank'), __LS('noopener')) }] : []));
     document.querySelectorAll('#modal-body .fb-b').forEach(b => b.onclick = () => {
       const g = b.dataset.g; pick[g] = g === 'stars' ? +b.dataset.v : b.dataset.v;
-      document.querySelectorAll('#modal-body .fb-b[data-g="' + g + '"]').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll(__LS('#modal-body .fb-b[data-g="') + g + '"]').forEach(x => x.classList.toggle('on', x === b));
     });
   }
 

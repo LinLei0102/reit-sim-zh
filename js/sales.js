@@ -35,21 +35,21 @@ window.Sales = (() => {
     if (!p.listing) return 0;
     const ratio = p.listing.ask / Math.max(0.1, p.currentValue);
     let c = 0.35 + (1 - ratio) * 4;
-    c *= CYC[(GameState.market && GameState.market.cycle) || 'stable'] || 1;
+    c *= CYC[(GameState.market && GameState.market.cycle) || __LS('stable')] || 1;
     if ((p.occupancy || 0) < 0.7) c *= 0.7;
     return Math.max(0.05, Math.min(0.85, c));
   }
 
   function list(id, mode) {
-    const p = find(id); if (!p) return { success: false, message: 'Not your building.' };
-    if (p.underConstruction) return { success: false, message: 'Not while it is under construction.' };
+    const p = find(id); if (!p) return { success: false, message: __LS('Not your building.') };
+    if (p.underConstruction) return { success: false, message: __LS('Not while it is under construction.') };
     const ask = fmt(p.currentValue * (MODES[mode] || 1));
-    p.listing = { ask, since: tq(), mode: mode || 'value' };
-    return { success: true, message: 'Listed ' + p.name + ' at ' + money(ask) + '. About ' + Math.round(offerOdds(p) * 100) + '% chance of an offer each quarter.' };
+    p.listing = { ask, since: tq(), mode: mode || __LS('value') };
+    return { success: true, message: __LS('Listed ') + p.name + __LS(' at ') + money(ask) + __LS('. About ') + Math.round(offerOdds(p) * 100) + __LS('% chance of an offer each quarter.') };
   }
-  function withdraw(id) { const p = find(id); if (p) p.listing = null; return { success: true, message: 'Taken off the market.' }; }
+  function withdraw(id) { const p = find(id); if (p) p.listing = null; return { success: true, message: __LS('Taken off the market.') }; }
   function quick(id) {
-    const p = find(id); if (!p) return { success: false, message: 'Not your building.' };
+    const p = find(id); if (!p) return { success: false, message: __LS('Not your building.') };
     p.listing = null;
     return Properties.sellProperty(id, fmt(p.currentValue * QUICK));
   }
@@ -68,40 +68,40 @@ window.Sales = (() => {
       if (rnd() >= offerOdds(p)) continue;
       let price = fmt(p.currentValue * (0.95 + rnd() * 0.07));
       if (price > p.listing.ask) price = p.listing.ask;
-      const buyer = window.Rivals && GameState.rivals && rnd() < 0.6 ? Rivals.buyerFor(p) : 'none';
+      const buyer = window.Rivals && GameState.rivals && rnd() < 0.6 ? Rivals.buyerFor(p) : __LS('none');
       s.saleOffer = { id: p.id, price, buyer, q: now };
-      s.due = 'sale_offer';
+      s.due = __LS('sale_offer');
       return;
     }
   }
 
-  const buyerName = k => k && k !== 'none' && window.PROPERTIES_MASTER ? (PROPERTIES_MASTER.OWNERS[k] || {}).name || 'A rival' : 'A private property fund';
+  const buyerName = k => k && k !== 'none' && window.PROPERTIES_MASTER ? (PROPERTIES_MASTER.OWNERS[k] || {}).name || __LS('A rival') : __LS('A private property fund');
   const buyerFace = k => k && k !== 'none' && window.Rivals ? (Rivals.STYLE[k] || {}).face : '';
 
   const CARD = {
-    id: 'sale_offer', system: true, story: true, holdQ: 0,
+    id: __LS('sale_offer'), system: true, story: true, holdQ: 0,
     build() {
       const o = S().saleOffer, p = o && find(o.id); if (!o || !p || !p.listing) return null;
       const fee = Properties.transactionFee(o.price), net = fmt(o.price - fee), gain = p.purchasePrice ? fmt(net - p.purchasePrice) : null;
       const counter = fmt(Math.min(p.listing.ask, o.price * 1.03));
       const done = () => { S().saleOffer = null; };
       return {
-        title: 'An offer for ' + p.name, from: buyerName(o.buyer), face: buyerFace(o.buyer),
-        body: '"We would like to buy ' + p.name + '. Here is our number."' +
-              '<table class="dv-nums">' + [['Their offer', money(o.price)], ['Your asking price', money(p.listing.ask)], ['Your book value', money(p.currentValue)],
-                ['After fees you receive', money(net) + (gain != null ? ' (' + (gain >= 0 ? '+' : '−') + money(gain) + ' vs what you paid)' : '')],
-                ['Rent you give up', money(p.annualNOI * (p.occupancy || 1)) + ' a year'], ['On the market', (tq() - p.listing.since) + ' quarter(s)']]
-                .map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>',
+        title: __LS('An offer for ') + p.name, from: buyerName(o.buyer), face: buyerFace(o.buyer),
+        body: __LS('"We would like to buy ') + p.name + __LS('. Here is our number."') +
+              __LS('<table class="dv-nums">') + [[__LS('Their offer'), money(o.price)], [__LS('Your asking price'), money(p.listing.ask)], [__LS('Your book value'), money(p.currentValue)],
+                [__LS('After fees you receive'), money(net) + (gain != null ? ' (' + (gain >= 0 ? '+' : '−') + money(gain) + __LS(' vs what you paid)') : '')],
+                [__LS('Rent you give up'), money(p.annualNOI * (p.occupancy || 1)) + __LS(' a year')], [__LS('On the market'), (tq() - p.listing.since) + __LS(' quarter(s)')]]
+                .map(r => __LS('<tr><td>') + r[0] + __LS('</td><td>') + r[1] + __LS('</td></tr>')).join('') + __LS('</table>'),
         choices: [].concat([
-          { label: 'Accept ' + money(o.price),
-            detail: 'Sold. The cash arrives now.',
+          { label: __LS('Accept ') + money(o.price),
+            detail: __LS('Sold. The cash arrives now.'),
             apply() { done(); p.listing = null; const r = Properties.sellProperty(p.id, o.price); return r.message; } },
-          ], counter <= o.price + 0.05 ? [] : [{ label: 'Counter at ' + money(counter),
-            detail: 'About half the time they meet you there; otherwise they walk away and the building stays listed.',
-            apply() { done(); if (rnd() < 0.5) { p.listing = null; const r = Properties.sellProperty(p.id, counter); return 'They took it. ' + r.message; } return 'They walked. ' + p.name + ' is still on the market.'; } }], [
-          { label: 'Decline',
-            detail: 'The building stays listed. Another buyer may come.',
-            apply() { done(); return 'Declined. Still on the market at ' + money(p.listing.ask) + '.'; } },
+          ], counter <= o.price + 0.05 ? [] : [{ label: __LS('Counter at ') + money(counter),
+            detail: __LS('About half the time they meet you there; otherwise they walk away and the building stays listed.'),
+            apply() { done(); if (rnd() < 0.5) { p.listing = null; const r = Properties.sellProperty(p.id, counter); return __LS('They took it. ') + r.message; } return __LS('They walked. ') + p.name + __LS(' is still on the market.'); } }], [
+          { label: __LS('Decline'),
+            detail: __LS('The building stays listed. Another buyer may come.'),
+            apply() { done(); return __LS('Declined. Still on the market at ') + money(p.listing.ask) + '.'; } },
         ])
       };
     }

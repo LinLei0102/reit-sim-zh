@@ -69,7 +69,7 @@ window.Tenants = (() => {
       GameState.tenants[id] = {
         id, name: t.name, industry: t.industry, story: t.story,
         coverage: t.coverage, base: t.coverage, trend: t.trend, esc: t.esc, steady: !!t.steady,
-        status: "active", history: [],
+        status: __LS("active"), history: [],
       };
     });
 
@@ -84,13 +84,13 @@ window.Tenants = (() => {
     const l = TM() && TM().LEASES[p.id];
     if (!l) return;
     if (l.type === "single") {
-      p.lease = { type: "single", positions: [{ t: l.tenant, share: 1, q: l.years * 4 }] };
+      p.lease = { type: __LS("single"), positions: [{ t: l.tenant, share: 1, q: l.years * 4 }] };
       p.occupancy = 1;                                   // fully let, by definition
     } else if (l.type === "multi") {
-      p.lease = { type: "multi", count: l.count, anchor: !!l.anchor,
+      p.lease = { type: __LS("multi"), count: l.count, anchor: !!l.anchor,
                   positions: l.majors.map(m => ({ t: m.t, share: m.share, q: m.years * 4 })) };
     } else {
-      p.lease = { type: "residential", units: l.units, mgmt: l.mgmt,
+      p.lease = { type: __LS("residential"), units: l.units, mgmt: l.mgmt,
                   positions: l.mgmt === "operator" ? [{ t: l.operator, share: 1, q: l.years * 4 }] : [] };
       if (l.mgmt === "operator") p.occupancy = 1;        // fixed rent: fully let from our side
     }
@@ -107,7 +107,7 @@ window.Tenants = (() => {
   // ----------------------------------------------------------
   function processQuarter() {
     const lines = [];
-    const cycle = (GameState.market && GameState.market.cycle) || "stable";
+    const cycle = (GameState.market && GameState.market.cycle) || __LS("stable");
     // round 37: a tenant signed on incentives pays 25%, 50%, 75%, then full rent
     const nowQ = (GameState.meta.year - 1) * 4 + GameState.meta.quarter;
     allBuildings().forEach(p => { if (!p.rampQ) return; const f = Math.min(1, 0.25 * (nowQ - p.rampQ + 1));
@@ -137,11 +137,11 @@ window.Tenants = (() => {
       if (mineHere.length) {
         const pct = shareOfMyRent(t.id);
         if (before >= K.distressed && t.coverage < K.distressed)
-          lines.push(bad(`${t.name} slipped below 1.0x rent coverage (${t.coverage}x) — it is now paying you from savings. ${pct}% of your rent.`));
+          lines.push(bad(__L`${t.name} slipped below 1.0x rent coverage (${t.coverage}x) — it is now paying you from savings. ${pct}% of your rent.`));
         else if (before >= K.watch && t.coverage < K.watch)
-          lines.push(bad(`${t.name}'s rent coverage fell to ${t.coverage}x — on Watch. ${pct}% of your rent.`));
+          lines.push(bad(__L`${t.name}'s rent coverage fell to ${t.coverage}x — on Watch. ${pct}% of your rent.`));
         else if (before < K.distressed && t.coverage >= K.distressed)
-          lines.push(good(`${t.name} recovered to ${t.coverage}x rent coverage.`));
+          lines.push(good(__L`${t.name} recovered to ${t.coverage}x rent coverage.`));
       }
       t.history.push(t.coverage);
       if (t.history.length > 20) t.history.shift();
@@ -171,7 +171,7 @@ window.Tenants = (() => {
         pos.q -= 1;
         if (pos.q === 4 && isMine(p)) {
           const t = GameState.tenants[pos.t];
-          if (t) lines.push(neutral(`${t.name}'s lease at ${p.name} expires in a year — ${fmt(p.annualNOI * pos.share)}M/yr of rent up for renewal.`));
+          if (t) lines.push(neutral(__L`${t.name}'s lease at ${p.name} expires in a year — ${fmt(p.annualNOI * pos.share)}M/yr of rent up for renewal.`));
         }
         if (pos.q <= 0) {
           const line = expire(p, pos);
@@ -189,7 +189,7 @@ window.Tenants = (() => {
   // ----------------------------------------------------------
   function vacate(p, pos) {
     pos.vacant = true;
-    const [a, b] = K.reletQuarters[(GameState.market && GameState.market.cycle) || "stable"] || [3, 5];
+    const [a, b] = K.reletQuarters[(GameState.market && GameState.market.cycle) || __LS("stable")] || [3, 5];
     pos.relet = rint(a, b) + (p.location === "suburban" ? 1 : 0);
     if (p.lease.type === "single" || (p.lease.type === "residential" && p.lease.mgmt === "operator"))
       p.occupancy = 0;
@@ -198,7 +198,7 @@ window.Tenants = (() => {
   }
 
   function defaultTenant(t) {
-    t.status = "failed";
+    t.status = __LS("failed");
     t.coverage = 0;
     let myRent = 0;
     const where = [];
@@ -215,7 +215,7 @@ window.Tenants = (() => {
     GameState._defaults = (GameState._defaults || 0) + 1;
     if (!where.length) return null;           // rivals' problem, not yours (yet)
     GameState._myDefaults = (GameState._myDefaults || 0) + 1;   /* round 43: lessons.js */
-    return bad(`${t.name} filed for bankruptcy. It vacated ${where.join(" and ")} — ${fmt(myRent)}M/yr of your rent gone.`);
+    return bad(__L`${t.name} filed for bankruptcy. It vacated ${where.join(" and ")} — ${fmt(myRent)}M/yr of your rent gone.`);
   }
 
   function expire(p, pos) {
@@ -226,11 +226,11 @@ window.Tenants = (() => {
     if (cycle === "expanding") odds += 0.05;
     if (t && t.status === "active" && rnd() < odds) {
       pos.q = rint(K.newLeaseYears[0], K.newLeaseYears[1]) * 4;
-      return good(`${t.name} renewed at ${p.name} for ${pos.q / 4} more years.`);
+      return good(__L`${t.name} renewed at ${p.name} for ${pos.q / 4} more years.`);
     }
     const rent = fmt(p.annualNOI * pos.share);
     vacate(p, pos);
-    return bad(`${t ? t.name : "A tenant"} did not renew at ${p.name} — ${rent}M/yr of rent goes dark while you re-let.`);
+    return bad(__L`${t ? t.name : __LS("A tenant")} did not renew at ${p.name} — ${rent}M/yr of rent goes dark while you re-let.`);
   }
 
   /* Vacant space finds a new occupier. Single-tenant buildings get a new
@@ -248,30 +248,30 @@ window.Tenants = (() => {
       if (pos.incent) {                                   // round 37: signed on incentives (offerIncentives)
         const pct = pos.incent.pct; delete pos.incent;
         p.annualNOI = fmt(p.annualNOI * pct); p.rentFactor = 0.25; p.rampQ = (GameState.meta.year - 1) * 4 + GameState.meta.quarter;   // 25% now, 50%, 75%, full
-        return good(`${p.name} re-let to ${t.name} on a ${years}-year lease at ${Math.round(pct * 100)}% of the old rent, with stepped rent: 25%, 50%, 75%, then full.`);
+        return good(__L`${p.name} re-let to ${t.name} on a ${years}-year lease at ${Math.round(pct * 100)}% of the old rent, with stepped rent: 25%, 50%, 75%, then full.`);
       }
-      return good(`${p.name} re-let to ${t.name} (${t.industry}) on a ${years}-year lease, ${t.coverage}x coverage.`);
+      return good(__L`${p.name} re-let to ${t.name} (${t.industry}) on a ${years}-year lease, ${t.coverage}x coverage.`);
     }
     p.occupancy = fmt(Math.min(0.99, p.occupancy + pos.share));
     pos.drop = true;                                    // becomes part of "others"
-    return good(`New tenants took the empty space at ${p.name} — occupancy back to ${Math.round(p.occupancy * 100)}%.`);
+    return good(__L`New tenants took the empty space at ${p.name} — occupancy back to ${Math.round(p.occupancy * 100)}%.`);
   }
 
   const NAMES = {
-    industrial: { a: ["Lakeside", "Prairie", "Northgate", "Riverbend", "Ashford", "Keystone", "Granite"],
-                  b: ["Tool & Die", "Fabrication", "Supply Co.", "Distribution", "Components", "Packaging"] },
-    office:     { a: ["Meridian", "Harbour", "Crestview", "Oakline", "Summit", "Delta"],
-                  b: ["Advisory", "Health Group", "Consulting", "Services", "Partners"] },
-    multifamily:{ a: ["Riverstone", "Hearth", "Parkside", "Cornerstone"],
-                  b: ["Living LLC", "Residential Partners", "Communities"] },
+    industrial: { a: [__LS("Lakeside"), __LS("Prairie"), __LS("Northgate"), __LS("Riverbend"), __LS("Ashford"), __LS("Keystone"), __LS("Granite")],
+                  b: [__LS("Tool & Die"), __LS("Fabrication"), __LS("Supply Co."), __LS("Distribution"), __LS("Components"), __LS("Packaging")] },
+    office:     { a: [__LS("Meridian"), __LS("Harbour"), __LS("Crestview"), __LS("Oakline"), __LS("Summit"), __LS("Delta")],
+                  b: [__LS("Advisory"), __LS("Health Group"), __LS("Consulting"), __LS("Services"), __LS("Partners")] },
+    multifamily:{ a: [__LS("Riverstone"), __LS("Hearth"), __LS("Parkside"), __LS("Cornerstone")],
+                  b: [__LS("Living LLC"), __LS("Residential Partners"), __LS("Communities")] },
   };
   function newTenant(p) {
     const n = NAMES[p.sector] || NAMES.industrial;
-    const id = "new_" + (++GameState._tenantNewCount);
+    const id = __LS("new_") + (++GameState._tenantNewCount);
     const name = n.a[rint(0, n.a.length - 1)] + " " + n.b[rint(0, n.b.length - 1)];
-    const t = { id, name, industry: p.sector === "multifamily" ? "Apartment operator" : "Local business",
-                story: "Took the space after the previous tenant left.",
-                coverage: fmt(1.6 + rnd() * 1.4), trend: 0, esc: 0.02, status: "active", history: [] };
+    const t = { id, name, industry: p.sector === "multifamily" ? __LS("Apartment operator") : __LS("Local business"),
+                story: __LS("Took the space after the previous tenant left."),
+                coverage: fmt(1.6 + rnd() * 1.4), trend: 0, esc: 0.02, status: __LS("active"), history: [] };
     t.base = t.coverage;
     GameState.tenants[id] = t;
     return t;
@@ -286,7 +286,7 @@ window.Tenants = (() => {
 
   function sectorOf(tid) {
     const b = buildingsOf(tid)[0];
-    return b ? b.sector : "other";
+    return b ? b.sector : __LS("other");
   }
 
   /* % of the player's full-occupancy rent that this tenant pays. */
@@ -323,7 +323,7 @@ window.Tenants = (() => {
     if (!p || !p.lease) return [];
     return p.lease.positions.map(pos => {
       const t = GameState.tenants[pos.t] || {};
-      return { id: pos.t, name: pos.vacant ? "Vacant" : t.name, industry: t.industry, vacant: !!pos.vacant,
+      return { id: pos.t, name: pos.vacant ? __LS("Vacant") : t.name, industry: t.industry, vacant: !!pos.vacant,
                share: pos.share, rent: fmt(p.annualNOI * pos.share), years: Math.max(0, Math.round(pos.q / 4 * 10) / 10),
                relet: pos.relet, coverage: t.coverage, trend: t.trend, label: credit(t.coverage), story: t.story };
     });
@@ -331,9 +331,9 @@ window.Tenants = (() => {
 
   function countLabel(p) {
     if (!p || !p.lease) return "";
-    if (p.lease.type === "single") return "1 tenant";
-    if (p.lease.type === "residential") return p.lease.units + " units" + (p.lease.mgmt === "operator" ? " · operator lease" : "");
-    return p.lease.count + " tenants";
+    if (p.lease.type === "single") return __LS("1 tenant");
+    if (p.lease.type === "residential") return p.lease.units + __LS(" units") + (p.lease.mgmt === "operator" ? __LS(" · operator lease") : "");
+    return p.lease.count + __LS(" tenants");
   }
 
   /* A single-tenant (or operator) building loses its occupier, without that
@@ -382,21 +382,21 @@ window.Tenants = (() => {
      a tenant signs next quarter at 90% of the old rent (100% if renovated), stepping up over 4 quarters.
      The broker's fee is a quarter's rent, counted in AFFO like a lease up. */
   function canIncent(p) {
-    if (!p || !p.lease || !isLocked(p) || p.underConstruction) return { ok: false, why: 'Only for empty single-tenant buildings' };
+    if (!p || !p.lease || !isLocked(p) || p.underConstruction) return { ok: false, why: __LS('Only for empty single-tenant buildings') };
     const pos = p.lease.positions[0];
-    if (!pos || !pos.vacant) return { ok: false, why: 'Already let' };
-    if (pos.relet >= 900) return { ok: false, why: 'A story is handling this building' };
-    if (pos.incent || pos.relet <= 1) return { ok: false, why: 'A tenant is already signing' };
-    if (!(typeof Staff !== 'undefined' && Staff.hasRole && Staff.hasRole('asset'))) return { ok: false, why: 'Needs an Asset Manager (Staff screen)' };
+    if (!pos || !pos.vacant) return { ok: false, why: __LS('Already let') };
+    if (pos.relet >= 900) return { ok: false, why: __LS('A story is handling this building') };
+    if (pos.incent || pos.relet <= 1) return { ok: false, why: __LS('A tenant is already signing') };
+    if (!(typeof Staff !== 'undefined' && Staff.hasRole && Staff.hasRole(__LS('asset')))) return { ok: false, why: __LS('Needs an Asset Manager (Staff screen)') };
     return { ok: true, fee: fmt(p.annualNOI / 4), pct: (typeof Properties !== 'undefined' && Properties.isFresh ? Properties.isFresh(p) : p.renovated) ? 1.0 : 0.9 };   // round 38: renovated in the last 4 years
   }
   function offerIncentives(p) {
     const c = canIncent(p); if (!c.ok) return { success: false, message: c.why };
     const pos = p.lease.positions[0]; pos.relet = 1; pos.incent = { pct: c.pct };
     GameState.balance.cash = fmt(GameState.balance.cash - c.fee);
-    if (typeof Financials !== 'undefined' && Financials.noteSpend) Financials.noteSpend('leasing', c.fee);
+    if (typeof Financials !== 'undefined' && Financials.noteSpend) Financials.noteSpend(__LS('leasing'), c.fee);
     if (window.Crisis) Crisis.credit();   // round 38
-    return { success: true, message: p.name + ': the brokers have a tenant. They sign next quarter at ' + Math.round(c.pct * 100) + '% of the old rent, stepping up over a year. Broker\u2019s fee $' + c.fee.toFixed(1) + 'M.' };
+    return { success: true, message: p.name + __LS(': the brokers have a tenant. They sign next quarter at ') + Math.round(c.pct * 100) + __LS('% of the old rent, stepping up over a year. Broker\u2019s fee $') + c.fee.toFixed(1) + 'M.' };
   }
   /* round 40: a named tenant's empty space in a multi-tenant building (Lease up fills it first) */
   function vacantSpace(p) {
@@ -404,7 +404,7 @@ window.Tenants = (() => {
     const pos = p.lease.positions.find(x => x.vacant && x.relet > 1 && x.relet < 900);
     if (!pos) return null;
     const t = GameState.tenants[pos.t];
-    return { pos, share: pos.share, relet: pos.relet, name: t ? t.name : 'A tenant' };
+    return { pos, share: pos.share, relet: pos.relet, name: t ? t.name : __LS('A tenant') };
   }
   return { canIncent, offerIncentives, vacantSpace, K, init, attachLease, isLocked, processQuarter, buildingsOf, shareOfMyRent,
            myTopTenants, myWeakest, rowsFor, countLabel, forceDefault, leave, release, normalize };

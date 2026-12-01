@@ -24,14 +24,14 @@ window.Situation = (() => {
   // THE FIVE STATES
   // Ordered worst to best. Everything downstream filters on these.
   // ----------------------------------------------------------
-  const STATES = ["crisis", "distress", "stable", "opportunity", "overheated"];
+  const STATES = [__LS("crisis"), __LS("distress"), __LS("stable"), __LS("opportunity"), __LS("overheated")];
 
   const LABELS = {
-    crisis:      "Crisis",
-    distress:    "Under strain",
-    stable:      "Stable",
-    opportunity: "Room to move",
-    overheated:  "Stretched",
+    crisis:      __LS("Crisis"),
+    distress:    __LS("Under strain"),
+    stable:      __LS("Stable"),
+    opportunity: __LS("Room to move"),
+    overheated:  __LS("Stretched"),
   };
 
   // ----------------------------------------------------------
@@ -85,31 +85,31 @@ window.Situation = (() => {
     // The danger is the line running out, or the bank freezing it.
     const R = window.Revolver && GameState.revolver ? GameState.revolver : null;
     if (R && R.frozen)
-      flag("overdraft", 3, "your credit line is frozen with " + fmtM(Math.max(0, -cash)) + " drawn");
+      flag(__LS("overdraft"), 3, __LS("your credit line is frozen with ") + fmtM(Math.max(0, -cash)) + __LS(" drawn"));
     else if (R && -cash > R.limit * 0.8)
-      flag("overdraft", 3, "your credit line is " + Math.round(-cash / R.limit * 100) + "% used");
+      flag(__LS("overdraft"), 3, __LS("your credit line is ") + Math.round(-cash / R.limit * 100) + __LS("% used"));
     else if (!R && cash < T.crisisCash)
-      flag("overdraft", 3, "cash is negative at " + fmtM(cash));
+      flag(__LS("overdraft"), 3, __LS("cash is negative at ") + fmtM(cash));
     if (hasDebt && intCov < T.crisisCoverage)
-      flag("cannot_service", 3, "interest coverage " + intCov.toFixed(2) + "x — NOI does not cover interest");
+      flag(__LS("cannot_service"), 3, __LS("interest coverage ") + intCov.toFixed(2) + __LS("x — NOI does not cover interest"));
     else if (hasDebt && intCov < T.distressCoverage)
-      flag("thin_coverage", 2, "interest coverage " + intCov.toFixed(2) + "x is thin");
+      flag(__LS("thin_coverage"), 2, __LS("interest coverage ") + intCov.toFixed(2) + __LS("x is thin"));
     if (d2a > T.crisisLeverage)
-      flag("over_levered", 3, "debt/assets " + pctOf(d2a) + " is past the danger line");
+      flag(__LS("over_levered"), 3, __LS("debt/assets ") + pctOf(d2a) + __LS(" is past the danger line"));
     else if (d2a > T.distressLeverage)
-      flag("high_leverage", 2, "debt/assets " + pctOf(d2a));
+      flag(__LS("high_leverage"), 2, __LS("debt/assets ") + pctOf(d2a));
     if (affo < 0)
-      flag("bleeding", 3, "AFFO is negative at " + fmtM(affo));
+      flag(__LS("bleeding"), 3, __LS("AFFO is negative at ") + fmtM(affo));
     if (divCov > 0 && divCov < T.distressDivCover)
-      flag("dividend_uncovered", 2, "dividend covered only " + divCov.toFixed(2) + "x — funded from capital");
+      flag(__LS("dividend_uncovered"), 2, __LS("dividend covered only ") + divCov.toFixed(2) + __LS("x — funded from capital"));
     if (occ > 0 && occ < 0.80)
-      flag("empty_space", 2, "portfolio occupancy " + pctOf(occ));
+      flag(__LS("empty_space"), 2, __LS("portfolio occupancy ") + pctOf(occ));
 
     // a tenant of yours paying rent it cannot cover
     if (window.Tenants) {
       const w = Tenants.myWeakest();
       if (w && w.coverage < 1.0)
-        flag("tenant_distress", 2, w.name + " covers its rent only " + w.coverage + "x (" + w.pct + "% of your rent)");
+        flag(__LS("tenant_distress"), 2, w.name + __LS(" covers its rent only ") + w.coverage + "x (" + w.pct + __LS("% of your rent)"));
     }
 
     // maturity wall: debt due within 4 quarters vs cash on hand
@@ -117,8 +117,8 @@ window.Situation = (() => {
       .filter(t => (t.quartersUntilMaturity || 99) <= 4)
       .reduce((s, t) => s + t.amount, 0);
     if (dueSoon > 0 && dueSoon > cash)
-      flag("maturity_wall", dueSoon > cash * 2 ? 3 : 2,
-           fmtM(dueSoon) + " of debt matures within a year against " + fmtM(cash) + " of cash");
+      flag(__LS("maturity_wall"), dueSoon > cash * 2 ? 3 : 2,
+           fmtM(dueSoon) + __LS(" of debt matures within a year against ") + fmtM(cash) + __LS(" of cash"));
 
     // --- opportunity signals ----------------------------------------------
     const opportunities = [];
@@ -133,19 +133,19 @@ window.Situation = (() => {
     const runway = burn > 0 ? cash / burn : 99;
     let windows = 0;
 
-    if (cash > 25 && runway > T.richCashMonths) opp("dry_powder", fmtM(cash) + " of cash sitting idle");
-    if (d2a < T.healthyLeverage)                opp("borrowing_room", "debt/assets only " + pctOf(d2a));
+    if (cash > 25 && runway > T.richCashMonths) opp(__LS("dry_powder"), fmtM(cash) + __LS(" of cash sitting idle"));
+    if (d2a < T.healthyLeverage)                opp(__LS("borrowing_room"), __LS("debt/assets only ") + pctOf(d2a));
     /* Coverage is only worth remarking on when there IS debt to cover. */
     if (hasDebt && intCov > T.healthyCoverage)
-      opp("strong_coverage", "interest covered " + intCov.toFixed(1) + "x");
+      opp(__LS("strong_coverage"), __LS("interest covered ") + intCov.toFixed(1) + "x");
 
     if (m.cycle === "recession" || m.cycle === "contracting") {
-      opp("cheap_market", "cap rates are wide — assets are cheap"); windows++;
+      opp(__LS("cheap_market"), __LS("cap rates are wide — assets are cheap")); windows++;
     }
     if (GameState.company && GameState.ratios &&
         GameState.ratios.navPerShare > 0 &&
         GameState.company.sharePrice > GameState.ratios.navPerShare * 1.05) {
-      opp("premium_to_nav", "the stock trades above NAV — equity is cheap currency"); windows++;
+      opp(__LS("premium_to_nav"), __LS("the stock trades above NAV — equity is cheap currency")); windows++;
     }
     if (dueSoonListed(m)) { /* placeholder hook: listed inventory as a window */ }
 
@@ -161,12 +161,12 @@ window.Situation = (() => {
       o.key === "dry_powder" || o.key === "borrowing_room" || o.key === "strong_coverage").length;
 
     let state;
-    if (worst === 3)                             state = "crisis";
-    else if (worst === 2)                        state = "distress";
-    else if (d2a > T.overheatedLeverage)         state = "overheated";
-    else if (windows >= 1 && capacity >= 1)      state = "opportunity";  // a window you can act on
-    else if (capacity >= 3)                      state = "opportunity";  // or unusual firepower
-    else                                         state = "stable";
+    if (worst === 3)                             state = __LS("crisis");
+    else if (worst === 2)                        state = __LS("distress");
+    else if (d2a > T.overheatedLeverage)         state = __LS("overheated");
+    else if (windows >= 1 && capacity >= 1)      state = __LS("opportunity");  // a window you can act on
+    else if (capacity >= 3)                      state = __LS("opportunity");  // or unusual firepower
+    else                                         state = __LS("stable");
 
     // --- trend: are we getting better or worse? ----------------------------
     const trend = readTrend(h);
@@ -193,13 +193,13 @@ window.Situation = (() => {
   // TREND — three quarters of FFO and share price direction
   // ----------------------------------------------------------
   function readTrend(h) {
-    if (h.length < 3) return { dir: "flat", ffoPct: 0, pricePct: 0 };
+    if (h.length < 3) return { dir: __LS("flat"), ffoPct: 0, pricePct: 0 };
     const now = h[h.length - 1], then = h[h.length - 3];
     const ffoPct   = then.ffo > 0 ? (now.ffo - then.ffo) / then.ffo * 100 : 0;
     const pricePct = then.sharePrice > 0 ? (now.sharePrice - then.sharePrice) / then.sharePrice * 100 : 0;
     const avg = (ffoPct + pricePct) / 2;
     return {
-      dir: avg > 6 ? "improving" : avg < -6 ? "deteriorating" : "flat",
+      dir: avg > 6 ? __LS("improving") : avg < -6 ? __LS("deteriorating") : __LS("flat"),
       ffoPct: Math.round(ffoPct * 10) / 10,
       pricePct: Math.round(pricePct * 10) / 10,
     };
@@ -238,13 +238,13 @@ window.Situation = (() => {
      so everyone describes the same reality in the same words. */
   function describe() {
     const s = get();
-    if (!s.signals.length && !s.opportunities.length) return "The business is steady.";
+    if (!s.signals.length && !s.opportunities.length) return __LS("The business is steady.");
     if (s.isBad) {
       const top = s.signals.slice().sort((a, b) => b.severity - a.severity).slice(0, 2);
       return top.map(x => x.reason).join("; ") + ".";
     }
     if (s.isGood) return s.opportunities.slice(0, 2).map(o => o.reason).join("; ") + ".";
-    return "The business is steady.";
+    return __LS("The business is steady.");
   }
 
   const fmtM  = v => "$" + (Math.round(v * 10) / 10) + "M";

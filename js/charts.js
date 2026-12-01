@@ -19,31 +19,31 @@ window.Charts = (() => {
   const COLORS = {
     green:       "#22c55e",
     yellow:      "#f59e0b",
-    red:         "#ef4444",
+    red:         __LS("#ef4444"),
     darkRed:     "#7f1d1d",
     blue:        "#3b82f6",
-    purple:      "#8b5cf6",
+    purple:      __LS("#8b5cf6"),
     teal:        "#14b8a6",
     orange:      "#f97316",
     gray:        "#94a3b8",
     lightGray:   "#e2e8f0",
     darkGray:    "#334155",
-    background:  "#ffffff",
-    surface:     "#ffffff",
+    background:  __LS("#ffffff"),
+    surface:     __LS("#ffffff"),
     text:        "#1c2b3a",
     textMuted:   "#62748a",
-    gridLine:    "rgba(28,43,58,0.10)",
+    gridLine:    __LS("rgba(28,43,58,0.10)"),
   };
 
   const SECTOR_COLORS = {
     office:      "#3b82f6",
     industrial:  "#f59e0b",
     multifamily: "#22c55e",
-    retail:      "#ef4444",
+    retail:      __LS("#ef4444"),
   };
 
   const LOCATION_COLORS = {
-    tier1:    "#8b5cf6",
+    tier1:    __LS("#8b5cf6"),
     tier2:    "#14b8a6",
     suburban: "#f97316",
   };
@@ -86,8 +86,8 @@ window.Charts = (() => {
   function drawGrid(ctx, x0, y0, w, h, minVal, maxVal, steps, prefix = "$", suffix = "M") {
     ctx.strokeStyle = COLORS.gridLine;
     ctx.fillStyle   = COLORS.textMuted;
-    ctx.font        = "11px monospace";
-    ctx.textAlign   = "right";
+    ctx.font        = __LS("11px monospace");
+    ctx.textAlign   = __LS("right");
     ctx.lineWidth   = 1;
 
     for (let i = 0; i <= steps; i++) {
@@ -107,8 +107,8 @@ window.Charts = (() => {
 
   // Draw a legend
   function drawLegend(ctx, x, y, items, boxSize = 12) {
-    ctx.font      = "11px sans-serif";
-    ctx.textAlign = "left";
+    ctx.font      = __LS("11px sans-serif");
+    ctx.textAlign = __LS("left");
     let cx = x;
     items.forEach(({ color, label }) => {
       ctx.fillStyle = color;
@@ -126,7 +126,7 @@ window.Charts = (() => {
   // Color: green (>8q), yellow (4–8q), red (<4q)
   // ----------------------------------------------------------
   function renderDebtMaturity() {
-    const c = prepareCanvas("chart-debt-maturity");
+    const c = prepareCanvas(__LS("chart-debt-maturity"));
     if (!c) return;
     const { ctx, w, h } = c;
 
@@ -138,15 +138,15 @@ window.Charts = (() => {
 
     // Title
     ctx.fillStyle = COLORS.text;
-    ctx.font      = "13px sans-serif";
-    ctx.textAlign = "left";
+    ctx.font      = __LS("13px sans-serif");
+    ctx.textAlign = __LS("left");
     /* title now in HTML (index.html .chart-h) */
 
     if (GameState.debtTranches.length === 0) {
       ctx.fillStyle = COLORS.textMuted;
-      ctx.font      = "14px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("No debt outstanding", x0 + gw / 2, y0 + gh / 2);
+      ctx.font      = __LS("14px sans-serif");
+      ctx.textAlign = __LS("center");
+      ctx.fillText(__LS("No debt outstanding"), x0 + gw / 2, y0 + gh / 2);
       return;
     }
 
@@ -193,16 +193,16 @@ window.Charts = (() => {
       // Amount label on bar
       if (bh > 20) {
         ctx.fillStyle = COLORS.background;
-        ctx.font      = "10px monospace";
-        ctx.textAlign = "center";
+        ctx.font      = __LS("10px monospace");
+        ctx.textAlign = __LS("center");
         ctx.fillText(`$${fmt(amount, 0)}`, bx + bw / 2, by + 14);
       }
     });
 
     // X-axis labels
     ctx.fillStyle = COLORS.textMuted;
-    ctx.font      = "10px monospace";
-    ctx.textAlign = "center";
+    ctx.font      = __LS("10px monospace");
+    ctx.textAlign = __LS("center");
     for (let i = 0; i < BUCKETS; i++) {
       if ((i + 1) % 4 === 0 || i === 0) {
         const lx = x0 + i * barW + barW / 2;
@@ -212,15 +212,15 @@ window.Charts = (() => {
 
     // X-axis title
     ctx.fillStyle = COLORS.textMuted;
-    ctx.font      = "11px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("Quarters Until Maturity", x0 + gw / 2, y0 + gh + 36);
+    ctx.font      = __LS("11px sans-serif");
+    ctx.textAlign = __LS("center");
+    ctx.fillText(__LS("Quarters Until Maturity"), x0 + gw / 2, y0 + gh + 36);
 
     // Legend
     drawLegend(ctx, x0, y0 + gh + 56, [
-      { color: COLORS.green,  label: ">8 quarters" },
-      { color: COLORS.yellow, label: "4–8 quarters" },
-      { color: COLORS.red,    label: "<4 quarters" },
+      { color: COLORS.green,  label: __LS(">8 quarters") },
+      { color: COLORS.yellow, label: __LS("4–8 quarters") },
+      { color: COLORS.red,    label: __LS("<4 quarters") },
     ]);
 
     // Store bucket data for click detection
@@ -240,7 +240,7 @@ window.Charts = (() => {
   // Bar chart: FFO and dividends per share over time
   // ----------------------------------------------------------
   function renderFFOTrend() {
-    const c = prepareCanvas("chart-ffo-trend");
+    const c = prepareCanvas(__LS("chart-ffo-trend"));
     if (!c) return;
     const { ctx, w, h } = c;
 
@@ -260,8 +260,8 @@ window.Charts = (() => {
     const minVal    = Math.min(...allValues, 0) * 1.2;
 
     ctx.fillStyle = COLORS.text;
-    ctx.font      = "13px sans-serif";
-    ctx.textAlign = "left";
+    ctx.font      = __LS("13px sans-serif");
+    ctx.textAlign = __LS("left");
     /* title now in HTML (index.html .chart-h) */
 
     drawGrid(ctx, x0, y0, gw, gh, minVal, maxVal, 4, "$", "");
@@ -291,16 +291,16 @@ window.Charts = (() => {
       // X label
       if (i % 2 === 0 || history.length <= 6) {
         ctx.fillStyle = COLORS.textMuted;
-        ctx.font      = "9px monospace";
-        ctx.textAlign = "center";
+        ctx.font      = __LS("9px monospace");
+        ctx.textAlign = __LS("center");
         ctx.fillText(entry.label || `Q${entry.quarter}`, bx + barW, y0 + gh + 14);
       }
     });
 
     drawLegend(ctx, x0, y0 + gh + 46, [
-      { color: COLORS.teal,   label: "FFO/share (covered)" },
-      { color: COLORS.orange, label: "FFO/share (uncovered)" },
-      { color: COLORS.purple, label: "Dividend/share" },
+      { color: COLORS.teal,   label: __LS("FFO/share (covered)") },
+      { color: COLORS.orange, label: __LS("FFO/share (uncovered)") },
+      { color: COLORS.purple, label: __LS("Dividend/share") },
     ]);
   }
 
@@ -309,7 +309,7 @@ window.Charts = (() => {
   // Line chart over time with danger zone shading
   // ----------------------------------------------------------
   function renderLeverageTrend() {
-    const c = prepareCanvas("chart-leverage");
+    const c = prepareCanvas(__LS("chart-leverage"));
     if (!c) return;
     const { ctx, w, h } = c;
 
@@ -327,14 +327,14 @@ window.Charts = (() => {
     const minVal  = 0;
 
     ctx.fillStyle = COLORS.text;
-    ctx.font      = "13px sans-serif";
-    ctx.textAlign = "left";
+    ctx.font      = __LS("13px sans-serif");
+    ctx.textAlign = __LS("left");
     /* title now in HTML (index.html .chart-h) */
 
     // Danger zone shading (>60%)
     const LIM = Math.round(((window.Financials && Financials.covenantLimit) ? Financials.covenantLimit() : 0.6) * 100);
     const dangerY = y0 + gh - ((LIM - minVal) / (maxVal - minVal)) * gh;
-    ctx.fillStyle = "rgba(239,68,68,0.08)";
+    ctx.fillStyle = __LS("rgba(239,68,68,0.08)");
     ctx.fillRect(x0, y0, gw, dangerY - y0);
 
     // Threshold line
@@ -348,9 +348,9 @@ window.Charts = (() => {
     ctx.setLineDash([]);
 
     ctx.fillStyle = COLORS.red;
-    ctx.font      = "10px sans-serif";
-    ctx.textAlign = "right";
-    ctx.fillText(LIM + "% limit", x0 + gw - 2, dangerY - 4);
+    ctx.font      = __LS("10px sans-serif");
+    ctx.textAlign = __LS("right");
+    ctx.fillText(LIM + __LS("% limit"), x0 + gw - 2, dangerY - 4);
 
     drawGrid(ctx, x0, y0, gw, gh, minVal, maxVal, 4, "", "%");
 
@@ -379,8 +379,8 @@ window.Charts = (() => {
 
     // X labels
     ctx.fillStyle = COLORS.textMuted;
-    ctx.font      = "9px monospace";
-    ctx.textAlign = "center";
+    ctx.font      = __LS("9px monospace");
+    ctx.textAlign = __LS("center");
     history.forEach((entry, i) => {
       if (i % 3 === 0 || i === history.length - 1) {
         const px = x0 + (i / (history.length - 1)) * gw;
@@ -394,21 +394,21 @@ window.Charts = (() => {
   // Donut chart: split by sector and location
   // ----------------------------------------------------------
   function renderPortfolioComposition() {
-    const c = prepareCanvas("chart-portfolio");
+    const c = prepareCanvas(__LS("chart-portfolio"));
     if (!c) return;
     const { ctx, w, h } = c;
 
     if (GameState.portfolio.length === 0) {
       ctx.fillStyle = COLORS.textMuted;
-      ctx.font      = "14px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("No properties owned", w / 2, h / 2);
+      ctx.font      = __LS("14px sans-serif");
+      ctx.textAlign = __LS("center");
+      ctx.fillText(__LS("No properties owned"), w / 2, h / 2);
       return;
     }
 
     ctx.fillStyle = COLORS.text;
-    ctx.font      = "13px sans-serif";
-    ctx.textAlign = "left";
+    ctx.font      = __LS("13px sans-serif");
+    ctx.textAlign = __LS("left");
     /* title now in HTML (index.html .chart-h) */
 
     // Tally by sector
@@ -440,8 +440,8 @@ window.Charts = (() => {
         const lx = cx + Math.cos(midAngle) * (outer * 0.75);
         const ly = cy + Math.sin(midAngle) * (outer * 0.75);
         ctx.fillStyle = COLORS.background;
-        ctx.font      = "10px sans-serif";
-        ctx.textAlign = "center";
+        ctx.font      = __LS("10px sans-serif");
+        ctx.textAlign = __LS("center");
         ctx.fillText(`${fmt(value / totalValue * 100, 0)}%`, lx, ly);
       }
 
@@ -456,24 +456,26 @@ window.Charts = (() => {
 
     // Center text
     ctx.fillStyle = COLORS.text;
-    ctx.font      = "bold 13px monospace";
-    ctx.textAlign = "center";
+    ctx.font      = __LS("bold 13px monospace");
+    ctx.textAlign = __LS("center");
     ctx.fillText(`$${fmt(totalValue, 0)}M`, cx, cy);
     ctx.fillStyle = COLORS.textMuted;
-    ctx.font      = "10px sans-serif";
-    ctx.fillText("total value", cx, cy + 14);
+    ctx.font      = __LS("10px sans-serif");
+    ctx.fillText(__LS("total value"), cx, cy + 14);
 
     // Legend
     const legendX = 12;
     let legendY   = h - 14 - Object.keys(sectorTotals).length * 18;
-    ctx.font      = "11px sans-serif";
-    ctx.textAlign = "left";
+    ctx.font      = __LS("11px sans-serif");
+    ctx.textAlign = __LS("left");
     Object.entries(sectorTotals).forEach(([sector, value]) => {
       ctx.fillStyle = SECTOR_COLORS[sector] || COLORS.gray;
       ctx.fillRect(legendX, legendY - 10, 12, 12);
       ctx.fillStyle = COLORS.textMuted;
       ctx.fillText(
-        `${sector.charAt(0).toUpperCase() + sector.slice(1)}: $${fmt(value, 0)}M`,
+        /* the sector label is derived from the data key, so it cannot be tagged:
+           map it here instead of letting the capitalised key leak into the legend */
+        `${__LS(sector.charAt(0).toUpperCase() + sector.slice(1))}: $${fmt(value, 0)}M`,
         legendX + 16, legendY
       );
       legendY += 18;
@@ -485,7 +487,7 @@ window.Charts = (() => {
   // Line chart of quarterly NOI and interest expense
   // ----------------------------------------------------------
   function renderNOITrend() {
-    const c = prepareCanvas("chart-noi");
+    const c = prepareCanvas(__LS("chart-noi"));
     if (!c) return;
     const { ctx, w, h } = c;
 
@@ -504,8 +506,8 @@ window.Charts = (() => {
     const maxVal   = Math.max(...allVals, 1) * 1.15;
 
     ctx.fillStyle = COLORS.text;
-    ctx.font      = "13px sans-serif";
-    ctx.textAlign = "left";
+    ctx.font      = __LS("13px sans-serif");
+    ctx.textAlign = __LS("left");
     /* title now in HTML (index.html .chart-h) */
 
     drawGrid(ctx, x0, y0, gw, gh, 0, maxVal, 4);
@@ -537,8 +539,8 @@ window.Charts = (() => {
 
     // X labels
     ctx.fillStyle = COLORS.textMuted;
-    ctx.font      = "9px monospace";
-    ctx.textAlign = "center";
+    ctx.font      = __LS("9px monospace");
+    ctx.textAlign = __LS("center");
     history.forEach((entry, i) => {
       if (i % 3 === 0 || i === history.length - 1) {
         const px = x0 + (i / (history.length - 1)) * gw;
@@ -547,8 +549,8 @@ window.Charts = (() => {
     });
 
     drawLegend(ctx, x0, y0 + gh + 36, [
-      { color: COLORS.green, label: "NOI" },
-      { color: COLORS.red,   label: "Interest Expense" },
+      { color: COLORS.green, label: __LS("NOI") },
+      { color: COLORS.red,   label: __LS("Interest Expense") },
     ]);
   }
 
@@ -558,7 +560,7 @@ window.Charts = (() => {
   // the price is measured against; the markers show what moved the register.
   // ----------------------------------------------------------
   function renderSharePrice() {
-    const c = prepareCanvas("chart-share-price");
+    const c = prepareCanvas(__LS("chart-share-price"));
     if (!c) return;
     const { ctx, w, h } = c;
 
@@ -593,25 +595,25 @@ window.Charts = (() => {
       log.filter(l => l.tq === e.totalQuarters).forEach((l, k) => {
         const px = X(i), py = Y(prices[i]) - 10 - k * 11;
         ctx.fillStyle = l.kind === 'buyback' ? COLORS.green : l.kind === 'issue' ? COLORS.red : COLORS.purple;
-        ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.font = __LS("11px sans-serif"); ctx.textAlign = __LS("center");
         ctx.fillText(l.kind === 'buyback' ? "\u25b2" : l.kind === 'issue' ? "\u25bc" : "\u25cf", px, py);
       });
     });
 
     // X labels
     ctx.fillStyle = COLORS.textMuted;
-    ctx.font      = "9px monospace";
-    ctx.textAlign = "center";
+    ctx.font      = __LS("9px monospace");
+    ctx.textAlign = __LS("center");
     history.forEach((entry, i) => {
       if (i % 3 === 0 || i === history.length - 1) ctx.fillText(entry.label || "", X(i), y0 + gh + 14);
     });
 
     drawLegend(ctx, x0, y0 + gh + 36, [
-      { color: COLORS.blue,   label: "Share price" },
-      { color: COLORS.teal,   label: "NAV per share" },
-      { color: COLORS.green,  label: "\u25b2 buyback" },
-      { color: COLORS.red,    label: "\u25bc issue" },
-      { color: COLORS.purple, label: "\u25cf director" },
+      { color: COLORS.blue,   label: __LS("Share price") },
+      { color: COLORS.teal,   label: __LS("NAV per share") },
+      { color: COLORS.green,  label: __LS("\u25b2 buyback") },
+      { color: COLORS.red,    label: __LS("\u25bc issue") },
+      { color: COLORS.purple, label: __LS("\u25cf director") },
     ]);
   }
 
@@ -620,7 +622,7 @@ window.Charts = (() => {
   // Shows tranche details when a bar is clicked
   // ----------------------------------------------------------
   function handleDebtMaturityClick(event) {
-    const canvas = getCanvas("chart-debt-maturity");
+    const canvas = getCanvas(__LS("chart-debt-maturity"));
     if (!canvas || !Charts._maturityBuckets) return;
 
     const rect  = canvas.getBoundingClientRect();
@@ -640,8 +642,8 @@ window.Charts = (() => {
         `• ${t.label} — $${t.amount}M @ ${t.rate}%`
       ).join("\n");
       UI.showModal(
-        `Debt Maturing in Q${clicked.quarter}`,
-        `Total: $${fmt(clicked.amount, 0)}M\n\n${details}`
+        __L`Debt Maturing in Q${clicked.quarter}`,
+        __L`Total: $${fmt(clicked.amount, 0)}M\n\n${details}`
       );
     }
   }
@@ -663,10 +665,10 @@ window.Charts = (() => {
   // Attach click handler to debt maturity chart
   // ----------------------------------------------------------
   function init() {
-    const canvas = getCanvas("chart-debt-maturity");
+    const canvas = getCanvas(__LS("chart-debt-maturity"));
     if (canvas) {
       canvas.addEventListener("click", handleDebtMaturityClick);
-      canvas.style.cursor = "pointer";
+      canvas.style.cursor = __LS("pointer");
     }
   }
 

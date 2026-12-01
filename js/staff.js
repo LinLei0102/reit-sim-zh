@@ -20,78 +20,78 @@ window.Staff = (function() {
   // ----------------------------------------------------------
   var ROLES = {
     acquisitions: {
-      id:        "acquisitions",
-      title:     "Acquisitions Lead",
-      blurb:     "Buys cheaper: sellers ask 2 to 6% less, and you hear their number. Half the fees. Finds buyers for what you sell. Pays for himself if you buy off-market (Dealroom) or sell buildings; for one market purchase a year, a luxury.",
+      id:        __LS("acquisitions"),
+      title:     __LS("Acquisitions Lead"),
+      blurb:     __LS("Buys cheaper: sellers ask 2 to 6% less, and you hear their number. Half the fees. Finds buyers for what you sell. Pays for himself if you buy off-market (Dealroom) or sell buildings; for one market purchase a year, a luxury."),
       salaryMin: 0.3,   // round 35: was 0.4-0.9, a third dearer than the other roles after round 29's halving
       salaryMax: 0.6,
-      unlocks:   "Cheaper offers + the seller's price + lower fees + buyers for your listings",
-      candidateNames: ["Marcus Webb", "Diana Cho", "Rafael Ortiz", "Susan Bell"],
+      unlocks:   __LS("Cheaper offers + the seller's price + lower fees + buyers for your listings"),
+      candidateNames: [__LS("Marcus Webb"), __LS("Diana Cho"), __LS("Rafael Ortiz"), __LS("Susan Bell")],
       hints: [
-        "Strong track record in industrial markets.",
-        "Known for aggressive deal sourcing.",
-        "Built a reputation on off-market transactions.",
-        "Former investment banker turned dealmaker."
+        __LS("Strong track record in industrial markets."),
+        __LS("Known for aggressive deal sourcing."),
+        __LS("Built a reputation on off-market transactions."),
+        __LS("Former investment banker turned dealmaker.")
       ],
     },
     asset: {
-      id:        "asset",
-      title:     "Asset Manager",
-      blurb:     "Unlocks lease-up, renovation and repositioning. Lifts occupancy.",
+      id:        __LS("asset"),
+      title:     __LS("Asset Manager"),
+      blurb:     __LS("Unlocks lease-up, renovation and repositioning. Lifts occupancy."),
       salaryMin: 0.3,
       salaryMax: 0.7,
-      unlocks:   "Lease-up, renovation, repositioning + occupancy uplift",
-      candidateNames: ["Priya Nair", "Tom Fletcher", "Elena Vasquez", "James Okoro"],
+      unlocks:   __LS("Lease-up, renovation, repositioning + occupancy uplift"),
+      candidateNames: [__LS("Priya Nair"), __LS("Tom Fletcher"), __LS("Elena Vasquez"), __LS("James Okoro")],
       hints: [
-        "Specialist in turning around underperforming assets.",
-        "Hands-on operational background.",
-        "Known for tenant retention expertise.",
-        "Came up through property management."
+        __LS("Specialist in turning around underperforming assets."),
+        __LS("Hands-on operational background."),
+        __LS("Known for tenant retention expertise."),
+        __LS("Came up through property management.")
       ],
     },
     cfo: {
-      id:        "cfo",
-      title:     "Chief Financial Officer",
-      blurb:     "Unlocks unsecured notes and the bond covenant amendment. In a crisis: rent deferrals for struggling shops and offices, and once a game a government loan if we qualify.",
+      id:        __LS("cfo"),
+      title:     __LS("Chief Financial Officer"),
+      blurb:     __LS("Unlocks unsecured notes and the bond covenant amendment. In a crisis: rent deferrals for struggling shops and offices, and once a game a government loan if we qualify."),
       salaryMin: 0.3,
       salaryMax: 0.6,
-      unlocks:   "Unsecured notes + covenant amendment + better odds with the bank. In a crisis: rent deferrals, and a government loan if debt is 55–65% of assets. Not a bailout: borrow past that and no CFO can help.",
-      candidateNames: ["Margaret Liu", "David Stern", "Aisha Rahman", "Peter Novak"],
+      unlocks:   __LS("Unsecured notes + covenant amendment + better odds with the bank. In a crisis: rent deferrals, and a government loan if debt is 55–65% of assets. Not a bailout: borrow past that and no CFO can help."),
+      candidateNames: [__LS("Margaret Liu"), __LS("David Stern"), __LS("Aisha Rahman"), __LS("Peter Novak")],
       hints: [
-        "Former treasury head at a large REIT.",
-        "Reputation for creative financing.",
-        "Strong relationships with credit agencies.",
-        "Conservative but effective capital manager."
+        __LS("Former treasury head at a large REIT."),
+        __LS("Reputation for creative financing."),
+        __LS("Strong relationships with credit agencies."),
+        __LS("Conservative but effective capital manager.")
       ],
     },
     ir: {
-      id:        "ir",
-      title:     "Head of Investor Relations",
-      blurb:     "A slight lift to the share price. When bad news hits, wins back 30% of the drop. Brings PR campaigns more often and cheaper.",
+      id:        __LS("ir"),
+      title:     __LS("Head of Investor Relations"),
+      blurb:     __LS("A slight lift to the share price. When bad news hits, wins back 30% of the drop. Brings PR campaigns more often and cheaper."),
       salaryMin: 0.2,
       salaryMax: 0.5,
-      unlocks:   "Softer bad news + a small price lift + better campaigns",
-      candidateNames: ["Charlotte Reed", "Sam Patel", "Nina Falk", "George Adler"],
+      unlocks:   __LS("Softer bad news + a small price lift + better campaigns"),
+      candidateNames: [__LS("Charlotte Reed"), __LS("Sam Patel"), __LS("Nina Falk"), __LS("George Adler")],
       hints: [
-        "Ex-equity analyst with deep market contacts.",
-        "Polished communicator, trusted by institutions.",
-        "Known for managing difficult announcements.",
-        "Background in financial PR."
+        __LS("Ex-equity analyst with deep market contacts."),
+        __LS("Polished communicator, trusted by institutions."),
+        __LS("Known for managing difficult announcements."),
+        __LS("Background in financial PR.")
       ],
     },
     operations: {
-      id:        "operations",
-      title:     "Head of Operations",
-      blurb:     "Preventive maintenance cuts capex and trims G&A. Worth more as you scale.",
+      id:        __LS("operations"),
+      title:     __LS("Head of Operations"),
+      blurb:     __LS("Preventive maintenance cuts capex and trims G&A. Worth more as you scale."),
       salaryMin: 0.2,
       salaryMax: 0.5,
-      unlocks:   "Lower capex reserve + lower G&A (preventive maintenance)",
-      candidateNames: ["Laura Simmons", "Hassan Ali", "Greg Thornton", "Mei Lin"],
+      unlocks:   __LS("Lower capex reserve + lower G&A (preventive maintenance)"),
+      candidateNames: [__LS("Laura Simmons"), __LS("Hassan Ali"), __LS("Greg Thornton"), __LS("Mei Lin")],
       hints: [
-        "Relentless cost controller.",
-        "Engineering background, detail-obsessed.",
-        "Known for streamlining operations.",
-        "Built efficient teams at scale."
+        __LS("Relentless cost controller."),
+        __LS("Engineering background, detail-obsessed."),
+        __LS("Known for streamlining operations."),
+        __LS("Built efficient teams at scale.")
       ],
     },
   };
@@ -114,19 +114,19 @@ window.Staff = (function() {
   // ----------------------------------------------------------
   var TRAITS = {
     // ---- generic positive (any role) ----
-    frugal:     { id:"frugal",     label:"Frugal",         positive:true,  generic:true,  desc:"Function cost 15% below tier norm." },
-    connected:  { id:"connected",  label:"Connected",      positive:true,  generic:true,  desc:"+0.5/year to one board member (not the Chairman)." },
-    efficient:  { id:"efficient",  label:"Efficient",      positive:true,  generic:true,  desc:"Trims a little extra G&A each quarter." },
+    frugal:     { id:__LS("frugal"),     label:__LS("Frugal"),         positive:true,  generic:true,  desc:__LS("Function cost 15% below tier norm.") },
+    connected:  { id:__LS("connected"),  label:__LS("Connected"),      positive:true,  generic:true,  desc:__LS("+0.5/year to one board member (not the Chairman).") },
+    efficient:  { id:__LS("efficient"),  label:__LS("Efficient"),      positive:true,  generic:true,  desc:__LS("Trims a little extra G&A each quarter.") },
     // ---- generic negative ----
-    expensive:  { id:"expensive",  label:"Expensive Taste",positive:false, generic:true,  desc:"Function cost 15% above tier norm." },
-    abrasive:   { id:"abrasive",   label:"Abrasive",       positive:false, generic:true,  desc:"-0.5/year to one board member (not the Chairman)." },
-    highmaint:  { id:"highmaint",  label:"High Maintenance",positive:false,generic:true,  desc:"Small fixed G&A overhead each quarter." },
-    complacent: { id:"complacent", label:"Complacent",     positive:false, generic:true,  desc:"Delivers below their tier — underperforms." },
+    expensive:  { id:__LS("expensive"),  label:__LS("Expensive Taste"),positive:false, generic:true,  desc:__LS("Function cost 15% above tier norm.") },
+    abrasive:   { id:__LS("abrasive"),   label:__LS("Abrasive"),       positive:false, generic:true,  desc:__LS("-0.5/year to one board member (not the Chairman).") },
+    highmaint:  { id:__LS("highmaint"),  label:__LS("High Maintenance"),positive:false,generic:true,  desc:__LS("Small fixed G&A overhead each quarter.") },
+    complacent: { id:__LS("complacent"), label:__LS("Complacent"),     positive:false, generic:true,  desc:__LS("Delivers below their tier — underperforms.") },
     // ---- role-specific positive ----
-    rainmaker:  { id:"rainmaker",  label:"Rainmaker",      positive:true,  role:"acquisitions", desc:"One off-market deal a year, and 1% more off every price." },
-    steady:     { id:"steady",     label:"Steady",         positive:true,  role:"operations",   desc:"Preventive maintenance: 6% more off capex and overheads." },
-    disciplined:{ id:"disciplined",label:"Disciplined",    positive:true,  role:"cfo",          desc:"New bonds cost 0.25% less." },
-    silvertongue:{id:"silvertongue",label:"Silver Tongue", positive:true,  role:"ir",           desc:"Wins back half of a bad-news drop, not 30%." },
+    rainmaker:  { id:__LS("rainmaker"),  label:__LS("Rainmaker"),      positive:true,  role:__LS("acquisitions"), desc:__LS("One off-market deal a year, and 1% more off every price.") },
+    steady:     { id:__LS("steady"),     label:__LS("Steady"),         positive:true,  role:__LS("operations"),   desc:__LS("Preventive maintenance: 6% more off capex and overheads.") },
+    disciplined:{ id:__LS("disciplined"),label:__LS("Disciplined"),    positive:true,  role:__LS("cfo"),          desc:__LS("New bonds cost 0.25% less.") },
+    silvertongue:{id:__LS("silvertongue"),label:__LS("Silver Tongue"), positive:true,  role:__LS("ir"),           desc:__LS("Wins back half of a bad-news drop, not 30%.") },
   };
 
   function traitsForRole(roleId, positive) {
@@ -147,36 +147,36 @@ window.Staff = (function() {
   // v1's cartoon port*.png set is archived in _masters/staff_v1.
   var STAFF_FACES = 30;
   var PORTRAIT_NAMES = {
-    "s01.jpg": ["Priya Nair", "Anjali Mehta", "Sunita Rao", "Kavya Shah", "Neha Kapoor"],          // South Asian woman, charcoal blazer
-    "s02.jpg": ["Tom Fletcher", "David Stern", "Peter Novak", "Greg Thornton", "Marcus Webb"],     // tired man, loosened tie
-    "s03.jpg": ["Sam Parker", "George Adler", "Daniel Frost", "Kevin Ross", "Eric Lund"],         // young analyst
-    "s04.jpg": ["Richard Vance", "Charles Mercer", "William Hale", "Robert Knox", "Edward Grant"],// stern man, 60s
-    "s05.jpg": ["Jake Mullins", "Danny Pike", "Ross Calder", "Nate Brooks", "Leo Hart"],          // relaxed man, open collar
-    "s06.jpg": ["Elena Vasquez", "Patricia Wynn", "Helen Ashford", "Rosa Marin", "Catherine Moss"],// elegant woman, 60s
-    "s07.jpg": ["Sebastian Cole", "Victor Lane", "Adrian Voss", "Julian Reyes", "Chris Morgan"],  // ambitious man, fade cut
-    "s08.jpg": ["Maya Santos", "Clarissa Tan", "Dewi Hartono", "Grace Lim", "Nina Reyes"],        // Southeast Asian woman, black blazer
-    "s09.jpg": ["Riya Patel", "Aisha Khan", "Nisha Kapoor", "Meera Shah", "Zara Ahmed"],          // young South Asian woman, grey blazer
-    "s10.jpg": ["Alexander Crow"],                                                          // the game's author (easter egg)
-    "s11.jpg": ["Owen Brett", "Felix Roe", "Caleb Storm", "Greg Mason", "Ethan Cole"],            // bearded man, blazer and t-shirt
-    "s12.jpg": ["Nadia Khoury", "Miriam Katz", "Sofia Rossi", "Layla Haddad", "Rachel Adler"],    // curly-haired woman, glasses
-    "s13.jpg": ["James Okoro", "Marcus Adebayo", "Daniel Mensah", "Andre Coleman", "Theo Banks"], // Black man, navy suit
-    "s14.jpg": ["Hank Brewer", "Bill Tucker", "Duane Foss", "Earl Maddox", "Roy Stubbs"],        // weathered man, moustache
-    "s15.jpg": ["Norman Pratt", "Clive Easton", "Gordon Sykes", "Ray Dobbs", "Alan Pierce"],      // bald man, grey suit
-    "s16.jpg": ["Anjali Rao", "Meera Shah", "Sunita Das", "Kamala Iyer", "Leela Menon"],          // South Asian woman, 50s
-    "s17.jpg": ["Diego Ramos", "Luis Ortega", "Mateo Cruz", "Carlos Vega", "Rafael Soto"],         // Latino man, navy suit
-    "s18.jpg": ["Grace Adeyemi", "Tanya Brooks", "Ruth Mensah", "Ama Owusu", "Joy Adebola"],       // Black woman, 40s
-    "s19.jpg": ["Howard Klein", "Martin Shaw", "Peter Doyle", "Walter Brand", "Gerald Combe"],     // bald man, white beard
-    "s20.jpg": ["Fiona Walsh", "Kate Morrison", "Emma Clarke", "Siobhan Kelly", "Molly Reid"],     // red hair, glasses
-    "s21.jpg": ["Karim Haddad", "Omar Nasser", "Tariq Mansour", "Rami Farouk", "Ziad Karam"],     // Middle Eastern man, beard
-    "s22.jpg": ["Judith Marsh", "Anne Keller", "Carol Webb", "Diane Foster", "Susan Hale"],       // woman, 60s, auburn hair
-    "s23.jpg": ["Kevin Zhou", "Ryan Park", "Daniel Kim", "Jason Liu", "Andrew Wong"],             // young East Asian man
-    "s24.jpg": ["Lucia Moreno", "Ana Torres", "Isabel Vega", "Carmen Diaz", "Paula Rios"],        // Latina woman, 40s
-    "s25.jpg": ["Victor Asante", "Paul Nwosu", "Samuel Reid", "Joseph Boateng", "Emmanuel Osei"], // Black man, grey beard
-    "s26.jpg": ["Shreya Joshi", "Ananya Gupta", "Kiran Desai", "Divya Menon", "Pooja Iyer"],      // young South Asian woman, ponytail
-    "s27.jpg": ["Adam Novak", "Luca Bianchi", "Tom Keller", "Nick Varga", "Jonah Weiss"],         // man, 30s, short beard
-    "s28.jpg": ["Selam Tadesse", "Hanna Bekele", "Ruth Alemu", "Miriam Haile", "Sara Getachew"],  // East African woman, pearls
-    "s29.jpg": ["Jacob Levin", "Sam Rosen", "Ethan Brody", "Max Feld", "Daniel Stein"],           // curly hair, glasses
-    "s30.jpg": ["Layla Amin", "Noor Aziz", "Mariam Saleh", "Dina Sabbagh", "Rania Hadid"],        // Middle Eastern woman, 30s
+    "s01.jpg": [__LS("Priya Nair"), __LS("Anjali Mehta"), __LS("Sunita Rao"), __LS("Kavya Shah"), __LS("Neha Kapoor")],          // South Asian woman, charcoal blazer
+    "s02.jpg": [__LS("Tom Fletcher"), __LS("David Stern"), __LS("Peter Novak"), __LS("Greg Thornton"), __LS("Marcus Webb")],     // tired man, loosened tie
+    "s03.jpg": [__LS("Sam Parker"), __LS("George Adler"), __LS("Daniel Frost"), __LS("Kevin Ross"), __LS("Eric Lund")],         // young analyst
+    "s04.jpg": [__LS("Richard Vance"), __LS("Charles Mercer"), __LS("William Hale"), __LS("Robert Knox"), __LS("Edward Grant")],// stern man, 60s
+    "s05.jpg": [__LS("Jake Mullins"), __LS("Danny Pike"), __LS("Ross Calder"), __LS("Nate Brooks"), __LS("Leo Hart")],          // relaxed man, open collar
+    "s06.jpg": [__LS("Elena Vasquez"), __LS("Patricia Wynn"), __LS("Helen Ashford"), __LS("Rosa Marin"), __LS("Catherine Moss")],// elegant woman, 60s
+    "s07.jpg": [__LS("Sebastian Cole"), __LS("Victor Lane"), __LS("Adrian Voss"), __LS("Julian Reyes"), __LS("Chris Morgan")],  // ambitious man, fade cut
+    "s08.jpg": [__LS("Maya Santos"), __LS("Clarissa Tan"), __LS("Dewi Hartono"), __LS("Grace Lim"), __LS("Nina Reyes")],        // Southeast Asian woman, black blazer
+    "s09.jpg": [__LS("Riya Patel"), __LS("Aisha Khan"), __LS("Nisha Kapoor"), __LS("Meera Shah"), __LS("Zara Ahmed")],          // young South Asian woman, grey blazer
+    "s10.jpg": [__LS("Alexander Crow")],                                                          // the game's author (easter egg)
+    "s11.jpg": [__LS("Owen Brett"), __LS("Felix Roe"), __LS("Caleb Storm"), __LS("Greg Mason"), __LS("Ethan Cole")],            // bearded man, blazer and t-shirt
+    "s12.jpg": [__LS("Nadia Khoury"), __LS("Miriam Katz"), __LS("Sofia Rossi"), __LS("Layla Haddad"), __LS("Rachel Adler")],    // curly-haired woman, glasses
+    "s13.jpg": [__LS("James Okoro"), __LS("Marcus Adebayo"), __LS("Daniel Mensah"), __LS("Andre Coleman"), __LS("Theo Banks")], // Black man, navy suit
+    "s14.jpg": [__LS("Hank Brewer"), __LS("Bill Tucker"), __LS("Duane Foss"), __LS("Earl Maddox"), __LS("Roy Stubbs")],        // weathered man, moustache
+    "s15.jpg": [__LS("Norman Pratt"), __LS("Clive Easton"), __LS("Gordon Sykes"), __LS("Ray Dobbs"), __LS("Alan Pierce")],      // bald man, grey suit
+    "s16.jpg": [__LS("Anjali Rao"), __LS("Meera Shah"), __LS("Sunita Das"), __LS("Kamala Iyer"), __LS("Leela Menon")],          // South Asian woman, 50s
+    "s17.jpg": [__LS("Diego Ramos"), __LS("Luis Ortega"), __LS("Mateo Cruz"), __LS("Carlos Vega"), __LS("Rafael Soto")],         // Latino man, navy suit
+    "s18.jpg": [__LS("Grace Adeyemi"), __LS("Tanya Brooks"), __LS("Ruth Mensah"), __LS("Ama Owusu"), __LS("Joy Adebola")],       // Black woman, 40s
+    "s19.jpg": [__LS("Howard Klein"), __LS("Martin Shaw"), __LS("Peter Doyle"), __LS("Walter Brand"), __LS("Gerald Combe")],     // bald man, white beard
+    "s20.jpg": [__LS("Fiona Walsh"), __LS("Kate Morrison"), __LS("Emma Clarke"), __LS("Siobhan Kelly"), __LS("Molly Reid")],     // red hair, glasses
+    "s21.jpg": [__LS("Karim Haddad"), __LS("Omar Nasser"), __LS("Tariq Mansour"), __LS("Rami Farouk"), __LS("Ziad Karam")],     // Middle Eastern man, beard
+    "s22.jpg": [__LS("Judith Marsh"), __LS("Anne Keller"), __LS("Carol Webb"), __LS("Diane Foster"), __LS("Susan Hale")],       // woman, 60s, auburn hair
+    "s23.jpg": [__LS("Kevin Zhou"), __LS("Ryan Park"), __LS("Daniel Kim"), __LS("Jason Liu"), __LS("Andrew Wong")],             // young East Asian man
+    "s24.jpg": [__LS("Lucia Moreno"), __LS("Ana Torres"), __LS("Isabel Vega"), __LS("Carmen Diaz"), __LS("Paula Rios")],        // Latina woman, 40s
+    "s25.jpg": [__LS("Victor Asante"), __LS("Paul Nwosu"), __LS("Samuel Reid"), __LS("Joseph Boateng"), __LS("Emmanuel Osei")], // Black man, grey beard
+    "s26.jpg": [__LS("Shreya Joshi"), __LS("Ananya Gupta"), __LS("Kiran Desai"), __LS("Divya Menon"), __LS("Pooja Iyer")],      // young South Asian woman, ponytail
+    "s27.jpg": [__LS("Adam Novak"), __LS("Luca Bianchi"), __LS("Tom Keller"), __LS("Nick Varga"), __LS("Jonah Weiss")],         // man, 30s, short beard
+    "s28.jpg": [__LS("Selam Tadesse"), __LS("Hanna Bekele"), __LS("Ruth Alemu"), __LS("Miriam Haile"), __LS("Sara Getachew")],  // East African woman, pearls
+    "s29.jpg": [__LS("Jacob Levin"), __LS("Sam Rosen"), __LS("Ethan Brody"), __LS("Max Feld"), __LS("Daniel Stein")],           // curly hair, glasses
+    "s30.jpg": [__LS("Layla Amin"), __LS("Noor Aziz"), __LS("Mariam Saleh"), __LS("Dina Sabbagh"), __LS("Rania Hadid")],        // Middle Eastern woman, 30s
   };
   /* Alexander Crow, the easter egg, returns when he has a face:
      set CROW_FACE to his file name (e.g. "crow.jpg") and add it to assets/staff. */
@@ -225,7 +225,7 @@ window.Staff = (function() {
     var attempts = 0;
     do {
       portrait = (CROW_FACE && Math.random() < 1 / (STAFF_FACES + 1)) ? CROW_FACE
-               : "s" + ("0" + randInt(1, STAFF_FACES)).slice(-2) + ".jpg";
+               : "s" + ("0" + randInt(1, STAFF_FACES)).slice(-2) + __LS(".jpg");
       attempts++;
     } while (
       (usedPortraits.indexOf(portrait) !== -1 || employedPortraits.indexOf(portrait) !== -1 ||
@@ -236,8 +236,8 @@ window.Staff = (function() {
 
     var name, hint;
     if (CROW_FACE && portrait === CROW_FACE) {
-      name = "Alexander Crow";
-      hint = "Unusually confident. Won't say where he's from.";
+      name = __LS("Alexander Crow");
+      hint = __LS("Unusually confident. Won't say where he's from.");
     } else {
       // Name matches the portrait's appearance, not the role
       var namePool = PORTRAIT_NAMES[portrait] || role.candidateNames;
@@ -248,7 +248,7 @@ window.Staff = (function() {
     // Board target for connected/abrasive — picked once, never Williams
     var boardTarget = null;
     if (traitId === "connected" || traitId === "abrasive") {
-      boardTarget = pick(["chen", "okafor", "petrova", "hassan"]);
+      boardTarget = pick([__LS("chen"), __LS("okafor"), __LS("petrova"), __LS("hassan")]);
     }
 
     return {
@@ -293,12 +293,12 @@ window.Staff = (function() {
   // ----------------------------------------------------------
   function isRoleFilled(roleId) {
     // round 17: older code asks for 'financial'; the role is 'cfo'. Either name finds the CFO.
-    var ids = (roleId === "financial" || roleId === "cfo") ? ["cfo", "financial"] : [roleId];
+    var ids = (roleId === "financial" || roleId === "cfo") ? [__LS("cfo"), __LS("financial")] : [roleId];
     return GameState.staff.some(function(s) { return ids.indexOf(s.roleId) > -1; });
   }
 
   function getStaff(roleId) {
-    var ids = (roleId === "financial" || roleId === "cfo") ? ["cfo", "financial"] : [roleId];
+    var ids = (roleId === "financial" || roleId === "cfo") ? [__LS("cfo"), __LS("financial")] : [roleId];
     return GameState.staff.find(function(s) { return ids.indexOf(s.roleId) > -1; });
   }
 
@@ -326,7 +326,7 @@ window.Staff = (function() {
   // ----------------------------------------------------------
   function hire(candidate) {
     if (isRoleFilled(candidate.roleId)) {
-      return { success: false, message: "You already have a " + candidate.title + ". Fire them first." };
+      return { success: false, message: __LS("You already have a ") + candidate.title + __LS(". Fire them first.") };
     }
     candidate.hiredQuarter     = GameState.meta.totalQuarters;
     candidate.quartersEmployed = 0;
@@ -347,11 +347,11 @@ window.Staff = (function() {
     // A Head of IR pleases Petrova (the share-price / shareholder-value
     // director) — a polished investor story reassures the market.
     if (candidate.roleId === "ir" && typeof Board !== "undefined" && Board.getDirectorState) {
-      var pe = Board.getDirectorState("petrova");
+      var pe = Board.getDirectorState(__LS("petrova"));
       if (pe) pe.attitude = Math.min(10, fmt(pe.attitude + 0.75, 2));
     }
 
-    return { success: true, message: candidate.name + " hired as " + candidate.title + " at $" + candidate.salary + "M/quarter." };
+    return { success: true, message: candidate.name + __LS(" hired as ") + candidate.title + __LS(" at $") + candidate.salary + __LS("M/quarter.") };
   }
 
   // ----------------------------------------------------------
@@ -359,7 +359,7 @@ window.Staff = (function() {
   // ----------------------------------------------------------
   function fire(roleId) {
     var s = getStaff(roleId);
-    if (!s) return { success: false, message: "No one in that role." };
+    if (!s) return { success: false, message: __LS("No one in that role.") };
 
     var severance = fmt(s.salary, 2);  // one quarter severance
     GameState.balance.cash = fmt(GameState.balance.cash - severance);
@@ -369,7 +369,7 @@ window.Staff = (function() {
       News.staffFired(s.name, s.title);
     }
 
-    return { success: true, message: s.name + " dismissed. Severance $" + severance + "M paid. " + ROLES[roleId].title + " functions are now locked." };
+    return { success: true, message: s.name + __LS(" dismissed. Severance $") + severance + __LS("M paid. ") + ROLES[roleId].title + __LS(" functions are now locked.") };
   }
 
   // ----------------------------------------------------------
@@ -399,7 +399,7 @@ window.Staff = (function() {
 
       // Asset Manager passive: occupancy uplift scaled by effective skill
       if (s.roleId === "asset") {
-        var uplift = 0.003 + skillFactor("asset") * 0.007; // 0.3%-1.0%/qtr
+        var uplift = 0.003 + skillFactor(__LS("asset")) * 0.007; // 0.3%-1.0%/qtr
         GameState.portfolio.forEach(function(p) {
           if (!p.underConstruction && !(typeof Tenants !== "undefined" && Tenants.isLocked(p))) {   // single-tenant: 100% or 0%
             p.occupancy = Math.min(0.98, fmt(p.occupancy + uplift, 3));
@@ -425,8 +425,8 @@ window.Staff = (function() {
       if (!dir) return;
       // round 22: moods are recalculated every quarter (directors.js), so a direct nudge vanished; a memory lasts
       if (typeof Directors !== "undefined" && Directors.remember) {
-        if (s.traitId === "connected") Directors.remember(s.boardTarget, 1, s.name + " (your " + s.title + ") keeps in touch");
-        if (s.traitId === "abrasive")  Directors.remember(s.boardTarget, -1, s.name + " (your " + s.title + ") rubbed him the wrong way");
+        if (s.traitId === "connected") Directors.remember(s.boardTarget, 1, s.name + __LS(" (your ") + s.title + __LS(") keeps in touch"));
+        if (s.traitId === "abrasive")  Directors.remember(s.boardTarget, -1, s.name + __LS(" (your ") + s.title + __LS(") rubbed him the wrong way"));
         return;
       }
       if (s.traitId === "connected") dir.attitude = Math.min(10, fmt(dir.attitude + 0.5, 2));
@@ -447,18 +447,18 @@ window.Staff = (function() {
   // ----------------------------------------------------------
   function traitLabel(s) {
     if (!s.traitRevealed) {
-      return "Assessing… (" + s.quartersEmployed + "q)";
+      return __LS("Assessing… (") + s.quartersEmployed + "q)";
     }
-    if (!s.traitId) return "No notable trait";
+    if (!s.traitId) return __LS("No notable trait");
     return TRAITS[s.traitId] ? TRAITS[s.traitId].label : "—";
   }
 
   function traitColor(s) {
-    if (!s.traitRevealed) return "text-muted";
-    if (!s.traitId) return "text-muted";
+    if (!s.traitRevealed) return __LS("text-muted");
+    if (!s.traitId) return __LS("text-muted");
     var t = TRAITS[s.traitId];
-    if (!t) return "text-muted";
-    return t.positive ? "text-green" : "text-red";
+    if (!t) return __LS("text-muted");
+    return t.positive ? __LS("text-green") : __LS("text-red");
   }
 
   function traitDesc(s) {

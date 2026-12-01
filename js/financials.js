@@ -96,8 +96,8 @@ window.Financials = (() => {
     let ga = GA_BASE + portfolioValue * GA_PORTFOLIO_PCT;
 
     // Operations head reduces base G&A by up to 20% (scaled by skill)
-    if (typeof Staff !== "undefined" && Staff.hasRole("operations")) {
-      const reduction = 0.10 + Staff.skillFactor("operations") * 0.10 + (Staff.hasTrait("operations", "steady") ? 0.06 : 0); // 10-20%, +6% Steady
+    if (typeof Staff !== "undefined" && Staff.hasRole(__LS("operations"))) {
+      const reduction = 0.10 + Staff.skillFactor(__LS("operations")) * 0.10 + (Staff.hasTrait(__LS("operations"), __LS("steady")) ? 0.06 : 0); // 10-20%, +6% Steady
       ga = ga * (1 - reduction);
     }
 
@@ -164,8 +164,8 @@ window.Financials = (() => {
     // (fewer emergency repairs). Reduction scales with skill (8-18%). This
     // benefit grows with portfolio size, so the role earns its keep more the
     // bigger you get — without being game-changing.
-    if (typeof Staff !== "undefined" && Staff.hasRole("operations")) {
-      const capexReduction = 0.08 + Staff.skillFactor("operations") * 0.10 + (Staff.hasTrait("operations", "steady") ? 0.06 : 0); // 8-18%, +6% Steady
+    if (typeof Staff !== "undefined" && Staff.hasRole(__LS("operations"))) {
+      const capexReduction = 0.08 + Staff.skillFactor(__LS("operations")) * 0.10 + (Staff.hasTrait(__LS("operations"), __LS("steady")) ? 0.06 : 0); // 8-18%, +6% Steady
       capex = capex * (1 - capexReduction);
     }
 
@@ -319,8 +319,8 @@ window.Financials = (() => {
         (GameState.meta._negEqQ >= 2 || (GameState.portfolio.length === 0 && totalEq <= 0))) {
       GameState.meta.gameOver = true;
       GameState.meta.gameOverReason = GameState.player.name + ", " + GameState.company.name +
-        " owes more than it owns. Lenders have appointed administrators after " +
-        GameState.meta.totalQuarters + " quarters.";
+        __LS(" owes more than it owns. Lenders have appointed administrators after ") +
+        GameState.meta.totalQuarters + __LS(" quarters.");
     }
 
     // Market cap
@@ -532,7 +532,7 @@ window.Financials = (() => {
     var rate      = GameState.market.baseInterestRate || 2.5;
 
     // Base band shifts with rates. A Head of IR tightens the band by 1%.
-    var irBonus = (typeof Staff !== "undefined" && Staff.hasRole && Staff.hasRole("ir")) ? 0.3 : 0;   // round 22: a slight lift (was 1.0); IR also softens bad news (updateSharePrice)
+    var irBonus = (typeof Staff !== "undefined" && Staff.hasRole && Staff.hasRole(__LS("ir"))) ? 0.3 : 0;   // round 22: a slight lift (was 1.0); IR also softens bad news (updateSharePrice)
     var healthyYield   = rate + 2.5 - irBonus;   // premium end of the band
     var distressYield  = rate + 7.0 - irBonus;   // distressed end of the band
 
@@ -543,31 +543,31 @@ window.Financials = (() => {
     var cov = GameState.ratios.dividendCoverage || 0;
     if (!opening) {
       var affo = pnl ? pnl.affo : 0;
-      if (affo < 0)        { stress += 0.45; bad.push("you are losing cash (AFFO below zero)"); }
-      else if (affo - ((pnl && pnl.preferredDiv) || 0) < GameState.company.dividendPerShare * GameState.company.sharesOutstanding) { stress += 0.20; bad.push("the dividend is bigger than your cash profit"); }
-      if (cov < 0.8)       { stress += 0.20; bad.push("dividend cover only " + cov.toFixed(1) + "x"); }
-      else if (cov < 1.1)  { stress += 0.10; bad.push("thin dividend cover (" + cov.toFixed(1) + "x)"); }
-      else if (cov > 1.8)  { stress -= 0.05; good.push("very safe dividend (" + cov.toFixed(1) + "x cover)"); }
+      if (affo < 0)        { stress += 0.45; bad.push(__LS("you are losing cash (AFFO below zero)")); }
+      else if (affo - ((pnl && pnl.preferredDiv) || 0) < GameState.company.dividendPerShare * GameState.company.sharesOutstanding) { stress += 0.20; bad.push(__LS("the dividend is bigger than your cash profit")); }
+      if (cov < 0.8)       { stress += 0.20; bad.push(__LS("dividend cover only ") + cov.toFixed(1) + "x"); }
+      else if (cov < 1.1)  { stress += 0.10; bad.push(__LS("thin dividend cover (") + cov.toFixed(1) + "x)"); }
+      else if (cov > 1.8)  { stress -= 0.05; good.push(__LS("very safe dividend (") + cov.toFixed(1) + __LS("x cover)")); }
     }
     var d2a = GameState.ratios.debtToAssets || 0;
-    if (d2a > 0.60)      { stress += 0.15; bad.push("heavy debt (" + Math.round(d2a * 100) + "% of assets)"); }
-    else if (d2a > 0.50) { stress += 0.07; bad.push("rising debt (" + Math.round(d2a * 100) + "% of assets)"); }
+    if (d2a > 0.60)      { stress += 0.15; bad.push(__LS("heavy debt (") + Math.round(d2a * 100) + __LS("% of assets)")); }
+    else if (d2a > 0.50) { stress += 0.07; bad.push(__LS("rising debt (") + Math.round(d2a * 100) + __LS("% of assets)")); }
     var ratingStress = { AAA:-0.10, AA:-0.07, A:-0.04, BBB:0, BB:0.10, B:0.20, CCC:0.35 };
     var rs = ratingStress[GameState.credit.rating] || 0;
     stress += rs;
-    if (rs > 0) bad.push("a junk credit rating (" + GameState.credit.rating + ")");
-    if (rs < 0) good.push("a strong credit rating (" + GameState.credit.rating + ")");
+    if (rs > 0) bad.push(__LS("a junk credit rating (") + GameState.credit.rating + ")");
+    if (rs < 0) good.push(__LS("a strong credit rating (") + GameState.credit.rating + ")");
     var cycle = GameState.market.cycle;
-    if (cycle === "recession")        { stress += 0.10; bad.push("a recession"); }
-    else if (cycle === "contracting") { stress += 0.05; bad.push("a slowing economy"); }
-    else if (cycle === "expanding")   { stress -= 0.05; good.push("a growing economy"); }
-    if (irBonus) good.push("your Head of Investor Relations");
+    if (cycle === "recession")        { stress += 0.10; bad.push(__LS("a recession")); }
+    else if (cycle === "contracting") { stress += 0.05; bad.push(__LS("a slowing economy")); }
+    else if (cycle === "expanding")   { stress -= 0.05; good.push(__LS("a growing economy")); }
+    if (irBonus) good.push(__LS("your Head of Investor Relations"));
     // round 25: say it when rates moved. The yield band above rides on the base rate,
     // and cap rates follow (market.js), so higher rates mean a lower share price.
     var hR = GameState.history || [], r4 = hR.length >= 4 ? hR[hR.length - 4].baseInterestRate : null;
     if (r4 != null && Math.abs(rate - r4) >= 0.25) {
-      if (rate > r4) bad.push("interest rates up " + (rate - r4).toFixed(2) + " points in a year: bonds pay more, so investors want a higher yield from REITs");
-      else good.push("interest rates down " + (r4 - rate).toFixed(2) + " points in a year: REIT dividends look better next to bonds");
+      if (rate > r4) bad.push(__LS("interest rates up ") + (rate - r4).toFixed(2) + __LS(" points in a year: bonds pay more, so investors want a higher yield from REITs"));
+      else good.push(__LS("interest rates down ") + (r4 - rate).toFixed(2) + __LS(" points in a year: REIT dividends look better next to bonds"));
     }
     stress = Math.max(0, Math.min(0.6, stress));   // round 35: capped (was 1): bad news stacks, but not to a 70% crash
 
@@ -577,7 +577,7 @@ window.Financials = (() => {
     if (annualDiv <= 0.001) return navPS > 0 ? navPS * 0.35 : 0.5;
     var sd = opening ? { covered: annualDiv, excess: 0 } : sustainableDividend(annualDiv, pnl);
     var anchor = sd.covered / (targetYield / 100) + sd.excess;
-    if (sd.excess > 0.005) bad.push("$" + sd.excess.toFixed(2) + " of the $" + annualDiv.toFixed(2) + " dividend is not covered by cash profit: the market counts it as a one-off payout, not income");
+    if (sd.excess > 0.005) bad.push("$" + sd.excess.toFixed(2) + __LS(" of the $") + annualDiv.toFixed(2) + __LS(" dividend is not covered by cash profit: the market counts it as a one-off payout, not income"));
     // Liabilities exceed assets: nobody pays for the dividend of an insolvent company.
     if (navPS <= 0) return Math.max(0.5, anchor * 0.15);
 
@@ -595,17 +595,17 @@ window.Financials = (() => {
 
     // 2.0 round 8: ESG funds (story.js). At ESG 60 the bracket shifts up 5%.
     var esgP = (typeof Story !== "undefined" && Story.esgPremium) ? Story.esgPremium() : 1;
-    if (esgP > 1) { fair = fair * esgP; good.push("ESG funds hold your shares (ESG score " + Story.esgScore() + ")"); }
+    if (esgP > 1) { fair = fair * esgP; good.push(__LS("ESG funds hold your shares (ESG score ") + Story.esgScore() + ")"); }
     // round 14: in the National REIT 100, index funds hold about 15% of us (listing.js)
     var idxP = (typeof IndexFund !== "undefined" && IndexFund.premium) ? IndexFund.premium() : 1;
-    if (idxP > 1) { fair = fair * idxP; good.push("index funds hold your shares (" + IndexFund.INDEX + ")"); }
+    if (idxP > 1) { fair = fair * idxP; good.push(__LS("index funds hold your shares (") + IndexFund.INDEX + ")"); }
     // round 22: campaigns and sponsorships (pr.js), temporary
     var prP = (typeof PR !== "undefined" && PR.premium) ? PR.premium() : 1;
     if (prP !== 1) { fair = fair * prP; (prP > 1 ? good : bad).push(PR.active().map(function (b) { return b.name.toLowerCase(); }).join(", ")); }
 
     // NAV sanity backstop, as before
     if (navPS > 0) fair = Math.max(navPS * 0.40, Math.min(navPS * 1.6, fair));   // round 35: floor 40% of NAV (was 30%)
-    if (growthAdj > 0.01) good.push("real dividend growth");
+    if (growthAdj > 0.01) good.push(__LS("real dividend growth"));
     if (!opening) GameState._priceWhy = { fair: fmt(fair), yieldWanted: fmt(targetYield), rate: rate,
                                           dividend: annualDiv, bad: bad, good: good };
     return fair;
@@ -626,9 +626,9 @@ window.Financials = (() => {
     // price lost since last quarter's close, 30% of it comes back (50% for a Silver Tongue).
     var h = GameState.history || [], last = h.length ? h[h.length - 1].sharePrice : null;
     GameState._irNote = null;
-    if (last && cur < last * 0.995 && typeof Staff !== "undefined" && Staff.hasRole && Staff.hasRole("ir")) {
-      var soft = Staff.hasTrait && Staff.hasTrait("ir", "silvertongue") ? 0.5 : 0.3, back = (last - cur) * soft, irp = Staff.getStaff("ir");
-      GameState._irNote = (irp ? irp.name : "Your Head of IR") + " called the analysts: the share price fell " + ((last - cur) / last * 100).toFixed(1) + "% on the news, then won back " + (back / last * 100).toFixed(1) + " points.";
+    if (last && cur < last * 0.995 && typeof Staff !== "undefined" && Staff.hasRole && Staff.hasRole(__LS("ir"))) {
+      var soft = Staff.hasTrait && Staff.hasTrait(__LS("ir"), __LS("silvertongue")) ? 0.5 : 0.3, back = (last - cur) * soft, irp = Staff.getStaff(__LS("ir"));
+      GameState._irNote = (irp ? irp.name : __LS("Your Head of IR")) + __LS(" called the analysts: the share price fell ") + ((last - cur) / last * 100).toFixed(1) + __LS("% on the news, then won back ") + (back / last * 100).toFixed(1) + __LS(" points.");
       cur = cur + back;
     }
     // round 21: the uncovered part of this quarter's dividend left the company.
@@ -681,9 +681,9 @@ window.Financials = (() => {
         var fromLine = fmt(Math.max(0, tranche.amount - Math.max(0, GameState.balance.cash)));
         GameState.balance.cash = fmt(GameState.balance.cash - tranche.amount);
         GameState.debtTranches = GameState.debtTranches.filter(t => t.id !== tranche.id);
-        messages.push(`${tranche.label} matured — retired with $${tranche.amount}M` + (fromLine > 0 ? ` ($${fromLine}M of it from the credit line).` : ` cash.`));
+        messages.push(__L`${tranche.label} matured — retired with $${tranche.amount}M` + (fromLine > 0 ? __L` ($${fromLine}M of it from the credit line).` : __L` cash.`));
         if (typeof News !== "undefined" && News.add) {
-          News.add(GameState.company.name + " repaid $" + tranche.amount + "M of maturing debt on schedule.", "debt");
+          News.add(GameState.company.name + __LS(" repaid $") + tranche.amount + __LS("M of maturing debt on schedule."), "debt");
         }
         return;
       }
@@ -692,9 +692,9 @@ window.Financials = (() => {
       //      if cash plus the line cannot repay it on the day, the company defaults.
       if (!GameState.meta.gameOver) {
         GameState.meta.gameOver = true;
-        GameState.meta.gameOverReason = GameState.player.name + ", " + GameState.company.name + " has defaulted: " + tranche.label + " ($" + tranche.amount + "M) fell due and cash plus the credit line could not repay it. The bondholders have called every loan.";
-        messages.push("DEFAULT: " + tranche.label + " ($" + tranche.amount + "M) fell due and could not be repaid.");
-        if (typeof News !== "undefined" && News.add) News.add(GameState.company.name + " defaults on $" + tranche.amount + "M of bonds.", "debt");
+        GameState.meta.gameOverReason = GameState.player.name + ", " + GameState.company.name + __LS(" has defaulted: ") + tranche.label + " ($" + tranche.amount + __LS("M) fell due and cash plus the credit line could not repay it. The bondholders have called every loan.");
+        messages.push(__LS("DEFAULT: ") + tranche.label + " ($" + tranche.amount + __LS("M) fell due and could not be repaid."));
+        if (typeof News !== "undefined" && News.add) News.add(GameState.company.name + __LS(" defaults on $") + tranche.amount + __LS("M of bonds."), "debt");
       }
     });
     return messages;
@@ -750,7 +750,7 @@ window.Financials = (() => {
       portfolioSize:      GameState.portfolio.length,
       pressurePoints:     GameState.board.pressurePoints,
     });
-    if (typeof Nerd !== "undefined") { try { Nerd.record(); } catch (e) { if (window.console) console.warn("nerd", e); } }   // round 43: stats for nerds
+    if (typeof Nerd !== "undefined") { try { Nerd.record(); } catch (e) { if (window.console) console.warn(__LS("nerd"), e); } }   // round 43: stats for nerds
   }
 
   // ----------------------------------------------------------
@@ -776,19 +776,19 @@ window.Financials = (() => {
      ask the bondholders, once, to raise it to 65% for a consent fee (round 10). */
   function covenantLimit() { return (GameState.credit && GameState.credit.covenantLimit) || 0.60; }
   function amendCovenant() {
-    if ((GameState.credit.covenantLimit || 0.60) >= 0.65) return { success: false, message: "Already amended to 65%." };
-    if (!(typeof Staff !== "undefined" && Staff.hasRole("financial"))) return { success: false, message: "Only a CFO can negotiate with the bondholders. Hire one on the Staff screen." };
+    if ((GameState.credit.covenantLimit || 0.60) >= 0.65) return { success: false, message: __LS("Already amended to 65%.") };
+    if (!(typeof Staff !== "undefined" && Staff.hasRole(__LS("financial")))) return { success: false, message: __LS("Only a CFO can negotiate with the bondholders. Hire one on the Staff screen.") };
     var bonds = GameState.debtTranches.reduce(function(a, t) { return a + t.amount; }, 0);
     var fee = fmt(Math.max(0.25, bonds * 0.005));
     GameState._pendingUnusual = fmt((GameState._pendingUnusual || 0) - fee);
     GameState.credit.covenantLimit = 0.65;
-    if (typeof Directors !== "undefined") Directors.remember('okafor', -0.5, 'you loosened the bond covenants');
-    return { success: true, message: "The bondholders agreed: total debt may now reach 65% of assets. Consent fee $" + fee + "M (a one-off cost this quarter)." };
+    if (typeof Directors !== "undefined") Directors.remember(__LS('okafor'), -0.5, __LS('you loosened the bond covenants'));
+    return { success: true, message: __LS("The bondholders agreed: total debt may now reach 65% of assets. Consent fee $") + fee + __LS("M (a one-off cost this quarter).") };
   }
   function consentFee() { return fmt(Math.max(0.25, GameState.debtTranches.reduce(function(a, t) { return a + t.amount; }, 0) * 0.005)); }
 
   var UNSEC_BAND = 0.10, UNSEC_PREMIUM = 2.0;
-  function hasCFO() { return typeof Staff !== "undefined" && Staff.hasRole && Staff.hasRole("cfo"); }
+  function hasCFO() { return typeof Staff !== "undefined" && Staff.hasRole && Staff.hasRole(__LS("cfo")); }
   /* How much more we may borrow: secured up to the covenant, unsecured 10% beyond it. */
   function debtRoom() {
     var now = (GameState.meta.year - 1) * 4 + GameState.meta.quarter;
@@ -805,9 +805,9 @@ window.Financials = (() => {
   var MAX_YEARS = 7;
   function issueDebt(amount, years, unsecured) {
     if (GameState.debtTranches.length >= 12) {
-      return { success: false, message: "Maximum debt tranches reached. Retire existing debt first." };
+      return { success: false, message: __LS("Maximum debt tranches reached. Retire existing debt first.") };
     }
-    if (amount <= 0) return { success: false, message: "Amount must be greater than zero." };
+    if (amount <= 0) return { success: false, message: __LS("Amount must be greater than zero.") };
     // round 27: 7 years at most. In a 15-year game a 10-year bond locks in Year 1 rates past the crisis.
     if (years > MAX_YEARS) years = MAX_YEARS;
     /* round 19: two layers of bonds.
@@ -818,26 +818,26 @@ window.Financials = (() => {
     var lim = covenantLimit(), room = debtRoom();
     if (!unsecured) {
       if (amount > room.secured + 0.05) {
-        return { success: false, message: "Secured bonds are capped at " + Math.round(lim * 100) + "% of assets (your covenant). Room left: $" + Math.floor(room.secured) + "M." +
-          (room.secured < 1 ? (hasCFO() ? " Beyond it: unsecured notes, up to " + Math.round((lim + UNSEC_BAND) * 100) + "% (Issue debt, unsecured)." : " Beyond it a CFO can raise unsecured notes, up to " + Math.round((lim + UNSEC_BAND) * 100) + "%.") : "") };
+        return { success: false, message: __LS("Secured bonds are capped at ") + Math.round(lim * 100) + __LS("% of assets (your covenant). Room left: $") + Math.floor(room.secured) + "M." +
+          (room.secured < 1 ? (hasCFO() ? __LS(" Beyond it: unsecured notes, up to ") + Math.round((lim + UNSEC_BAND) * 100) + __LS("% (Issue debt, unsecured).") : __LS(" Beyond it a CFO can raise unsecured notes, up to ") + Math.round((lim + UNSEC_BAND) * 100) + "%.") : "") };
       }
       var lastDebtQ = GameState.company.debtIssuanceQuarter || 0, quartersSince = GameState.meta.totalQuarters - lastDebtQ;
       if ((GameState.ratios.debtToAssets || 0) >= 0.50 && lastDebtQ > 0 && quartersSince < 2 && amount > room.refinancing + 0.05) {   // refinancing a bond about to fall due is always allowed
-        return { success: false, message: "You're above 50% leverage: lenders need time between issuances. Wait " + (2 - quartersSince) + " more quarter(s)." };
+        return { success: false, message: __LS("You're above 50% leverage: lenders need time between issuances. Wait ") + (2 - quartersSince) + __LS(" more quarter(s).") };
       }
     } else {
-      if (!hasCFO()) return { success: false, message: "Unsecured notes need a CFO. Hire one on the Staff screen." };
-      if (room.secured >= 1) return { success: false, message: "Use secured bonds first: $" + Math.floor(room.secured) + "M of room left under the " + Math.round(lim * 100) + "% covenant." };
-      if (amount > room.unsecured + 0.05) return { success: false, message: "Unsecured notes stop at " + Math.round((lim + UNSEC_BAND) * 100) + "% of assets. Room left: $" + Math.floor(room.unsecured) + "M." };
+      if (!hasCFO()) return { success: false, message: __LS("Unsecured notes need a CFO. Hire one on the Staff screen.") };
+      if (room.secured >= 1) return { success: false, message: __LS("Use secured bonds first: $") + Math.floor(room.secured) + __LS("M of room left under the ") + Math.round(lim * 100) + __LS("% covenant.") };
+      if (amount > room.unsecured + 0.05) return { success: false, message: __LS("Unsecured notes stop at ") + Math.round((lim + UNSEC_BAND) * 100) + __LS("% of assets. Room left: $") + Math.floor(room.unsecured) + "M." };
     }
 
     var rate    = getCurrentBorrowingRateForTerm(years);
     if (unsecured) rate = fmt(rate + UNSEC_PREMIUM);
-    if (typeof Staff !== "undefined" && Staff.hasTrait && (Staff.hasTrait("cfo", "disciplined") || Staff.hasTrait("financial", "disciplined"))) rate = fmt(rate - 0.25);   // round 22
+    if (typeof Staff !== "undefined" && Staff.hasTrait && (Staff.hasTrait(__LS("cfo"), __LS("disciplined")) || Staff.hasTrait(__LS("financial"), __LS("disciplined")))) rate = fmt(rate - 0.25);   // round 22
     var matYear = GameState.meta.year + years;
     var matQ    = GameState.meta.quarter;
     var id      = "d" + Date.now();
-    var label   = rate + "% " + (unsecured ? "Unsec. Notes" : "Sr Notes") + " due Y" + matYear + "Q" + matQ;
+    var label   = rate + "% " + (unsecured ? __LS("Unsec. Notes") : __LS("Sr Notes")) + __LS(" due Y") + matYear + "Q" + matQ;
 
     GameState.debtTranches.push({
       id:                   id,
@@ -850,7 +850,7 @@ window.Financials = (() => {
       unsecured:            !!unsecured,
       issuedQ:              GameState.meta.totalQuarters + 1,
     });
-    if (unsecured && typeof Directors !== "undefined") Directors.remember("okafor", -1.5, "you issued unsecured notes");
+    if (unsecured && typeof Directors !== "undefined") Directors.remember(__LS("okafor"), -1.5, __LS("you issued unsecured notes"));
 
     GameState.balance.cash = fmt(GameState.balance.cash + amount);
     GameState.company.debtIssuanceQuarter = GameState.meta.totalQuarters;
@@ -861,7 +861,7 @@ window.Financials = (() => {
 
     return {
       success: true,
-      message: `Issued $${amount}M of ${rate}% notes due Y${matYear}Q${matQ}. Cash increased by $${amount}M.`,
+      message: __L`Issued $${amount}M of ${rate}% notes due Y${matYear}Q${matQ}. Cash increased by $${amount}M.`,
       rate,
     };
   }
@@ -885,7 +885,7 @@ window.Financials = (() => {
 
   function retireDebt(trancheId) {
     const tranche = GameState.debtTranches.find(t => t.id === trancheId);
-    if (!tranche) return { success: false, message: "Tranche not found." };
+    if (!tranche) return { success: false, message: __LS("Tranche not found.") };
 
     // Call premium per indenture: 2.5% of principal
     const premium   = tranche.gov ? 0 : fmt(tranche.amount * CALL_PREMIUM_PCT);   // round 45
@@ -894,7 +894,7 @@ window.Financials = (() => {
     if (((typeof Revolver !== "undefined" && GameState.revolver) ? Revolver.spendable() : GameState.balance.cash) < totalCost) {
       return {
         success: false,
-        message: `Insufficient cash to call this bond. Need $${totalCost}M (principal $${tranche.amount}M + $${premium}M call premium).`,
+        message: __L`Insufficient cash to call this bond. Need $${totalCost}M (principal $${tranche.amount}M + $${premium}M call premium).`,
       };
     }
 
@@ -902,12 +902,12 @@ window.Financials = (() => {
     GameState.debtTranches = GameState.debtTranches.filter(t => t.id !== trancheId);
 
     if (typeof News !== "undefined" && News.add) {
-      News.add(GameState.company.name + " called $" + tranche.amount + "M of notes early, paying a " + (CALL_PREMIUM_PCT*100) + "% premium.", "debt");
+      News.add(GameState.company.name + __LS(" called $") + tranche.amount + __LS("M of notes early, paying a ") + (CALL_PREMIUM_PCT*100) + __LS("% premium."), "debt");
     }
 
     return {
       success: true,
-      message: `Called ${tranche.label}. Paid $${totalCost}M (principal + $${premium}M call premium).`,
+      message: __L`Called ${tranche.label}. Paid $${totalCost}M (principal + $${premium}M call premium).`,
     };
   }
 
@@ -929,7 +929,7 @@ window.Financials = (() => {
     var P = GameState.preferred;
     if (!P.series) {
       P.series = [];
-      if ((P.outstanding || 0) > 0) P.series.push({ id: "p0", amount: fmt(P.outstanding), rate: P.dividendRate || 0.07, q: 0, callQ: 0, why: "earlier issue" });
+      if ((P.outstanding || 0) > 0) P.series.push({ id: "p0", amount: fmt(P.outstanding), rate: P.dividendRate || 0.07, q: 0, callQ: 0, why: __LS("earlier issue") });
     }
     return P.series;
   }
@@ -946,32 +946,32 @@ window.Financials = (() => {
   var yq = function(q) { return "Y" + (Math.floor((q - 1) / 4) + 1) + " Q" + (((q - 1) % 4) + 1); };
   function issuePreferredFor(amount, why) {
     amount = fmt(Math.ceil(amount * 10) / 10);
-    if (amount <= 0) return { success: false, message: "Nothing to raise." };
-    if (amount > prefRoom() + 0.01) return { success: false, message: "Preferred shares are capped at 20% of total assets ($" + prefRoom() + "M of room left)." };
+    if (amount <= 0) return { success: false, message: __LS("Nothing to raise.") };
+    if (amount > prefRoom() + 0.01) return { success: false, message: __LS("Preferred shares are capped at 20% of total assets ($") + prefRoom() + __LS("M of room left).") };
     var S = prefSeries(), rate = prefRate(), now = GameState.meta.totalQuarters + 1;
     S.push({ id: "p" + now + "_" + S.length, amount: amount, rate: rate, q: now, callQ: now + PREF_CALL_Q, why: why || "" });
     syncPref();
     GameState.balance.cash = fmt(GameState.balance.cash + amount);
-    capLog("pref", "$" + amount + "M of " + (rate * 100).toFixed(2) + "% preferred shares sold" + (why ? " (" + why + ")" : ""));
-    if (typeof News !== "undefined" && News.add) News.add(GameState.company.name + " sells $" + amount + "M of " + (rate * 100).toFixed(2) + "% preferred shares.", "capital");
-    return { success: true, message: "Sold $" + amount + "M of " + (rate * 100).toFixed(2) + "% preferred shares: $" + fmt(amount * rate) + "M a year to the preferred holders, before the common dividend. Callable from " + yq(now + PREF_CALL_Q) + "." };
+    capLog(__LS("pref"), "$" + amount + __LS("M of ") + (rate * 100).toFixed(2) + __LS("% preferred shares sold") + (why ? " (" + why + ")" : ""));
+    if (typeof News !== "undefined" && News.add) News.add(GameState.company.name + __LS(" sells $") + amount + __LS("M of ") + (rate * 100).toFixed(2) + __LS("% preferred shares."), "capital");
+    return { success: true, message: __LS("Sold $") + amount + __LS("M of ") + (rate * 100).toFixed(2) + __LS("% preferred shares: $") + fmt(amount * rate) + __LS("M a year to the preferred holders, before the common dividend. Callable from ") + yq(now + PREF_CALL_Q) + "." };
   }
   /* legacy entry (old saves, old callers): one series at the given rate */
   function issuePreferred(shares, parValue, annualRate) {
     var amt = fmt(shares * (parValue || 25)), S = prefSeries(), now = GameState.meta.totalQuarters + 1;
     S.push({ id: "p" + now + "_" + S.length, amount: amt, rate: annualRate, q: now, callQ: now + PREF_CALL_Q, why: "" });
     syncPref(); GameState.balance.cash = fmt(GameState.balance.cash + amt);
-    return { success: true, message: "Issued $" + amt + "M of " + (annualRate * 100).toFixed(2) + "% preferred shares." };
+    return { success: true, message: __LS("Issued $") + amt + __LS("M of ") + (annualRate * 100).toFixed(2) + __LS("% preferred shares.") };
   }
   /* round 32: what a series was sold for, in words (old saves stored the card title) */
   function prefPurpose(why) {
     var w = String(why || "");
-    if (/distribution centre/i.test(w)) return "to buy the Harlow Distribution Centre";
-    if (/Harlow/i.test(w) && /loan/i.test(w)) return "to lend to Harlow Grocers";
-    if (/Port Logistics/i.test(w)) return "to buy Port Logistics";
-    if (/Morrow/i.test(w)) return "to bid for Morrow Plaza";
-    if (/Celestial|Fifth Street|tower/i.test(w)) return "for Celestial Heights";
-    return w ? "for: " + w : "";
+    if (/distribution centre/i.test(w)) return __LS("to buy the Harlow Distribution Centre");
+    if (/Harlow/i.test(w) && /loan/i.test(w)) return __LS("to lend to Harlow Grocers");
+    if (/Port Logistics/i.test(w)) return __LS("to buy Port Logistics");
+    if (/Morrow/i.test(w)) return __LS("to bid for Morrow Plaza");
+    if (/Celestial|Fifth Street|tower/i.test(w)) return __LS("for Celestial Heights");
+    return w ? __LS("for: ") + w : "";
   }
   /* The board's conversation when preferred shares come up on a big decision. */
   function prefBoardOK() {
@@ -982,17 +982,17 @@ window.Financials = (() => {
   function prefDebate(rate) {
     if (typeof Directors === "undefined") return [];
     var has = Directors.has, first = function(ids) { for (var i = 0; i < ids.length; i++) if (has(ids[i])) return ids[i]; return null; };
-    var no = first(["okafor", "petrova"]), yes = first(["hassan", "chen", "mansour", "tex"]), mid = first(["petrova", "chen", "williams"].filter(function (x) { return x !== no && x !== yes; })), ch = Directors.chair(), out = [];
-    if (no) out.push([no, "Not another dollar of debt for this. I will not vote for it."]);
-    if (yes) out.push([yes, "Then not debt. Preferred shares: " + (rate * 100).toFixed(2) + "% fixed, paid before the common dividend, nothing on the covenant."]);
-    if (mid) out.push([mid, "Or split it: half bonds, half preferred shares. Neither the bondholders nor the preferred holders carry all of it."]);   // round 27
-    if (ch) out.push([ch, prefBoardOK() ? "For this, and only this, the board approves it." : "Not while this board is this unhappy with you. No."]);
+    var no = first([__LS("okafor"), __LS("petrova")]), yes = first([__LS("hassan"), __LS("chen"), __LS("mansour"), __LS("tex")]), mid = first([__LS("petrova"), __LS("chen"), __LS("williams")].filter(function (x) { return x !== no && x !== yes; })), ch = Directors.chair(), out = [];
+    if (no) out.push([no, __LS("Not another dollar of debt for this. I will not vote for it.")]);
+    if (yes) out.push([yes, __LS("Then not debt. Preferred shares: ") + (rate * 100).toFixed(2) + __LS("% fixed, paid before the common dividend, nothing on the covenant.")]);
+    if (mid) out.push([mid, __LS("Or split it: half bonds, half preferred shares. Neither the bondholders nor the preferred holders carry all of it.")]);   // round 27
+    if (ch) out.push([ch, prefBoardOK() ? __LS("For this, and only this, the board approves it.") : __LS("Not while this board is this unhappy with you. No.")]);
     return out;
   }
   function prefDebateHTML(rate) {
-    return '<div class="dv-nums" style="margin-top:6px"><b>Paying for it</b></div>' + prefDebate(rate).map(function(l) {
+    return __LS('<div class="dv-nums" style="margin-top:6px"><b>Paying for it</b></div>') + prefDebate(rate).map(function(l) {
       var n = Directors.name(l[0]).replace(/^(Chairman|Chair|Director) /, "");
-      return '<div class="dv"><img src="assets/faces/' + l[0] + '.jpg" alt=""><div><b>' + n + ':</b> "' + l[1] + '"</div></div>';
+      return __LS('<div class="dv"><img src="assets/faces/') + l[0] + __LS('.jpg" alt=""><div><b>') + n + ':</b> "' + l[1] + __LS('"</div></div>');
     }).join("");
   }
   /* A sibling choice for a story card: the same decision, paid for with preferred shares. */
@@ -1003,17 +1003,17 @@ window.Financials = (() => {
     var shortBy = amount - cashUse;
     // round 27: only the part your cash cannot pay. With the cash in hand there is nothing to approve.
     var amt = fmt(Math.ceil(Math.max(0, shortBy) * 10) / 10), rate = prefRate();
-    if (amt < 0.1) return { amount: 0, rate: rate, label: (opts && opts.label) || (choice.label + ", paid with preferred shares"),
-      detail: "Not needed: you have the cash. The board does not sell preferred shares the company does not need.",
-      check: function () { return false; }, checkMsg: "You have the cash for this", apply: function () { return ""; } };
+    if (amt < 0.1) return { amount: 0, rate: rate, label: (opts && opts.label) || (choice.label + __LS(", paid with preferred shares")),
+      detail: __LS("Not needed: you have the cash. The board does not sell preferred shares the company does not need."),
+      check: function () { return false; }, checkMsg: __LS("You have the cash for this"), apply: function () { return ""; } };
     var fromCash = fmt(Math.max(0, amount - amt));
     var why = (opts && opts.why) || "";
     return {
       amount: amt, rate: rate,
-      label: (opts && opts.label) || (choice.label + ", paid with preferred shares"),
-      detail: "The cost: $" + fmt(amount) + "M = $" + amt + "M of preferred shares" + (fromCash > 0.05 ? " + $" + fromCash + "M of your cash" : "") + ". The board approves the preferred shares for this deal only: " + (rate * 100).toFixed(2) + "% fixed (base rate + our spread + 2.5%), $" + fmt(amt * rate) + "M a year before the common dividend, callable after 5 years; not debt. Then: " + (choice.detail || ""),
+      label: (opts && opts.label) || (choice.label + __LS(", paid with preferred shares")),
+      detail: __LS("The cost: $") + fmt(amount) + "M = $" + amt + __LS("M of preferred shares") + (fromCash > 0.05 ? " + $" + fromCash + __LS("M of your cash") : "") + __LS(". The board approves the preferred shares for this deal only: ") + (rate * 100).toFixed(2) + __LS("% fixed (base rate + our spread + 2.5%), $") + fmt(amt * rate) + __LS("M a year before the common dividend, callable after 5 years; not debt. Then: ") + (choice.detail || ""),
       check: function () { return amt > 0 && prefRoom() >= amt && prefBoardOK(); },
-      checkMsg: !prefBoardOK() ? "The Chairman will not approve it while the board is this unhappy" : "Preferred shares are capped at 20% of total assets ($" + prefRoom() + "M of room): split it with bonds instead",
+      checkMsg: !prefBoardOK() ? __LS("The Chairman will not approve it while the board is this unhappy") : __LS("Preferred shares are capped at 20% of total assets ($") + prefRoom() + __LS("M of room): split it with bonds instead"),
       apply: function () { var r = issuePreferredFor(amt, why); if (!r.success) return r.message; var m = choice.apply(); return r.message + " " + (m || ""); }
     };
   }
@@ -1034,26 +1034,26 @@ window.Financials = (() => {
   }
   function splitChoice(choice, amount, opts) {
     var P = splitPlan(amount), why = (opts && opts.why) || "";
-    if (P.shortBy < 0.1) return { label: "Half bonds, half preferred shares", detail: "Not needed: you have the cash.", check: function () { return false; }, checkMsg: "You have the cash for this", apply: function () { return ""; } };
+    if (P.shortBy < 0.1) return { label: __LS("Half bonds, half preferred shares"), detail: __LS("Not needed: you have the cash."), check: function () { return false; }, checkMsg: __LS("You have the cash for this"), apply: function () { return ""; } };
     return {
-      label: (P.pref > 0 ? "Half bonds, half preferred shares: $" : "Borrow it: 5-year deal bonds, $") + P.shortBy + "M",
-      detail: "$" + P.bond + "M of 5-year deal bonds at " + P.rate.toFixed(2) + "%" + (P.pref > 0 ? " + $" + P.pref + "M of preferred shares at " + (P.prefRate * 100).toFixed(2) + "%" : (prefBoardOK() ? (prefRoom() < 1 ? " (preferred shares are at their 20% cap, so it is all debt)" : "") : " (the chair is too angry to approve preferred shares, so it is all debt)")) +
-              (P.over > 0 ? ". $" + P.over + "M of it is above your bond covenant: the bondholders waive it for this deal (consent fee $" + P.fee + "M, +0.5% on the deal bond)" : "") +
-              ". Okafor " + (P.over > 0 ? "−2" : "−1") + ". Then: " + (choice.detail || ""),
+      label: (P.pref > 0 ? __LS("Half bonds, half preferred shares: $") : __LS("Borrow it: 5-year deal bonds, $")) + P.shortBy + "M",
+      detail: "$" + P.bond + __LS("M of 5-year deal bonds at ") + P.rate.toFixed(2) + "%" + (P.pref > 0 ? " + $" + P.pref + __LS("M of preferred shares at ") + (P.prefRate * 100).toFixed(2) + "%" : (prefBoardOK() ? (prefRoom() < 1 ? __LS(" (preferred shares are at their 20% cap, so it is all debt)") : "") : __LS(" (the chair is too angry to approve preferred shares, so it is all debt)"))) +
+              (P.over > 0 ? ". $" + P.over + __LS("M of it is above your bond covenant: the bondholders waive it for this deal (consent fee $") + P.fee + __LS("M, +0.5% on the deal bond)") : "") +
+              __LS(". Okafor ") + (P.over > 0 ? "−2" : "−1") + __LS(". Then: ") + (choice.detail || ""),
       check: function () { return true; }, checkMsg: "",   // round 32: bonds are management's call; without the chair's blessing the preferred half becomes bonds too
       apply: function () {
         var P2 = splitPlan(amount), msgs = [];
         if (P2.pref >= 0.1) { var r = issuePreferredFor(P2.pref, why); msgs.push(r.message); if (!r.success) { P2.bond = fmt(P2.bond + P2.pref); P2.pref = 0; } }   // if the preferred half fails, the bond takes it
         if (P2.bond >= 0.1) {
           var matYear = GameState.meta.year + 5, matQ = GameState.meta.quarter;
-          GameState.debtTranches.push({ id: "dl" + Date.now(), amount: P2.bond, rate: P2.rate, maturityQuarter: matQ, maturityYear: matYear, quartersUntilMaturity: 20,
-                                        label: P2.rate + "% Deal Notes due Y" + matYear + "Q" + matQ + (why ? " (" + why + ")" : ""), unsecured: false, issuedQ: GameState.meta.totalQuarters + 1 });
+          GameState.debtTranches.push({ id: __LS("dl") + Date.now(), amount: P2.bond, rate: P2.rate, maturityQuarter: matQ, maturityYear: matYear, quartersUntilMaturity: 20,
+                                        label: P2.rate + __LS("% Deal Notes due Y") + matYear + "Q" + matQ + (why ? " (" + why + ")" : ""), unsecured: false, issuedQ: GameState.meta.totalQuarters + 1 });
           GameState.balance.cash = fmt(GameState.balance.cash + P2.bond);
           if (P2.fee > 0) GameState._pendingUnusual = fmt((GameState._pendingUnusual || 0) - P2.fee);
-          capLog("debt", "$" + P2.bond + "M of " + P2.rate + "% deal notes" + (P2.over > 0 ? " (covenant waived for this deal)" : ""));
-          msgs.push("Sold $" + P2.bond + "M of " + P2.rate + "% deal notes due Y" + matYear + "Q" + matQ + (P2.over > 0 ? "; the bondholders waived the covenant for this deal ($" + P2.fee + "M consent fee)" : "") + ".");
+          capLog(__LS("debt"), "$" + P2.bond + __LS("M of ") + P2.rate + __LS("% deal notes") + (P2.over > 0 ? __LS(" (covenant waived for this deal)") : ""));
+          msgs.push(__LS("Sold $") + P2.bond + __LS("M of ") + P2.rate + __LS("% deal notes due Y") + matYear + "Q" + matQ + (P2.over > 0 ? __LS("; the bondholders waived the covenant for this deal ($") + P2.fee + __LS("M consent fee)") : "") + ".");
         }
-        if (typeof Directors !== "undefined") Directors.remember("okafor", P2.over > 0 ? -2 : -1, P2.over > 0 ? "you borrowed past the covenant for a deal" : "more debt for a deal");
+        if (typeof Directors !== "undefined") Directors.remember(__LS("okafor"), P2.over > 0 ? -2 : -1, P2.over > 0 ? __LS("you borrowed past the covenant for a deal") : __LS("more debt for a deal"));
         var m = choice.apply(); return msgs.join(" ") + " " + (m || "");
       }
     };
@@ -1061,37 +1061,37 @@ window.Financials = (() => {
   /* Redeem one series at par, once it is callable (5 years after issue). */
   function redeemSeries(id) {
     var S = prefSeries(), x = S.find(function(s) { return s.id === id; }), now = GameState.meta.totalQuarters + 1;
-    if (!x) return { success: false, message: "No such series." };
-    if (now < x.callQ) return { success: false, message: "Not callable until " + yq(x.callQ) + "." };
+    if (!x) return { success: false, message: __LS("No such series.") };
+    if (now < x.callQ) return { success: false, message: __LS("Not callable until ") + yq(x.callQ) + "." };
     var spend = (typeof Revolver !== "undefined" && GameState.revolver) ? Revolver.spendable() : GameState.balance.cash;
-    if (spend < x.amount) return { success: false, message: "Need $" + x.amount + "M (cash plus credit line) to buy them back at par." };
+    if (spend < x.amount) return { success: false, message: __LS("Need $") + x.amount + __LS("M (cash plus credit line) to buy them back at par.") };
     GameState.balance.cash = fmt(GameState.balance.cash - x.amount);
     S.splice(S.indexOf(x), 1); syncPref();
-    capLog("pref", "$" + x.amount + "M of preferred shares redeemed");
-    return { success: true, message: "Redeemed $" + x.amount + "M of " + (x.rate * 100).toFixed(2) + "% preferred shares at par: $" + fmt(x.amount * x.rate) + "M a year less to pay." };
+    capLog(__LS("pref"), "$" + x.amount + __LS("M of preferred shares redeemed"));
+    return { success: true, message: __LS("Redeemed $") + x.amount + __LS("M of ") + (x.rate * 100).toFixed(2) + __LS("% preferred shares at par: $") + fmt(x.amount * x.rate) + __LS("M a year less to pay.") };
   }
   function redeemPreferred() {            // legacy button: every callable series
     var now = GameState.meta.totalQuarters + 1, c = prefSeries().filter(function(s) { return now >= s.callQ; });
-    if (!c.length) return { success: false, message: "No preferred series is callable yet (5 years after issue)." };
+    if (!c.length) return { success: false, message: __LS("No preferred series is callable yet (5 years after issue).") };
     var msgs = c.map(function(s) { return redeemSeries(s.id).message; });
     return { success: true, message: msgs.join(" ") };
   }
-  function prefList() { var now = GameState.meta.totalQuarters + 1; return prefSeries().map(function(s) { return Object.assign({ callable: now >= s.callQ, callLabel: yq(s.callQ), issuedLabel: s.q ? yq(s.q) : "earlier" }, s); }); }
+  function prefList() { var now = GameState.meta.totalQuarters + 1; return prefSeries().map(function(s) { return Object.assign({ callable: now >= s.callQ, callLabel: yq(s.callQ), issuedLabel: s.q ? yq(s.q) : __LS("earlier") }, s); }); }
 
   // Issue new equity
   function issueEquity(shares) {
-    if (shares <= 0) return { success: false, message: "Shares must be greater than zero." };
+    if (shares <= 0) return { success: false, message: __LS("Shares must be greater than zero.") };
 
     // Cap at 20% of existing shares per issuance
     var maxShares = fmt(GameState.company.sharesOutstanding * 0.20);
     if (shares > maxShares) {
-      return { success: false, message: "Maximum issuance is " + maxShares + "M shares (20% of float)." };
+      return { success: false, message: __LS("Maximum issuance is ") + maxShares + __LS("M shares (20% of float).") };
     }
 
     // Equity can only be issued ONCE per year
     var lastEquityYear = GameState.company.equityIssuanceYear || 0;
     if (lastEquityYear === GameState.meta.year) {
-      return { success: false, message: "Equity can only be issued once per year. Markets need time to absorb dilution. Wait until Year " + (GameState.meta.year + 1) + "." };
+      return { success: false, message: __LS("Equity can only be issued once per year. Markets need time to absorb dilution. Wait until Year ") + (GameState.meta.year + 1) + "." };
     }
 
     /* 2.0 round 10: the price of new shares depends on where you trade
@@ -1113,7 +1113,7 @@ window.Financials = (() => {
 
     GameState.company.sharesOutstanding   = fmt(GameState.company.sharesOutstanding + shares);
     GameState.balance.cash                = fmt(GameState.balance.cash + proceeds);
-    capLog('issue', shares + 'M new shares sold for $' + proceeds + 'M');
+    capLog(__LS('issue'), shares + __LS('M new shares sold for $') + proceeds + 'M');
     GameState.board.equitySharesThisYear = (GameState.board.equitySharesThisYear || 0) + shares;
     GameState.company.sharePrice          = fmt(GameState.company.sharePrice * (1 - totalDrop));
     GameState.company.equityIssuanceCount = pnav < 0.8 ? count + 1 : count;   // only cheap issues count against you
@@ -1136,7 +1136,7 @@ window.Financials = (() => {
 
     return {
       success: true,
-      message: `Issued ${shares}M shares at $${issuePrice}/share. Raised $${proceeds}M. Existing shareholders diluted.`,
+      message: __L`Issued ${shares}M shares at $${issuePrice}/share. Raised $${proceeds}M. Existing shareholders diluted.`,
     };
   }
 
@@ -1150,28 +1150,28 @@ window.Financials = (() => {
   }
 
   function buybackShares(shares) {
-    if (shares <= 0) return { success: false, message: "Shares must be greater than zero." };
+    if (shares <= 0) return { success: false, message: __LS("Shares must be greater than zero.") };
 
     // Frequency limit: once per year
     if (GameState.company.lastBuybackYear === GameState.meta.year) {
-      return { success: false, message: "You can only conduct one buyback per year. Next available Year " + (GameState.meta.year + 1) + "." };
+      return { success: false, message: __LS("You can only conduct one buyback per year. Next available Year ") + (GameState.meta.year + 1) + "." };
     }
 
     // Per-action cap: max 5% of shares outstanding
     const maxShares = fmt(GameState.company.sharesOutstanding * 0.05);
     if (shares > maxShares) {
-      return { success: false, message: "Buyback capped at 5% of float per year — maximum " + maxShares + "M shares ($" + fmt(maxShares * GameState.company.sharePrice) + "M)." };
+      return { success: false, message: __LS("Buyback capped at 5% of float per year — maximum ") + maxShares + __LS("M shares ($") + fmt(maxShares * GameState.company.sharePrice) + "M)." };
     }
 
     const cost = fmt(shares * GameState.company.sharePrice);
     // 2.0 round 9: companies borrow to buy back shares too. Cash plus the unused credit line.
     const canSpend = (typeof Revolver !== "undefined" && GameState.revolver) ? Revolver.spendable() : GameState.balance.cash;
     if (canSpend < cost) {
-      return { success: false, message: `Not enough money. Buyback costs $${cost}M; cash plus credit line gives $${canSpend}M.` };
+      return { success: false, message: __L`Not enough money. Buyback costs $${cost}M; cash plus credit line gives $${canSpend}M.` };
     }
     const borrowed = Math.max(0, fmt(cost - Math.max(0, GameState.balance.cash)));
-    if (borrowed > 0 && typeof Directors !== "undefined") Directors.remember('okafor', -0.5, 'you borrowed to buy back shares');
-    capLog('buyback', shares + 'M shares bought back for $' + cost + 'M');
+    if (borrowed > 0 && typeof Directors !== "undefined") Directors.remember(__LS('okafor'), -0.5, __LS('you borrowed to buy back shares'));
+    capLog(__LS('buyback'), shares + __LS('M shares bought back for $') + cost + 'M');
     GameState.board.buybackSharesThisYear = (GameState.board.buybackSharesThisYear || 0) + shares;
 
     GameState.company.sharesOutstanding = fmt(
@@ -1187,12 +1187,12 @@ window.Financials = (() => {
 
     // Newsfeed
     if (typeof News !== "undefined" && News.add) {
-      News.add(GameState.company.name + " repurchased " + shares + "M shares for $" + cost + "M — earnings per share to improve.", "capital");
+      News.add(GameState.company.name + __LS(" repurchased ") + shares + __LS("M shares for $") + cost + __LS("M — earnings per share to improve."), "capital");
     }
 
     return {
       success: true,
-      message: `Bought back ${shares}M shares for $${cost}M. FFO per share will improve next quarter.`,
+      message: __L`Bought back ${shares}M shares for $${cost}M. FFO per share will improve next quarter.`,
     };
   }
 
@@ -1207,52 +1207,52 @@ window.Financials = (() => {
     var G = GameState, ph = (typeof Arc !== "undefined" && Arc.phase) ? Arc.phase() : "";
     if (ph !== "crisis" && ph !== "aftershock") return { ok: false, show: false };
     var used = G._eCutUsed || {}, pr = payoutRatio();
-    if (used[ph]) return { ok: false, show: true, why: "Already used in this " + (ph === "crisis" ? "crisis" : "aftershock") };
+    if (used[ph]) return { ok: false, show: true, why: __LS("Already used in this ") + (ph === "crisis" ? __LS("crisis") : __LS("aftershock")) };
     if (!(G.company.dividendPerShare > 0.005)) return { ok: false, show: false };
     // round 38: allowed in a crisis whether or not the dividend is covered
-    if ((G.board.politicalCapital || 0) < 1) return { ok: false, show: true, why: "Needs 1 political capital" };
+    if ((G.board.politicalCapital || 0) < 1) return { ok: false, show: true, why: __LS("Needs 1 political capital") };
     return { ok: true, show: true, phase: ph };
   }
   function emergencyCut() {
-    var c = canEmergencyCut(), G = GameState; if (!c.ok) return { success: false, message: c.why || "Not available now." };
+    var c = canEmergencyCut(), G = GameState; if (!c.ok) return { success: false, message: c.why || __LS("Not available now.") };
     var old = G.company.dividendPerShare, nw = Math.max(0.01, fmt(old / 2));
     G.board.politicalCapital = (G.board.politicalCapital || 0) - 1;
     G.company.dividendPerShare = nw; G.company.sharePrice = fmt(G.company.sharePrice * 0.94);
     G.board.pressurePoints = Math.min(G.board.maxPressure, (G.board.pressurePoints || 0) + 1);
     G._eCutUsed = G._eCutUsed || {}; G._eCutUsed[c.phase] = true;
     G._eCut = { q: (G.meta.year - 1) * 4 + G.meta.quarter, from: old, to: nw, restored: false };
-    if (typeof Directors !== "undefined") { Directors.remember("williams", -1, "the emergency dividend cut, which he approved");   // round 38: −1, and Okafor likes it
-      if (Directors.has("okafor")) Directors.remember("okafor", 1, "you protected the balance sheet in the crisis"); }
-    if (typeof News !== "undefined" && News.add) News.add(G.company.name + " halves its dividend to protect its balance sheet through the downturn.", "dividend");
-    return { success: true, message: "The board approved it: the dividend is halved to $" + nw.toFixed(2) + " a share. Williams: \"Prudence, son. I expect it back when this is over.\" Williams \u22121, Okafor +1. Share price \u22126%." };
+    if (typeof Directors !== "undefined") { Directors.remember(__LS("williams"), -1, __LS("the emergency dividend cut, which he approved"));   // round 38: −1, and Okafor likes it
+      if (Directors.has(__LS("okafor"))) Directors.remember(__LS("okafor"), 1, __LS("you protected the balance sheet in the crisis")); }
+    if (typeof News !== "undefined" && News.add) News.add(G.company.name + __LS(" halves its dividend to protect its balance sheet through the downturn."), "dividend");
+    return { success: true, message: __LS("The board approved it: the dividend is halved to $") + nw.toFixed(2) + __LS(" a share. Williams: \"Prudence, son. I expect it back when this is over.\" Williams \u22121, Okafor +1. Share price \u22126%.") };
   }
   function setDividend(newDividendPerShare) {
     if (typeof Revolver !== "undefined" && Revolver.dividendFrozen() &&
         newDividendPerShare > GameState.company.dividendPerShare + 0.0001) {
-      return { success: false, message: "Your bank has frozen dividend increases (a condition of your credit line). You can hold or cut it." };
+      return { success: false, message: __LS("Your bank has frozen dividend increases (a condition of your credit line). You can hold or cut it.") };
     }
     if (typeof CfoAid !== "undefined" && CfoAid.strings() && newDividendPerShare > GameState.company.dividendPerShare + 0.0001) {   // round 45
-      return { success: false, message: "The government loan's terms: no dividend increases until it is repaid. You can hold or cut it, or repay the loan early (Debt, Call)." };
+      return { success: false, message: __LS("The government loan's terms: no dividend increases until it is repaid. You can hold or cut it, or repay the loan early (Debt, Call).") };
     }
     const old = GameState.company.dividendPerShare;
     const change = newDividendPerShare - old;
     const pct = old > 0 ? (change / old) * 100 : 0;
 
     if (newDividendPerShare < 0) {
-      return { success: false, message: "Dividend cannot be negative." };
+      return { success: false, message: __LS("Dividend cannot be negative.") };
     }
 
     // DIVIDEND FLOOR MECHANIC
     // Year 1: completely locked — cannot cut at all
     if (GameState.meta.year <= 1 && change < -0.001) {
-      return { success: false, message: "Dividend is locked in Year 1. You cannot cut during the orientation year. Focus on growing NOI instead." };
+      return { success: false, message: __LS("Dividend is locked in Year 1. You cannot cut during the orientation year. Focus on growing NOI instead.") };
     }
     // Year 2+: cannot cut below 50% of the year-start dividend
     if (GameState.meta.year >= 2 && change < -0.001) {
       var startDiv = GameState.board.startYearDividend || 0.10;
       var minAllowed = fmt(startDiv * 0.50, 2);
       if (newDividendPerShare < minAllowed) {
-        return { success: false, message: "Cannot cut dividend below $" + minAllowed + "/share (50% of year-start $" + fmt(startDiv,2) + "). This floor protects shareholder trust." };
+        return { success: false, message: __LS("Cannot cut dividend below $") + minAllowed + __LS("/share (50% of year-start $") + fmt(startDiv,2) + __LS("). This floor protects shareholder trust.") };
       }
     }
 
@@ -1272,7 +1272,7 @@ window.Financials = (() => {
       GameState.board.pressureLog.push({
         quarter: GameState.meta.quarter,
         year:    GameState.meta.year,
-        reason:  "Dividend cut " + fmt(cutPct, 0) + "% from $" + old + " to $" + newDividendPerShare + "/share",
+        reason:  __LS("Dividend cut ") + fmt(cutPct, 0) + __LS("% from $") + old + __LS(" to $") + newDividendPerShare + __LS("/share"),
         points:  pressurePts,
       });
     }
@@ -1291,10 +1291,10 @@ window.Financials = (() => {
 
     GameState.company.dividendPerShare = fmt(newDividendPerShare);
 
-    const direction = change > 0.001 ? "raised" : change < -0.001 ? "cut" : "maintained";
+    const direction = change > 0.001 ? __LS("raised") : change < -0.001 ? __LS("cut") : __LS("maintained");
     return {
       success: true,
-      message: `Dividend ${direction} to $${newDividendPerShare}/share per quarter ($${fmt(newDividendPerShare * 4)}/share annualized). ${change < -0.001 ? "Share price declined on the news." : ""}`,
+      message: __L`Dividend ${direction} to $${newDividendPerShare}/share per quarter ($${fmt(newDividendPerShare * 4)}/share annualized). ${change < -0.001 ? __LS("Share price declined on the news.") : ""}`,
       direction,
       pctChange: fmt(pct),
     };
@@ -1328,7 +1328,7 @@ window.Financials = (() => {
         GameState.meta.gameWon     = true;   // reached the end rather than being fired
         GameState.meta.runComplete = true;
         GameState.meta.gameOverReason =
-          "Fifteen years. Your term as CEO of " + GameState.company.name + " is complete.";
+          __LS("Fifteen years. Your term as CEO of ") + GameState.company.name + __LS(" is complete.");
       }
 
     }
@@ -1348,7 +1348,7 @@ window.Financials = (() => {
     // 1. Roll random events (they modify portfolio and unusualItems)
     const firedEvents = Events.rollEvents();
     // round 35: a harmful economy-wide event is not your doing: the board judges the numbers gently for a year (directors.js)
-    firedEvents.forEach(function (e) { if (e.harmful && e.isMacro && typeof Directors !== "undefined" && Directors.shock && !Directors.shockOn()) Directors.shock(/Pandemic/.test(e.headline || "") ? "the pandemic hit us all" : "the economy hit us all"); });
+    firedEvents.forEach(function (e) { if (e.harmful && e.isMacro && typeof Directors !== "undefined" && Directors.shock && !Directors.shockOn()) Directors.shock(/Pandemic/.test(e.headline || "") ? __LS("the pandemic hit us all") : __LS("the economy hit us all")); });
 
     /* Property-level texture from world.js. Small, frequent, always naming a
        building and a number — this is what makes the city feel alive between
@@ -1358,7 +1358,7 @@ window.Financials = (() => {
        quarter's rent. */
     if (typeof Arc !== "undefined" && Arc.processQuarter) {
       Arc.processQuarter().forEach(function (e) {
-        firedEvents.push({ isMacro: true, src: "news", harmful: e.good === false, isArc: true,
+        firedEvents.push({ isMacro: true, src: __LS("news"), harmful: e.good === false, isArc: true,
                            headline: e.text, body: "", impact: "", more: e.more || "" });
       });
     }
@@ -1409,12 +1409,12 @@ window.Financials = (() => {
     if (typeof Story !== "undefined" && Story.macroLine) {
       const _r1 = GameState.market.baseInterestRate, _c1 = GameState.market.cycle;
       if (Math.abs(_r1 - _rate0) >= 0.01) {
-        const m = Story.macroLine('rate', { from: _rate0, to: _r1 });
-        firedEvents.push({ isMacro: true, src: "fed", harmful: _r1 > _rate0, headline: m.headline, body: "", impact: "", more: m.more });
+        const m = Story.macroLine(__LS('rate'), { from: _rate0, to: _r1 });
+        firedEvents.push({ isMacro: true, src: __LS("fed"), harmful: _r1 > _rate0, headline: m.headline, body: "", impact: "", more: m.more });
       }
       if (_c1 !== _cyc0) {
-        const m = Story.macroLine('cycle', { from: _cyc0, to: _c1 });
-        firedEvents.push({ isMacro: true, src: "news", harmful: _c1 === "contracting" || _c1 === "recession", headline: m.headline, body: "", impact: "", more: m.more });
+        const m = Story.macroLine(__LS('cycle'), { from: _cyc0, to: _c1 });
+        firedEvents.push({ isMacro: true, src: __LS("news"), harmful: _c1 === "contracting" || _c1 === "recession", headline: m.headline, body: "", impact: "", more: m.more });
       }
     }
     Properties.recalculatePropertyValues();
@@ -1468,7 +1468,7 @@ window.Financials = (() => {
     // 7c. The rivals act: their books, buying, selling, dividends (rivals.js)
     if (typeof Rivals !== "undefined" && GameState.rivals) {
       Rivals.processQuarter().forEach(function (e) {
-        firedEvents.push({ isMacro: false, harmful: false, isRival: true, headline: "\u25c6 Rival news: " + e.text, body: "", impact: "" });   // round 46: Boss Alex read a rival's sale as the Rennick war starting
+        firedEvents.push({ isMacro: false, harmful: false, isRival: true, headline: __LS("\u25c6 Rival news: ") + e.text, body: "", impact: "" });   // round 46: Boss Alex read a rival's sale as the Rennick war starting
       });
     }
 

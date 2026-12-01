@@ -20,24 +20,24 @@ window.Properties = (() => {
   // ----------------------------------------------------------
   const PROFILES = {
     office: {
-      tier1:    { basePriceMid: 105, noiYield: 0.072, occupancyMid: 0.90, volatility: 0.08, label: "CBD Office Tower" },
-      tier2:    { basePriceMid: 48,  noiYield: 0.077, occupancyMid: 0.85, volatility: 0.10, label: "City Office Park" },
-      suburban: { basePriceMid: 18,  noiYield: 0.0845, occupancyMid: 0.80, volatility: 0.13, label: "Suburban Office Campus" },
+      tier1:    { basePriceMid: 105, noiYield: 0.072, occupancyMid: 0.90, volatility: 0.08, label: __LS("CBD Office Tower") },
+      tier2:    { basePriceMid: 48,  noiYield: 0.077, occupancyMid: 0.85, volatility: 0.10, label: __LS("City Office Park") },
+      suburban: { basePriceMid: 18,  noiYield: 0.0845, occupancyMid: 0.80, volatility: 0.13, label: __LS("Suburban Office Campus") },
     },
     industrial: {
-      tier1:    { basePriceMid: 90,  noiYield: 0.062, occupancyMid: 0.95, volatility: 0.04, label: "Urban Logistics Hub" },
-      tier2:    { basePriceMid: 42,  noiYield: 0.067, occupancyMid: 0.93, volatility: 0.05, label: "Regional Distribution Center" },
-      suburban: { basePriceMid: 15,  noiYield: 0.0745, occupancyMid: 0.90, volatility: 0.06, label: "Suburban Warehouse Park" },
+      tier1:    { basePriceMid: 90,  noiYield: 0.062, occupancyMid: 0.95, volatility: 0.04, label: __LS("Urban Logistics Hub") },
+      tier2:    { basePriceMid: 42,  noiYield: 0.067, occupancyMid: 0.93, volatility: 0.05, label: __LS("Regional Distribution Center") },
+      suburban: { basePriceMid: 15,  noiYield: 0.0745, occupancyMid: 0.90, volatility: 0.06, label: __LS("Suburban Warehouse Park") },
     },
     multifamily: {
-      tier1:    { basePriceMid: 100, noiYield: 0.067, occupancyMid: 0.93, volatility: 0.05, label: "Urban Apartment Tower" },
-      tier2:    { basePriceMid: 45,  noiYield: 0.072, occupancyMid: 0.90, volatility: 0.07, label: "Mid-City Apartment Complex" },
-      suburban: { basePriceMid: 16,  noiYield: 0.0795, occupancyMid: 0.87, volatility: 0.10, label: "Suburban Apartment Community" },
+      tier1:    { basePriceMid: 100, noiYield: 0.067, occupancyMid: 0.93, volatility: 0.05, label: __LS("Urban Apartment Tower") },
+      tier2:    { basePriceMid: 45,  noiYield: 0.072, occupancyMid: 0.90, volatility: 0.07, label: __LS("Mid-City Apartment Complex") },
+      suburban: { basePriceMid: 16,  noiYield: 0.0795, occupancyMid: 0.87, volatility: 0.10, label: __LS("Suburban Apartment Community") },
     },
     retail: {
-      tier1:    { basePriceMid: 95,  noiYield: 0.077, occupancyMid: 0.88, volatility: 0.10, label: "High Street Retail Center" },
-      tier2:    { basePriceMid: 40,  noiYield: 0.082, occupancyMid: 0.83, volatility: 0.13, label: "Community Shopping Center" },
-      suburban: { basePriceMid: 13,  noiYield: 0.0945, occupancyMid: 0.78, volatility: 0.16, label: "Suburban Strip Mall" },
+      tier1:    { basePriceMid: 95,  noiYield: 0.077, occupancyMid: 0.88, volatility: 0.10, label: __LS("High Street Retail Center") },
+      tier2:    { basePriceMid: 40,  noiYield: 0.082, occupancyMid: 0.83, volatility: 0.13, label: __LS("Community Shopping Center") },
+      suburban: { basePriceMid: 13,  noiYield: 0.0945, occupancyMid: 0.78, volatility: 0.16, label: __LS("Suburban Strip Mall") },
     },
   };
 
@@ -50,24 +50,24 @@ window.Properties = (() => {
   // ----------------------------------------------------------
   const NAMES = {
     office: {
-      tier1:    ["One Capital Plaza", "Meridian Tower", "Exchange Place", "The Landmark", "Civic Center Tower", "Harbor Point Office"],
-      tier2:    ["Westgate Business Park", "Riverview Office Centre", "Northgate Plaza", "Commerce Park II", "The Atrium", "Lakeside Office Park"],
-      suburban: ["Innovation Campus", "Creekside Business Center", "Pinewood Office Park", "Hillside Campus", "Meadowbrook Center", "Gateway Business Park"],
+      tier1:    [__LS("One Capital Plaza"), __LS("Meridian Tower"), __LS("Exchange Place"), __LS("The Landmark"), __LS("Civic Center Tower"), __LS("Harbor Point Office")],
+      tier2:    [__LS("Westgate Business Park"), __LS("Riverview Office Centre"), __LS("Northgate Plaza"), __LS("Commerce Park II"), __LS("The Atrium"), __LS("Lakeside Office Park")],
+      suburban: [__LS("Innovation Campus"), __LS("Creekside Business Center"), __LS("Pinewood Office Park"), __LS("Hillside Campus"), __LS("Meadowbrook Center"), __LS("Gateway Business Park")],
     },
     industrial: {
-      tier1:    ["Port Logistics Center", "Metro Distribution Hub", "Urban Commerce Center", "Railyard Industrial", "Harbor Logistics", "City Freight Terminal"],
-      tier2:    ["Crossroads Distribution", "Regional Logistics Park", "Central Warehouse Hub", "Eastgate Industrial", "Westpark Distribution", "Summit Logistics"],
-      suburban: ["Freedom Industrial Park", "Countryside Warehouse", "Route 9 Distribution", "Clearfield Logistics", "Valley Industrial Estate", "Ridgeline Warehouse"],
+      tier1:    [__LS("Port Logistics Center"), __LS("Metro Distribution Hub"), __LS("Urban Commerce Center"), __LS("Railyard Industrial"), __LS("Harbor Logistics"), __LS("City Freight Terminal")],
+      tier2:    [__LS("Crossroads Distribution"), __LS("Regional Logistics Park"), __LS("Central Warehouse Hub"), __LS("Eastgate Industrial"), __LS("Westpark Distribution"), __LS("Summit Logistics")],
+      suburban: [__LS("Freedom Industrial Park"), __LS("Countryside Warehouse"), __LS("Route 9 Distribution"), __LS("Clearfield Logistics"), __LS("Valley Industrial Estate"), __LS("Ridgeline Warehouse")],
     },
     multifamily: {
-      tier1:    ["The Metropolitan", "Skyline Residences", "Harborview Apartments", "The Gramercy", "Central Park Flats", "The Pinnacle"],
-      tier2:    ["Riverside Commons", "The Meridian", "Uptown Flats", "Lakeside Living", "The Enclave", "Midtown Residences"],
-      suburban: ["Maple Grove Apartments", "Sunridge Communities", "Creekwood Flats", "The Villages at Oakdale", "Pinecrest Residences", "Willowbrook Commons"],
+      tier1:    [__LS("The Metropolitan"), __LS("Skyline Residences"), __LS("Harborview Apartments"), __LS("The Gramercy"), __LS("Central Park Flats"), __LS("The Pinnacle")],
+      tier2:    [__LS("Riverside Commons"), __LS("The Meridian"), __LS("Uptown Flats"), __LS("Lakeside Living"), __LS("The Enclave"), __LS("Midtown Residences")],
+      suburban: [__LS("Maple Grove Apartments"), __LS("Sunridge Communities"), __LS("Creekwood Flats"), __LS("The Villages at Oakdale"), __LS("Pinecrest Residences"), __LS("Willowbrook Commons")],
     },
     retail: {
-      tier1:    ["The Gallery at Fifth", "Regent Street Shops", "Harbor Place Retail", "The Arcade", "City Center Market", "Union Square Retail"],
-      tier2:    ["Westfield Commons", "Riverside Marketplace", "Northgate Shopping Center", "The Town Center", "Lakeview Mall", "Central Plaza"],
-      suburban: ["Sunset Strip Mall", "Route 40 Retail Plaza", "Valley Fair Center", "Clearview Commons", "Millbrook Shopping Center", "Parkway Plaza"],
+      tier1:    [__LS("The Gallery at Fifth"), __LS("Regent Street Shops"), __LS("Harbor Place Retail"), __LS("The Arcade"), __LS("City Center Market"), __LS("Union Square Retail")],
+      tier2:    [__LS("Westfield Commons"), __LS("Riverside Marketplace"), __LS("Northgate Shopping Center"), __LS("The Town Center"), __LS("Lakeview Mall"), __LS("Central Plaza")],
+      suburban: [__LS("Sunset Strip Mall"), __LS("Route 40 Retail Plaza"), __LS("Valley Fair Center"), __LS("Clearview Commons"), __LS("Millbrook Shopping Center"), __LS("Parkway Plaza")],
     },
   };
 
@@ -166,8 +166,8 @@ window.Properties = (() => {
   // Each sector gets roughly: 2 tier1, 2 tier2, 1 suburban (varied)
   // ----------------------------------------------------------
   function generateInitialMarket() {
-    const sectors = ["office", "industrial", "multifamily", "retail"];
-    const locations = ["tier1", "tier2", "suburban"];
+    const sectors = [__LS("office"), __LS("industrial"), __LS("multifamily"), __LS("retail")];
+    const locations = [__LS("tier1"), __LS("tier2"), __LS("suburban")];
     const pool = [];
 
     sectors.forEach(sector => {
@@ -188,23 +188,23 @@ window.Properties = (() => {
   // Player starts with one industrial and one multifamily
   // ----------------------------------------------------------
   function generateStartingPortfolio() {
-    const sectors = ["industrial", "multifamily", "office", "retail"];
+    const sectors = [__LS("industrial"), __LS("multifamily"), __LS("office"), __LS("retail")];
     var portfolio = sectors.map(function(sector) {
-      const prop = generateProperty(sector, "tier2", false);
+      const prop = generateProperty(sector, __LS("tier2"), false);
       prop.purchasePrice = prop.currentValue;
       prop.quarterOwned  = 1;
       prop.askingPrice   = null;
       prop.daysOnMarket  = null;
       // Easter egg: the starting multifamily building is named after a
       // certain seaside workplace in Phuket.
-      if (sector === "multifamily") prop.name = "Sunshine Beach Residences";
+      if (sector === "multifamily") prop.name = __LS("Sunshine Beach Residences");
       return prop;
     });
 
     // A small, high-yield suburban anchor — provides useful income to help
     // cover fixed costs while you build, at a realistic suburban occupancy
     // (~86%) so there's room to lease it up as an early goal. ~$10M, ~9.5% cap.
-    var anchor = generateProperty("retail", "suburban", false);
+    var anchor = generateProperty(__LS("retail"), __LS("suburban"), false);
     anchor.currentValue   = 10;
     anchor.baseValue      = 10;
     anchor.annualNOI      = 0.95;        // ~9.5% cap on $10M (at full occupancy)
@@ -214,7 +214,7 @@ window.Properties = (() => {
     anchor.quarterOwned   = 1;
     anchor.askingPrice    = null;
     anchor.daysOnMarket   = null;
-    anchor.name           = "Cornerstone Strip Center";
+    anchor.name           = __LS("Cornerstone Strip Center");
     portfolio.push(anchor);
 
     return portfolio;
@@ -354,15 +354,15 @@ window.Properties = (() => {
   // relationships and off-market sourcing.
   function transactionFee(price) {
     var rate = 0.01;
-    if (typeof Staff !== "undefined" && Staff.hasRole("acquisitions")) {
-      rate = 0.01 * (0.5 - Staff.skillFactor("acquisitions") * 0.1); // ~0.4-0.5% with a lead
+    if (typeof Staff !== "undefined" && Staff.hasRole(__LS("acquisitions"))) {
+      rate = 0.01 * (0.5 - Staff.skillFactor(__LS("acquisitions")) * 0.1); // ~0.4-0.5% with a lead
     }
     return Math.round(price * rate * 10) / 10;
   }
 
   function buyProperty(propertyId) {
     const idx = GameState.propertyMarket.findIndex(p => p.id === propertyId);
-    if (idx === -1) return { success: false, message: "Property not found in market." };
+    if (idx === -1) return { success: false, message: __LS("Property not found in market.") };
 
     const prop = GameState.propertyMarket[idx];
     const fee  = transactionFee(prop.askingPrice);
@@ -373,7 +373,7 @@ window.Properties = (() => {
     if (canSpend < totalCost) {
       return {
         success: false,
-        message: `Not enough money. Need $${totalCost}M (incl. $${fee}M fees); cash plus credit line gives $${canSpend}M.`
+        message: __L`Not enough money. Need $${totalCost}M (incl. $${fee}M fees); cash plus credit line gives $${canSpend}M.`
       };
     }
 
@@ -401,7 +401,7 @@ window.Properties = (() => {
 
     return {
       success: true,
-      message: `Acquired ${prop.name} for $${prop.purchasePrice}M (+ $${fee}M transaction fees).`
+      message: __L`Acquired ${prop.name} for $${prop.purchasePrice}M (+ $${fee}M transaction fees).`
     };
   }
 
@@ -414,14 +414,14 @@ window.Properties = (() => {
      in someone else's. v1 simply deleted it, which shrank Riverton every time
      you sold. `to` = a rival key ('wex','ren','hal'), 'none' for a private
      buyer, or 'rival' for whichever rival is hungriest (random for now). */
-  const RIVALS = ["wex", "ren", "hal"];
+  const RIVALS = [__LS("wex"), __LS("ren"), __LS("hal")];
   function handOver(prop, to, price) {
     if (!prop) return null;
     GameState.portfolio = GameState.portfolio.filter(function(p) { return p.id !== prop.id; });
     // round 5: the rival who wants it (and can pay) buys it, and pays for it
     var owner = to === "rival"
       ? (typeof Rivals !== "undefined" && GameState.rivals ? Rivals.buyerFor(prop) : RIVALS[Math.floor(Math.random() * RIVALS.length)])
-      : (to || "none");
+      : (to || __LS("none"));
     if (typeof Rivals !== "undefined" && GameState.rivals && GameState.rivals[owner])
       Rivals.onAcquire(owner, prop, price || prop.currentValue);
     prop.purchasePrice = null; prop.quarterOwned = null;
@@ -432,12 +432,12 @@ window.Properties = (() => {
   }
   function ownerName(key) {
     var O = (window.PROPERTIES_MASTER && PROPERTIES_MASTER.OWNERS) || {};
-    return (O[key] && O[key].short) || "a private buyer";
+    return (O[key] && O[key].short) || __LS("a private buyer");
   }
 
   function sellProperty(propertyId, atPrice) {
     const idx = GameState.portfolio.findIndex(p => p.id === propertyId);
-    if (idx === -1) return { success: false, message: "Property not found in portfolio." };
+    if (idx === -1) return { success: false, message: __LS("Property not found in portfolio.") };
 
     const prop = GameState.portfolio[idx];
 
@@ -456,7 +456,7 @@ window.Properties = (() => {
 
     GameState.balance.cash = Math.round((GameState.balance.cash + netProceeds) * 10) / 10;
     if (typeof Nerd !== "undefined") { try { Nerd.sold(prop, salePrice); } catch (e) {} }   /* round 43: deal history */
-    var buyer = handOver(prop, "rival", salePrice);       // your sales feed your competitors
+    var buyer = handOver(prop, __LS("rival"), salePrice);       // your sales feed your competitors
     if (typeof Directors !== "undefined" && Directors.noteSale) Directors.noteSale(salePrice);   // round 21: Chen and Hassan watch the portfolio shrink
 
     if (typeof News !== "undefined" && News.propertySold) {
@@ -465,7 +465,7 @@ window.Properties = (() => {
 
     return {
       success: true,
-      message: `Sold ${prop.name} to ${ownerName(buyer)} for $${salePrice}M (− $${fee}M fees = $${netProceeds}M net; ${gain >= 0 ? "+" : ""}$${gain}M vs cost).`,
+      message: __L`Sold ${prop.name} to ${ownerName(buyer)} for $${salePrice}M (− $${fee}M fees = $${netProceeds}M net; ${gain >= 0 ? "+" : ""}$${gain}M vs cost).`,
       salePrice,
       gain,
     };
@@ -493,28 +493,28 @@ window.Properties = (() => {
   // with an Acquisitions Lead hired. Rare, expensive, reliable.
   // ----------------------------------------------------------
   function maybeInjectMegaProperty() {
-    if (typeof Staff === "undefined" || !Staff.hasRole("acquisitions")) return;
+    if (typeof Staff === "undefined" || !Staff.hasRole(__LS("acquisitions"))) return;
     // Only one mega-property on the market at a time
     if (GameState.propertyMarket.some(function(p) { return p.isMega; })) return;
     // Only roll once per year
     if (GameState._lastMegaRollYear === GameState.meta.year) return;
     GameState._lastMegaRollYear = GameState.meta.year;
     // 40% base chance per year, 60% with a Rainmaker
-    var megaOdds = (Staff.hasTrait && Staff.hasTrait("acquisitions", "rainmaker")) ? 0.60 : 0.40;
+    var megaOdds = (Staff.hasTrait && Staff.hasTrait(__LS("acquisitions"), __LS("rainmaker"))) ? 0.60 : 0.40;
     if (Math.random() > megaOdds) return;
 
     var megaTypes = [
-      { sector: "industrial", label: "Mega Distribution Centre", price: [80, 140], tenant: "national logistics operator" },
-      { sector: "industrial", label: "Machinery Manufacturing Plant", price: [90, 160], tenant: "blue-chip manufacturer" },
-      { sector: "office",     label: "Corporate HQ Campus", price: [100, 160], tenant: "Fortune 500 anchor" },
-      { sector: "retail",     label: "Regional Distribution Hub", price: [85, 150], tenant: "diversified retail consortium" },
+      { sector: __LS("industrial"), label: __LS("Mega Distribution Centre"), price: [80, 140], tenant: __LS("national logistics operator") },
+      { sector: __LS("industrial"), label: __LS("Machinery Manufacturing Plant"), price: [90, 160], tenant: __LS("blue-chip manufacturer") },
+      { sector: __LS("office"),     label: __LS("Corporate HQ Campus"), price: [100, 160], tenant: __LS("Fortune 500 anchor") },
+      { sector: __LS("retail"),     label: __LS("Regional Distribution Hub"), price: [85, 150], tenant: __LS("diversified retail consortium") },
     ];
     var m = pick(megaTypes);
 
     // The acquisitions officer's skill sets how good a deal he digs up:
     // a poor AL finds ~7.5% cap, a great one ~9.5% cap. Higher cap = cheaper
     // for the income = a genuine life-saving bargain.
-    var skill = Staff.skillFactor("acquisitions"); // 0..1
+    var skill = Staff.skillFactor(__LS("acquisitions")); // 0..1
     var capRate = 7.5 + skill * 2.0;               // 7.5% (poor) → 9.5% (great)
     capRate = Math.round(capRate * 10) / 10;
 
@@ -525,7 +525,7 @@ window.Properties = (() => {
       id: nextPropId(),
       name: "★ " + m.label,
       sector: m.sector,
-      location: "tier1",
+      location: __LS("tier1"),
       label: m.label,
       purchasePrice: null,
       currentValue: value,
@@ -547,7 +547,7 @@ window.Properties = (() => {
     GameState.propertyMarket.unshift(prop);
 
     // The Acquisitions Lead announces the find with his face/voice
-    var al = Staff.getStaff("acquisitions");
+    var al = Staff.getStaff(__LS("acquisitions"));
     if (al) {
       GameState._pendingMegaFind = {
         alName:     al.name,
@@ -571,7 +571,7 @@ window.Properties = (() => {
     const a = GameState.arc || {}, sev = ph === "aftershock" ? (a.afterSev || 0.4) / (a.sev || 0.8) : 1;
     const v = Arc.liveVariant ? Arc.liveVariant() : a.variant;
     const base = { office: 0.08, retail: 0.08, industrial: 0.05, multifamily: 0.04 }[p.sector] || 0.06;
-    return (v === "sector_collapse" && p.sector === (a.sector || "office") ? 0.15 : base) * sev;
+    return (v === "sector_collapse" && p.sector === (a.sector || __LS("office")) ? 0.15 : base) * sev;
   }
 
   // ----------------------------------------------------------
@@ -668,7 +668,7 @@ window.Properties = (() => {
 
     var M = window.PROPERTIES_MASTER;
     if (!M) {
-      console.error("[properties] PROPERTIES_MASTER missing — falling back to v1 generation.");
+      console.error(__LS("[properties] PROPERTIES_MASTER missing — falling back to v1 generation."));
       GameState.portfolio      = generateStartingPortfolio();
       GameState.propertyMarket = generateInitialMarket();
       return;
@@ -719,7 +719,7 @@ window.Properties = (() => {
   }
   function condition(p) {
     var w = wearYears(p);
-    return w < 3 ? { label: 'New', w: w, cls: 'new' } : w < 6 ? { label: 'Good', w: w, cls: 'good' } : w < 10 ? { label: 'Worn', w: w, cls: 'worn' } : { label: 'Tired', w: w, cls: 'tired' };
+    return w < 3 ? { label: __LS('New'), w: w, cls: __LS('new') } : w < 6 ? { label: __LS('Good'), w: w, cls: __LS('good') } : w < 10 ? { label: __LS('Worn'), w: w, cls: __LS('worn') } : { label: __LS('Tired'), w: w, cls: __LS('tired') };
   }
   var RENOVATE_AFTER = 6;   // years: renovate again once Worn
   function isFresh(p) { return !!(p && p.renovatedYear && GameState.meta.year - p.renovatedYear < 4); }   // renovated in the last 4 years
@@ -731,54 +731,54 @@ window.Properties = (() => {
      and empty space lets faster (about 8 points). Single-tenant: only while empty
      (the next tenant then pays full rent). Cost: 10% of value. */
   function canRenovate(prop) {
-    if (!prop) return { ok: false, reason: "Property not found." };
-    if (typeof Staff !== "undefined" && !Staff.hasRole("asset")) return { ok: false, reason: "Needs an Asset Manager (Staff)." , short: "needs an Asset Manager" };
-    if (prop.reno) return { ok: false, reason: "Works in progress: " + prop.reno.left + " quarter" + (prop.reno.left === 1 ? "" : "s") + " left.", short: "works in progress" };
-    if (prop.underConstruction) return { ok: false, reason: "Already under construction.", short: "under works" };
-    if (prop.repositioning) return { ok: false, reason: "Repositioning in progress.", short: "under works" };
-    if ((prop.quarterOwned || 0) < 2) return { ok: false, reason: "Own it for 2 quarters first.", short: "own it 2 quarters first" };
+    if (!prop) return { ok: false, reason: __LS("Property not found.") };
+    if (typeof Staff !== "undefined" && !Staff.hasRole(__LS("asset"))) return { ok: false, reason: __LS("Needs an Asset Manager (Staff).") , short: __LS("needs an Asset Manager") };
+    if (prop.reno) return { ok: false, reason: __LS("Works in progress: ") + prop.reno.left + __LS(" quarter") + (prop.reno.left === 1 ? "" : "s") + __LS(" left."), short: __LS("works in progress") };
+    if (prop.underConstruction) return { ok: false, reason: __LS("Already under construction."), short: __LS("under works") };
+    if (prop.repositioning) return { ok: false, reason: __LS("Repositioning in progress."), short: __LS("under works") };
+    if ((prop.quarterOwned || 0) < 2) return { ok: false, reason: __LS("Own it for 2 quarters first."), short: __LS("own it 2 quarters first") };
     if (typeof Tenants !== "undefined" && Tenants.isLocked(prop)) {
       var pos = prop.lease && prop.lease.positions[0];
-      if (pos && !pos.vacant) return { ok: false, reason: "Single tenant: renovate when the space is empty.", short: "when the tenant leaves" };
+      if (pos && !pos.vacant) return { ok: false, reason: __LS("Single tenant: renovate when the space is empty."), short: __LS("when the tenant leaves") };
     }
     var w = wearYears(prop);
-    if (w < RENOVATE_AFTER) return { ok: false, reason: "Renovate once it is Worn: in " + (RENOVATE_AFTER - w) + " year" + (RENOVATE_AFTER - w === 1 ? "" : "s") + " (Year " + (GameState.meta.year + RENOVATE_AFTER - w) + ").", short: "from Year " + (GameState.meta.year + RENOVATE_AFTER - w) + " (when Worn)" };
+    if (w < RENOVATE_AFTER) return { ok: false, reason: __LS("Renovate once it is Worn: in ") + (RENOVATE_AFTER - w) + __LS(" year") + (RENOVATE_AFTER - w === 1 ? "" : "s") + __LS(" (Year ") + (GameState.meta.year + RENOVATE_AFTER - w) + ").", short: __LS("from Year ") + (GameState.meta.year + RENOVATE_AFTER - w) + __LS(" (when Worn)") };
     return { ok: true };
   }
 
   function canReposition(prop) {
-    if (!prop) return { ok: false, reason: "Property not found." };
-    if (typeof Staff !== "undefined" && !Staff.hasRole("asset")) return { ok: false, reason: "Requires an Asset Manager. Hire one in the Staff tab." };
-    if (prop.location === "tier1") return { ok: false, reason: "Tier 1 properties cannot be repositioned." };
-    if (prop.repositioned) return { ok: false, reason: "Already repositioned." };
-    if (prop.underConstruction) return { ok: false, reason: "Already under construction." };
-    if (prop.renovating) return { ok: false, reason: "Renovation in progress." };
-    if ((prop.quarterOwned || 0) < 2) return { ok: false, reason: "Must own for at least 2 quarters." };
+    if (!prop) return { ok: false, reason: __LS("Property not found.") };
+    if (typeof Staff !== "undefined" && !Staff.hasRole(__LS("asset"))) return { ok: false, reason: __LS("Requires an Asset Manager. Hire one in the Staff tab.") };
+    if (prop.location === "tier1") return { ok: false, reason: __LS("Tier 1 properties cannot be repositioned.") };
+    if (prop.repositioned) return { ok: false, reason: __LS("Already repositioned.") };
+    if (prop.underConstruction) return { ok: false, reason: __LS("Already under construction.") };
+    if (prop.renovating) return { ok: false, reason: __LS("Renovation in progress.") };
+    if ((prop.quarterOwned || 0) < 2) return { ok: false, reason: __LS("Must own for at least 2 quarters.") };
 
     // Repositioning is a last resort for genuinely distressed assets only —
     // a major, expensive structural change, not a routine optimisation.
     if (prop.occupancy >= 0.70) {
-      return { ok: false, reason: "Repositioning is only for distressed properties (occupancy below 70%). This asset is performing too well to justify it." };
+      return { ok: false, reason: __LS("Repositioning is only for distressed properties (occupancy below 70%). This asset is performing too well to justify it.") };
     }
 
     // Must have a valid target sector
     var targets = getRepositionTargets(prop);
-    if (targets.length === 0) return { ok: false, reason: "No valid repositioning targets for this property type." };
+    if (targets.length === 0) return { ok: false, reason: __LS("No valid repositioning targets for this property type.") };
     return { ok: true };
   }
 
   function getRepositionTargets(prop) {
     var targets = [];
     if (prop.location === "suburban") {
-      if (prop.sector === "office")      targets = ["industrial"];
-      if (prop.sector === "retail")      targets = ["industrial", "multifamily"];
-      if (prop.sector === "multifamily") targets = ["office"];
+      if (prop.sector === "office")      targets = [__LS("industrial")];
+      if (prop.sector === "retail")      targets = [__LS("industrial"), __LS("multifamily")];
+      if (prop.sector === "multifamily") targets = [__LS("office")];
       if (prop.sector === "industrial")  targets = [];
     }
     if (prop.location === "tier2") {
-      if (prop.sector === "office")      targets = ["multifamily"];
-      if (prop.sector === "retail")      targets = ["multifamily", "industrial"];
-      if (prop.sector === "multifamily") targets = ["office"];
+      if (prop.sector === "office")      targets = [__LS("multifamily")];
+      if (prop.sector === "retail")      targets = [__LS("multifamily"), __LS("industrial")];
+      if (prop.sector === "multifamily") targets = [__LS("office")];
       if (prop.sector === "industrial")  targets = [];
     }
     return targets;
@@ -790,12 +790,12 @@ window.Properties = (() => {
     if (!check.ok) return { success: false, message: check.reason };
     var cost = Math.round(prop.currentValue * 0.10 * 10) / 10;
     if (((typeof Revolver !== "undefined" && GameState.revolver) ? Revolver.spendable() : GameState.balance.cash) < cost) {   // round 18: cash plus the credit line
-      return { success: false, message: "Not enough money. Need $" + cost + "M (cash plus credit line)." };
+      return { success: false, message: __LS("Not enough money. Need $") + cost + __LS("M (cash plus credit line).") };
     }
     GameState.balance.cash = Math.round((GameState.balance.cash - cost) * 100) / 100;
-    if (typeof Financials !== "undefined" && Financials.noteSpend) Financials.noteSpend("projects", cost);   // round 28
+    if (typeof Financials !== "undefined" && Financials.noteSpend) Financials.noteSpend(__LS("projects"), cost);   // round 28
     prop.reno = { left: 2, cost: cost };   // round 42: the tenants stay; rent −10% while the works run
-    return { success: true, message: prop.name + ": renovation started ($" + cost + "M). Two quarters of works with the tenants in (rent −10%), then rents rise 10% over a year.", cost: cost };
+    return { success: true, message: prop.name + __LS(": renovation started ($") + cost + __LS("M). Two quarters of works with the tenants in (rent −10%), then rents rise 10% over a year."), cost: cost };
   }
   /* round 42: each quarter: works count down; then the rent steps up 4 times */
   function processRenovations() {
@@ -809,9 +809,9 @@ window.Properties = (() => {
       var locked = typeof Tenants !== "undefined" && Tenants.isLocked(prop);
       if (!locked) { prop.renoRamp = 4; prop.renoStep = prop.sector === "industrial" ? 1.01 : 1.025;   // round 43: warehouses +4% (roof and docks, not lobbies), others +10%
         if (prop.occupancy < 0.97) prop.occupancy = Math.min(0.97, Math.round((prop.occupancy + 0.08) * 1000) / 1000); }
-      GameState.eventLog.push({ quarter: GameState.meta.quarter, year: GameState.meta.year, headline: "Renovation complete",
-        body: prop.name + " is renovated: condition New." + (locked ? " The next tenant pays full rent." : " Rents rise 10% over the next year."),
-        events: [{ headline: prop.name + " renovated", body: locked ? "Ready for a tenant at full rent." : "Condition New, rents +10% over a year.", impact: "" }] });
+      GameState.eventLog.push({ quarter: GameState.meta.quarter, year: GameState.meta.year, headline: __LS("Renovation complete"),
+        body: prop.name + __LS(" is renovated: condition New.") + (locked ? __LS(" The next tenant pays full rent.") : __LS(" Rents rise 10% over the next year.")),
+        events: [{ headline: prop.name + __LS(" renovated"), body: locked ? __LS("Ready for a tenant at full rent.") : __LS("Condition New, rents +10% over a year."), impact: "" }] });
     });
   }
 
@@ -822,27 +822,27 @@ window.Properties = (() => {
 
     var targets = getRepositionTargets(prop);
     if (targets.indexOf(targetSector) === -1) {
-      return { success: false, message: "Cannot reposition " + prop.sector + " to " + targetSector + " at this location." };
+      return { success: false, message: __LS("Cannot reposition ") + prop.sector + __LS(" to ") + targetSector + __LS(" at this location.") };
     }
 
     var cost = Math.round(prop.currentValue * 0.15 * 10) / 10;
     if (((typeof Revolver !== "undefined" && GameState.revolver) ? Revolver.spendable() : GameState.balance.cash) < cost) {   // round 18: cash plus the credit line
-      return { success: false, message: "Not enough money. Need $" + cost + "M (cash plus credit line)." };
+      return { success: false, message: __LS("Not enough money. Need $") + cost + __LS("M (cash plus credit line).") };
     }
 
     GameState.balance.cash = Math.round((GameState.balance.cash - cost) * 100) / 100;
-    if (typeof Financials !== "undefined" && Financials.noteSpend) Financials.noteSpend("projects", cost);   // round 28
+    if (typeof Financials !== "undefined" && Financials.noteSpend) Financials.noteSpend(__LS("projects"), cost);   // round 28
     prop.underConstruction  = true;
     prop.repositioning      = true;
     prop.constructionQuartersLeft = 2;
-    prop.constructionType   = "repositioning";
+    prop.constructionType   = __LS("repositioning");
     prop.targetSector       = targetSector;
     prop.preConstructionOccupancy = prop.occupancy;
     prop.occupancy          = 0;
 
     return {
       success: true,
-      message: prop.name + " repositioning to " + targetSector + " started. $" + cost + "M spent. Offline for 2 quarters.",
+      message: prop.name + __LS(" repositioning to ") + targetSector + __LS(" started. $") + cost + __LS("M spent. Offline for 2 quarters."),
       cost: cost
     };
   }
@@ -871,9 +871,9 @@ window.Properties = (() => {
           GameState.eventLog.push({
             quarter: GameState.meta.quarter,
             year:    GameState.meta.year,
-            headline:"🔨 Renovation Complete",
-            body:    prop.name + " renovation complete. NOI increased 15%. Occupancy restored.",
-            events:  [{ headline: "🔨 " + prop.name + " Renovation Complete", body: "NOI +15%, occupancy restored.", impact: "+$" + Math.round(prop.annualNOI * 0.15 * 10)/10 + "M annual NOI" }]
+            headline:__LS("🔨 Renovation Complete"),
+            body:    prop.name + __LS(" renovation complete. NOI increased 15%. Occupancy restored."),
+            events:  [{ headline: "🔨 " + prop.name + __LS(" Renovation Complete"), body: __LS("NOI +15%, occupancy restored."), impact: "+$" + Math.round(prop.annualNOI * 0.15 * 10)/10 + __LS("M annual NOI") }]
           });
         }
 
@@ -888,8 +888,8 @@ window.Properties = (() => {
           prop.constructionType = null;
           GameState.eventLog.push({
             quarter: GameState.meta.quarter, year: GameState.meta.year,
-            headline: "Redevelopment complete", body: prop.name + " reopens, roughly twice the size.",
-            events: [{ headline: prop.name + " reopens after redevelopment", body: "", impact: "NOI now $" + prop.annualNOI + "M/yr" }]
+            headline: __LS("Redevelopment complete"), body: prop.name + __LS(" reopens, roughly twice the size."),
+            events: [{ headline: prop.name + __LS(" reopens after redevelopment"), body: "", impact: __LS("NOI now $") + prop.annualNOI + __LS("M/yr") }]
           });
         }
 
@@ -910,9 +910,9 @@ window.Properties = (() => {
           GameState.eventLog.push({
             quarter: GameState.meta.quarter,
             year:    GameState.meta.year,
-            headline:"🔄 Repositioning Complete",
-            body:    prop.name + " repositioned from " + oldSector + " to " + prop.sector + ".",
-            events:  [{ headline: "🔄 " + prop.name + " Repositioned", body: "Sector: " + oldSector + " → " + prop.sector, impact: "New NOI: $" + prop.annualNOI + "M/yr" }]
+            headline:__LS("🔄 Repositioning Complete"),
+            body:    prop.name + __LS(" repositioned from ") + oldSector + __LS(" to ") + prop.sector + ".",
+            events:  [{ headline: "🔄 " + prop.name + __LS(" Repositioned"), body: __LS("Sector: ") + oldSector + " → " + prop.sector, impact: __LS("New NOI: $") + prop.annualNOI + __LS("M/yr") }]
           });
         }
       }

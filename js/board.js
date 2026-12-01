@@ -10,100 +10,100 @@ window.Board = (() => {
   // ----------------------------------------------------------
   const DIRECTORS = [
     {
-      id:        "williams",
-      name:      "Chairman Williams",
-      title:     "Board Chairman",
+      id:        __LS("williams"),
+      name:      __LS("Chairman Williams"),
+      title:     __LS("Board Chairman"),
       image:     "assets/board/williams.png",
-      watches:   "Dividends & Coverage",
-      personality: "Conservative. Obsessed with dividend reliability. Hard to negotiate with.",
+      watches:   __LS("Dividends & Coverage"),
+      personality: __LS("Conservative. Obsessed with dividend reliability. Hard to negotiate with."),
       negotiateSuccessRate: 0.35,
     },
     {
-      id:        "chen",
-      name:      "Director Chen",
-      title:     "Growth Director",
+      id:        __LS("chen"),
+      name:      __LS("Director Chen"),
+      title:     __LS("Growth Director"),
       image:     "assets/board/chen.png",
-      watches:   "FFO Growth & Acquisitions",
-      personality: "Aggressive. Wants growth at all costs. Responds well to ambition.",
+      watches:   __LS("FFO Growth & Acquisitions"),
+      personality: __LS("Aggressive. Wants growth at all costs. Responds well to ambition."),
       negotiateSuccessRate: 0.65,
     },
     {
-      id:        "okafor",
-      name:      "Director Okafor",
-      title:     "Risk Officer",
+      id:        __LS("okafor"),
+      name:      __LS("Director Okafor"),
+      title:     __LS("Risk Officer"),
       image:     "assets/board/okafor.png",
-      watches:   "Leverage & Coverage",
-      personality: "Cautious. Cares about balance sheet discipline. Respects financial arguments.",
+      watches:   __LS("Leverage & Coverage"),
+      personality: __LS("Cautious. Cares about balance sheet discipline. Respects financial arguments."),
       negotiateSuccessRate: 0.55,
     },
     {
-      id:        "petrova",
-      name:      "Director Petrova",
-      title:     "Investor Relations",
+      id:        __LS("petrova"),
+      name:      __LS("Director Petrova"),
+      title:     __LS("Investor Relations"),
       image:     "assets/board/petrova.png",
-      watches:   "Share Price & Yield",
-      personality: "Shareholder-focused. Hates dilution. Responds to market performance.",
+      watches:   __LS("Share Price & Yield"),
+      personality: __LS("Shareholder-focused. Hates dilution. Responds to market performance."),
       negotiateSuccessRate: 0.60,
     },
     {
-      id:        "hassan",
-      name:      "Director Hassan",
-      title:     "Operations",
+      id:        __LS("hassan"),
+      name:      __LS("Director Hassan"),
+      title:     __LS("Operations"),
       image:     "assets/board/hassan.png",
-      watches:   "Occupancy & Property Quality",
-      personality: "Practical. Cares about what he can see and touch. Easiest to negotiate with.",
+      watches:   __LS("Occupancy & Property Quality"),
+      personality: __LS("Practical. Cares about what he can see and touch. Easiest to negotiate with."),
       negotiateSuccessRate: 0.75,
     },
     // 2.0: joins only if you give the activist fund a seat (world.js "activist")
     {
-      id:        "activist",
-      name:      "Director Marlowe",
-      title:     "Activist (Sterling Park Capital)",
+      id:        __LS("activist"),
+      name:      __LS("Director Marlowe"),
+      title:     __LS("Activist (Sterling Park Capital)"),
       image:     "assets/faces/activist.jpg",
-      watches:   "Discount to NAV & Total Return",
-      personality: "Thinks management is the discount. Reads everything. Almost impossible to negotiate with.",
+      watches:   __LS("Discount to NAV & Total Return"),
+      personality: __LS("Thinks management is the discount. Reads everything. Almost impossible to negotiate with."),
       negotiateSuccessRate: 0.25,
       extra:     true,
     },
     // round 13: Kessler's nominee if Rennick buys 15% of us (war.js)
     {
-      id:        "voss",
-      name:      "Director Voss",
-      title:     "Rennick Capital's nominee",
+      id:        __LS("voss"),
+      name:      __LS("Director Voss"),
+      title:     __LS("Rennick Capital's nominee"),
       image:     "assets/faces/voss.jpg",
-      watches:   "Rennick's interests",
-      personality: "Rennick's CFO. Cold, precise, loyal to Kessler. Votes against you every time.",
+      watches:   __LS("Rennick's interests"),
+      personality: __LS("Rennick's CFO. Cold, precise, loyal to Kessler. Votes against you every time."),
       negotiateSuccessRate: 0.05,
       extra:     true,
     },
     // 2.0 round 8: replacements when a director is pushed out (meeting.js)
     {
-      id:        "mansour",
-      name:      "Director Mansour",
-      title:     "Operations (Salma Mansour)",
+      id:        __LS("mansour"),
+      name:      __LS("Director Mansour"),
+      title:     __LS("Operations (Salma Mansour)"),
       image:     "assets/faces/mansour.jpg",
-      watches:   "Occupancy, harder than Hassan did",
-      personality: "Born in Cairo. Twenty years running operations for a Gulf retail group, then a US supermarket chain. Counts empty units in her sleep.",
+      watches:   __LS("Occupancy, harder than Hassan did"),
+      personality: __LS("Born in Cairo. Twenty years running operations for a Gulf retail group, then a US supermarket chain. Counts empty units in her sleep."),
       negotiateSuccessRate: 0.5,
       extra:     true,
     },
     {
-      id:        "grace",
-      name:      "Director Grace",
-      title:     "Sustainability (Julian Grace)",
+      id:        __LS("grace"),
+      name:      __LS("Director Grace"),
+      title:     __LS("Sustainability (Julian Grace)"),
       image:     "assets/faces/grace.jpg",
-      watches:   "ESG score and initiatives",
-      personality: "Sincere, tireless, and always has a new initiative. Happy for you to borrow, as long as it is green.",
+      watches:   __LS("ESG score and initiatives"),
+      personality: __LS("Sincere, tireless, and always has a new initiative. Happy for you to borrow, as long as it is green."),
       negotiateSuccessRate: 0.6,
       extra:     true,
     },
     {
-      id:        "tex",
-      name:      "Director Tex",
-      title:     "Your nominee (Tex Brennan)",
+      id:        __LS("tex"),
+      name:      __LS("Director Tex"),
+      title:     __LS("Your nominee (Tex Brennan)"),
       image:     "assets/faces/tex.jpg",
-      watches:   "You",
-      personality: "Ran two Texas real estate firms and a pipeline company's property arm. Your friend since a Dallas deal years ago. Votes with you, at a price.",
+      watches:   __LS("You"),
+      personality: __LS("Ran two Texas real estate firms and a pipeline company's property arm. Your friend since a Dallas deal years ago. Votes with you, at a price."),
       negotiateSuccessRate: 0.9,
       extra:     true,
     },
@@ -115,43 +115,43 @@ window.Board = (() => {
   // ----------------------------------------------------------
   const MANDATE_POOL = {
     williams: [
-      { id: "div_raise",    text: (t) => `Raise the quarterly dividend by at least ${t}% this year.`, metric: "dividendGrowthPct", target: (y) => Math.min(7, Math.round(3 + y * 0.5)), higher: true  },
-      { id: "div_raise2",   text: (t) => `Deliver dividend growth of ${t}% — shareholders expect rising income.`, metric: "dividendGrowthPct", target: (y) => Math.min(7, Math.round(3 + y * 0.5)), higher: true  },
-      { id: "div_nocut",    text: () => `Do not cut the dividend at any point this year.`,         metric: "noDividendCut",       target: () => 1,               higher: true  },
+      { id: __LS("div_raise"),    text: (t) => __L`Raise the quarterly dividend by at least ${t}% this year.`, metric: __LS("dividendGrowthPct"), target: (y) => Math.min(7, Math.round(3 + y * 0.5)), higher: true  },
+      { id: __LS("div_raise2"),   text: (t) => __L`Deliver dividend growth of ${t}% — shareholders expect rising income.`, metric: __LS("dividendGrowthPct"), target: (y) => Math.min(7, Math.round(3 + y * 0.5)), higher: true  },
+      { id: __LS("div_nocut"),    text: () => __L`Do not cut the dividend at any point this year.`,         metric: __LS("noDividendCut"),       target: () => 1,               higher: true  },
     ],
     chen: [
-      { id: "acquisitions", text: (t) => `Acquire at least ${t} ${t > 1 ? "properties" : "property"} this year.`, metric: "acquisitionsThisYear", target: (y) => Math.min(3, 1 + Math.floor(y/4)), higher: true },
-      { id: "ffo_growth",   text: (t) => `FFO must grow at least ${t}% year over year.`,          metric: "ffoGrowthPct",        target: (y) => Math.min(10, 3 + y),     higher: true  },
-      { id: "portfolio_sz", text: (t) => `Grow portfolio value by at least ${t}% this year.`,     metric: "portfolioGrowthPct",  target: (y) => Math.min(12, 4 + y),     higher: true  },
+      { id: __LS("acquisitions"), text: (t) => __L`Acquire at least ${t} ${t > 1 ? __LS("properties") : __LS("property")} this year.`, metric: __LS("acquisitionsThisYear"), target: (y) => Math.min(3, 1 + Math.floor(y/4)), higher: true },
+      { id: __LS("ffo_growth"),   text: (t) => __L`FFO must grow at least ${t}% year over year.`,          metric: __LS("ffoGrowthPct"),        target: (y) => Math.min(10, 3 + y),     higher: true  },
+      { id: __LS("portfolio_sz"), text: (t) => __L`Grow portfolio value by at least ${t}% this year.`,     metric: __LS("portfolioGrowthPct"),  target: (y) => Math.min(12, 4 + y),     higher: true  },
     ],
     okafor: [
-      { id: "leverage",     text: (t) => `Debt/assets must not exceed ${t}%.`,                    metric: "debtToAssets",        target: (y) => 0.50,           higher: false },
-      { id: "int_coverage", text: (t) => `Interest coverage must exceed ${t}x.`,                  metric: "interestCoverage",    target: (y) => 2.0,            higher: true  },
-      { id: "no_overdraft", text: () => `Don't draw on the credit line this year.`,                    metric: "noOverdraft",         target: () => 1,               higher: true  },
-      { id: "no_debt_grow", text: () => `Do not grow total debt this year — refinance, don't expand it.`, metric: "noDebtIncrease", target: () => 1,            higher: true  },
+      { id: __LS("leverage"),     text: (t) => __L`Debt/assets must not exceed ${t}%.`,                    metric: __LS("debtToAssets"),        target: (y) => 0.50,           higher: false },
+      { id: __LS("int_coverage"), text: (t) => __L`Interest coverage must exceed ${t}x.`,                  metric: __LS("interestCoverage"),    target: (y) => 2.0,            higher: true  },
+      { id: __LS("no_overdraft"), text: () => __L`Don't draw on the credit line this year.`,                    metric: __LS("noOverdraft"),         target: () => 1,               higher: true  },
+      { id: __LS("no_debt_grow"), text: () => __L`Do not grow total debt this year — refinance, don't expand it.`, metric: __LS("noDebtIncrease"), target: () => 1,            higher: true  },
     ],
     petrova: [
-      { id: "share_price",  text: () => `Share price must not fall below current level.`,          metric: "sharePriceHeld",      target: () => 1,               higher: true  },
-      { id: "no_equity",    text: () => `No equity issuance this year — shareholders hate dilution.`, metric: "noEquityIssued",   target: () => 1,               higher: true  },
-      { id: "price_growth", text: (t) => `Grow the share price by at least ${t}% this year.`,       metric: "sharePriceGrowthPct", target: (y) => Math.min(6, 3 + y), higher: true  },
+      { id: __LS("share_price"),  text: () => __L`Share price must not fall below current level.`,          metric: __LS("sharePriceHeld"),      target: () => 1,               higher: true  },
+      { id: __LS("no_equity"),    text: () => __L`No equity issuance this year — shareholders hate dilution.`, metric: __LS("noEquityIssued"),   target: () => 1,               higher: true  },
+      { id: __LS("price_growth"), text: (t) => __L`Grow the share price by at least ${t}% this year.`,       metric: __LS("sharePriceGrowthPct"), target: (y) => Math.min(6, 3 + y), higher: true  },
     ],
     hassan: [
-      { id: "occupancy",    text: (t) => `Portfolio occupancy must exceed ${t}%.`,                metric: "occupancyPortfolio",  target: (y) => 0.86,           higher: true  },
-      { id: "no_bad_prop",  text: (t) => `No property below ${t}% occupancy at year end.`,        metric: "worstOccupancy",      target: (y) => 0.70,           higher: true  },
-      { id: "lease_ups",    text: (t) => `Use the lease-up action at least ${t} times this year.`,metric: "leaseUpsThisYear",    target: () => 2,               higher: true  },
+      { id: __LS("occupancy"),    text: (t) => __L`Portfolio occupancy must exceed ${t}%.`,                metric: __LS("occupancyPortfolio"),  target: (y) => 0.86,           higher: true  },
+      { id: __LS("no_bad_prop"),  text: (t) => __L`No property below ${t}% occupancy at year end.`,        metric: __LS("worstOccupancy"),      target: (y) => 0.70,           higher: true  },
+      { id: __LS("lease_ups"),    text: (t) => __L`Use the lease-up action at least ${t} times this year.`,metric: __LS("leaseUpsThisYear"),    target: () => 2,               higher: true  },
     ],
     mansour: [
-      { id: "rey_occ",      text: (t) => `Portfolio occupancy must reach ${t}%.`,                 metric: "occupancyPortfolio",  target: () => 0.90,            higher: true  },
-      { id: "rey_worst",    text: (t) => `No building below ${t}% occupancy at year end.`,          metric: "worstOccupancy",      target: () => 0.75,            higher: true  },
-      { id: "rey_leaseups", text: (t) => `Use the lease-up action at least ${t} times this year.`,  metric: "leaseUpsThisYear",    target: () => 3,               higher: true  },
+      { id: __LS("rey_occ"),      text: (t) => __L`Portfolio occupancy must reach ${t}%.`,                 metric: __LS("occupancyPortfolio"),  target: () => 0.90,            higher: true  },
+      { id: __LS("rey_worst"),    text: (t) => __L`No building below ${t}% occupancy at year end.`,          metric: __LS("worstOccupancy"),      target: () => 0.75,            higher: true  },
+      { id: __LS("rey_leaseups"), text: (t) => __L`Use the lease-up action at least ${t} times this year.`,  metric: __LS("leaseUpsThisYear"),    target: () => 3,               higher: true  },
     ],
     grace: [
-      { id: "moss_score",   text: (t) => `Get our ESG score to at least ${t}.`,                    metric: "esgScore",            target: () => 60,              higher: true  },
-      { id: "moss_new",     text: () => `Back at least one new sustainability initiative this year.`, metric: "esgNew",         target: () => 1,               higher: true  },
+      { id: __LS("moss_score"),   text: (t) => __L`Get our ESG score to at least ${t}.`,                    metric: __LS("esgScore"),            target: () => 60,              higher: true  },
+      { id: __LS("moss_new"),     text: () => __L`Back at least one new sustainability initiative this year.`, metric: __LS("esgNew"),         target: () => 1,               higher: true  },
     ],
     activist: [
-      { id: "act_pnav",     text: (t) => `Get the share price to at least ${t}% of NAV.`,         metric: "priceToNav",          target: () => (window.Directors && Directors.actWant ? Directors.actWant() : 0.9), higher: true  },
-      { id: "act_rivals",   text: () => `Beat the rivals' average total return this year.`,      metric: "beatRivals",          target: () => 1,               higher: true  },
+      { id: __LS("act_pnav"),     text: (t) => __L`Get the share price to at least ${t}% of NAV.`,         metric: __LS("priceToNav"),          target: () => (window.Directors && Directors.actWant ? Directors.actWant() : 0.9), higher: true  },
+      { id: __LS("act_rivals"),   text: () => __L`Beat the rivals' average total return this year.`,      metric: __LS("beatRivals"),          target: () => 1,               higher: true  },
     ],
   };
 
@@ -167,10 +167,10 @@ window.Board = (() => {
   }
 
   function getExpression(attitude) {
-    if (attitude >= 8) return "happy";
-    if (attitude >= 5) return "neutral";
-    if (attitude >= 3) return "neutral";
-    return "angry";
+    if (attitude >= 8) return __LS("happy");
+    if (attitude >= 5) return __LS("neutral");
+    if (attitude >= 3) return __LS("neutral");
+    return __LS("angry");
   }
 
   // ----------------------------------------------------------
@@ -215,7 +215,7 @@ window.Board = (() => {
     // Legacy pressure fields — kept for UI compatibility
     GameState.board.pressurePoints = 0;
     GameState.board.maxPressure    = 8;
-    GameState.board.mood           = "neutral";
+    GameState.board.mood           = __LS("neutral");
     GameState.board.pressureLog    = [];
     GameState.board.currentGoals   = [];
     GameState.board.lastYearGoals  = [];
@@ -244,7 +244,7 @@ window.Board = (() => {
     // Coverage is near-cosmetic: it barely nudges him, and only bites if
     // truly catastrophic — so the early-game solvency struggle doesn't
     // unfairly enrage him. The real pressure is to keep raising the payout.
-    var w = getDirectorState("williams");
+    var w = getDirectorState(__LS("williams"));
     if (w) {
       var startDiv = GameState.board.startYearDividend || co.dividendPerShare;
       // Williams wants the dividend to keep rising. His target escalates early
@@ -268,7 +268,7 @@ window.Board = (() => {
     }
 
     // Chen — growth
-    var ch = getDirectorState("chen");
+    var ch = getDirectorState(__LS("chen"));
     if (ch) {
       if (h.length >= 4) {
         var currFFO = p.ffo;
@@ -282,7 +282,7 @@ window.Board = (() => {
     }
 
     // Okafor — balance sheet
-    var ok = getDirectorState("okafor");
+    var ok = getDirectorState(__LS("okafor"));
     if (ok) {
       var d2a = d2aSafe;
       if (d2a >= 0.30 && d2a <= 0.55) ok.attitude = clamp(ok.attitude + 0.5, 0, 10);
@@ -297,7 +297,7 @@ window.Board = (() => {
 
     // Petrova — SHAREHOLDERS. She cares purely about the share price rising
     // and hates dilution. No yield concern (that contradicted price).
-    var pe = getDirectorState("petrova");
+    var pe = getDirectorState(__LS("petrova"));
     if (pe) {
       if (h.length > 0) {
         var lastPrice = h[h.length - 1].sharePrice || co.sharePrice;
@@ -312,7 +312,7 @@ window.Board = (() => {
     }
 
     // Hassan — operations
-    var ha = getDirectorState("hassan");
+    var ha = getDirectorState(__LS("hassan"));
     if (ha) {
       // Hassan is a demanding operator — he expects HIGH occupancy and is
       // unimpressed by merely "okay" numbers.
@@ -365,45 +365,45 @@ window.Board = (() => {
         if (EC && !EC.restored && co.dividendPerShare >= EC.from - 0.005) EC.restored = true;
         // round 38: crisis.js asks for it at the meeting (restore / halfway / refuse) and tracks the promise; no second demand
         if (EC && !EC.restored && ph37 !== "crisis" && ph37 !== "aftershock" && typeof Crisis === "undefined")
-          return mk(id, "div_restore", "Restore the dividend to $" + EC.from.toFixed(2) + " a share, as we agreed in the crisis.", "dividendRestored", 1, true);
+          return mk(id, __LS("div_restore"), __LS("Restore the dividend to $") + EC.from.toFixed(2) + __LS(" a share, as we agreed in the crisis."), __LS("dividendRestored"), 1, true);
         if (typeof Directors !== "undefined" && Directors.overPaying && Directors.overPaying() >= 2)   // round 21
-          return mk(id, "div_earned", "Pay the dividend from what we earn: no more than our cash profit by next year. I will not count that cut against you.", "payoutOk", 1, true);
-        if (cr) return mk(id, "div_nocut", "Hold the dividend through this crisis: no cut at any point this year.", "noDividendCut", 1, true);
-        return mk(id, "div_raise", function(t) { return "Raise the dividend by at least " + t + "% this year."; }, "dividendGrowthPct",
+          return mk(id, __LS("div_earned"), __LS("Pay the dividend from what we earn: no more than our cash profit by next year. I will not count that cut against you."), __LS("payoutOk"), 1, true);
+        if (cr) return mk(id, __LS("div_nocut"), __LS("Hold the dividend through this crisis: no cut at any point this year."), __LS("noDividendCut"), 1, true);
+        return mk(id, __LS("div_raise"), function(t) { return __LS("Raise the dividend by at least ") + t + __LS("% this year."); }, __LS("dividendGrowthPct"),
                   Math.round(((typeof Directors !== "undefined" ? Directors.williamsTarget() : 0.05) + 0.01) * 100), true);
       case "chen":
-        if (failing("Cash profit")) {   // round 17: something you can do, not a number you can only hope for
+        if (failing(__LS("Cash profit"))) {   // round 17: something you can do, not a number you can only hope for
           var hurdle = Math.round(((typeof Market !== "undefined" ? Market.getCurrentBorrowingRate() : 6) + 1) * 10) / 10;
-          return mk(id, "accretive", "Buy at least one building yielding " + hurdle + "% or more: our borrowing cost plus a point. That is how cash profit per share grows.", "accretiveBuysThisYear", 1, true, { hurdle: hurdle });
+          return mk(id, __LS("accretive"), __LS("Buy at least one building yielding ") + hurdle + __LS("% or more: our borrowing cost plus a point. That is how cash profit per share grows."), __LS("accretiveBuysThisYear"), 1, true, { hurdle: hurdle });
         }
-        return mk(id, "acquisitions", function(t) { return "Buy at least " + t + " building" + (t > 1 ? "s" : "") + " this year."; }, "acquisitionsThisYear", G.meta.year >= 6 ? 2 : 1, true);
+        return mk(id, __LS("acquisitions"), function(t) { return __LS("Buy at least ") + t + __LS(" building") + (t > 1 ? "s" : "") + __LS(" this year."); }, __LS("acquisitionsThisYear"), G.meta.year >= 6 ? 2 : 1, true);
       case "okafor":
         var unsec = G.debtTranches.reduce(function(a, t) { return a + (t.unsecured ? t.amount : 0); }, 0);
-        if (unsec > 0) return mk(id, "repay_unsec", "Repay all $" + Math.round(unsec) + "M of unsecured notes by next year. No exceptions.", "noUnsecured", 1, true);   // round 19
+        if (unsec > 0) return mk(id, __LS("repay_unsec"), __LS("Repay all $") + Math.round(unsec) + __LS("M of unsecured notes by next year. No exceptions."), __LS("noUnsecured"), 1, true);   // round 19
         // round 34: his line is 55%, crisis or not; above it he asks for one step a year: 55%, or 3 points down if that is further
-        if (d2a > 0.55) return mk(id, "leverage", function(t) { return d2a - 0.03 > 0.55 ? "Bring debt down to " + t + "% of assets by next year. One step at a time, but every year." : "Bring debt back under " + t + "% of assets by next year."; }, "debtToAssets", Math.max(0.55, Math.round((d2a - 0.03) * 100) / 100), false);
-        if (cov < 2.5) return mk(id, "int_coverage", function(t) { return "Interest cover of at least " + t + "x by next year."; }, "interestCoverage", 2.5, true);
-        return mk(id, "int_coverage", function(t) { return "Keep interest cover at " + t + "x or more."; }, "interestCoverage", 2.5, true);   // round 18: was "stay off the credit line"
+        if (d2a > 0.55) return mk(id, __LS("leverage"), function(t) { return d2a - 0.03 > 0.55 ? __LS("Bring debt down to ") + t + __LS("% of assets by next year. One step at a time, but every year.") : __LS("Bring debt back under ") + t + __LS("% of assets by next year."); }, __LS("debtToAssets"), Math.max(0.55, Math.round((d2a - 0.03) * 100) / 100), false);
+        if (cov < 2.5) return mk(id, __LS("int_coverage"), function(t) { return __LS("Interest cover of at least ") + t + __LS("x by next year."); }, __LS("interestCoverage"), 2.5, true);
+        return mk(id, __LS("int_coverage"), function(t) { return __LS("Keep interest cover at ") + t + __LS("x or more."); }, __LS("interestCoverage"), 2.5, true);   // round 18: was "stay off the credit line"
       case "hassan": case "mansour":
         var floor = id === "mansour" ? 0.87 : 0.86;   // round 35: Mansour 87% (was 90%)
-        if (worst < 0.75) return mk(id, "no_bad_prop", function(t) { return "No building below " + t + "% occupancy at year end."; }, "worstOccupancy", id === "mansour" ? 0.78 : 0.75, true);
-        return mk(id, "occupancy", function(t) { return "Portfolio occupancy of at least " + t + "% by next year."; }, "occupancyPortfolio", Math.min(0.95, Math.max(floor, Math.round((occ + 0.02) * 100) / 100)), true);
+        if (worst < 0.75) return mk(id, __LS("no_bad_prop"), function(t) { return __LS("No building below ") + t + __LS("% occupancy at year end."); }, __LS("worstOccupancy"), id === "mansour" ? 0.78 : 0.75, true);
+        return mk(id, __LS("occupancy"), function(t) { return __LS("Portfolio occupancy of at least ") + t + __LS("% by next year."); }, __LS("occupancyPortfolio"), Math.min(0.95, Math.max(floor, Math.round((occ + 0.02) * 100) / 100)), true);
       case "petrova":
         // round 35: if she is upset about new shares, the fix she asks for is about new shares
-        if (typeof Directors !== "undefined" && /new shares/.test((Directors.card("petrova") || {}).cause || ""))
-          return mk(id, "no_equity", "No new shares below 85% of NAV this year.", "noCheapEquity", 1, true);
-        if (pnav < 0.70) return mk(id, "pet_buyback", function(t) { return "Buy back at least " + t + "% of our shares this year. We trade at " + Math.round(pnav * 100) + "% of NAV."; }, "buybackPct", 2, true);
-        if (pnav > 1.10) return mk(id, "pet_issue", function(t) { return "We trade above NAV. Sell at least " + t + "% new shares this year and put the money to work."; }, "equityIssuedPct", 5, true);
-        if (failing("Total return")) return mk(id, "beat_rivals", "Beat the rivals\u2019 total return this year.", "beatRivals", 1, true);
-        return mk(id, "price_growth", function(t) { return "Grow the share price at least " + t + "% this year."; }, "sharePriceGrowthPct", 6, true);   // round 46: 6% (4% eased). 8% a year on price alone is a lot for a REIT; the dividend comes on top
+        if (typeof Directors !== "undefined" && /new shares/.test((Directors.card(__LS("petrova")) || {}).cause || ""))
+          return mk(id, __LS("no_equity"), __LS("No new shares below 85% of NAV this year."), __LS("noCheapEquity"), 1, true);
+        if (pnav < 0.70) return mk(id, __LS("pet_buyback"), function(t) { return __LS("Buy back at least ") + t + __LS("% of our shares this year. We trade at ") + Math.round(pnav * 100) + __LS("% of NAV."); }, __LS("buybackPct"), 2, true);
+        if (pnav > 1.10) return mk(id, __LS("pet_issue"), function(t) { return __LS("We trade above NAV. Sell at least ") + t + __LS("% new shares this year and put the money to work."); }, __LS("equityIssuedPct"), 5, true);
+        if (failing(__LS("Total return"))) return mk(id, __LS("beat_rivals"), __LS("Beat the rivals\u2019 total return this year."), __LS("beatRivals"), 1, true);
+        return mk(id, __LS("price_growth"), function(t) { return __LS("Grow the share price at least ") + t + __LS("% this year."); }, __LS("sharePriceGrowthPct"), 6, true);   // round 46: 6% (4% eased). 8% a year on price alone is a lot for a REIT; the dividend comes on top
       case "grace":
         var e = typeof Story !== "undefined" && Story.esgScore ? Story.esgScore() : 0;
-        if (e < 60) return mk(id, "moss_score", function(t) { return "Get our ESG score to at least " + t + "."; }, "esgScore", Math.min(60, e + 15), true);
-        return mk(id, "moss_new", "Back at least one new sustainability initiative this year.", "esgNew", 1, true);
+        if (e < 60) return mk(id, __LS("moss_score"), function(t) { return __LS("Get our ESG score to at least ") + t + "."; }, __LS("esgScore"), Math.min(60, e + 15), true);
+        return mk(id, __LS("moss_new"), __LS("Back at least one new sustainability initiative this year."), __LS("esgNew"), 1, true);
       case "activist":
         var w = typeof Directors !== "undefined" && Directors.actWant ? Directors.actWant() : 0.9;
-        if (pnav < w) return mk(id, "act_pnav", function(t) { return "Get the share price to at least " + t + "% of NAV."; }, "priceToNav", w, true);
-        return mk(id, "act_rivals", "Beat the rivals\u2019 total return this year.", "beatRivals", 1, true);
+        if (pnav < w) return mk(id, __LS("act_pnav"), function(t) { return __LS("Get the share price to at least ") + t + __LS("% of NAV."); }, __LS("priceToNav"), w, true);
+        return mk(id, __LS("act_rivals"), __LS("Beat the rivals\u2019 total return this year."), __LS("beatRivals"), 1, true);
     }
     return null;   // Tex makes no demands of his friend
   }
@@ -538,26 +538,26 @@ window.Board = (() => {
   var COUNT_METRICS = { acquisitionsThisYear: 1, accretiveBuysThisYear: 1, leaseUpsThisYear: 1, esgScore: 1 };
   /* round 17: every demand says how to meet it */
   var HOW = {
-    noCheapEquity: "if you need money, borrow or sell a building; sell new shares only when they trade at 85% of NAV or more",
-    dividendGrowthPct: "raise the quarterly dividend (Finance screen), and keep cash profit above it",
-    noDividendCut: "keep the dividend where it is, even if retained cash dips for a quarter",
-    payoutOk: "cut the dividend to what cash profit pays (Finance screen), or grow cash profit by buying and filling buildings",
-    acquisitionsThisYear: "buy any building on the market (Map or Properties)",
-    accretiveBuysThisYear: "pick a market building whose yield beats the number; pay with bonds, the credit line or preferred shares",
-    debtToAssets: "repay bonds or the credit line, sell a building, or sell new shares",
-    interestCoverage: "repay the dearest debt, refinance cheaper, or fill empty space",
-    noOverdraft: "keep cash above zero all year",
-    occupancyPortfolio: "lease up the emptiest buildings (Properties, Lease up); an Asset Manager speeds it up",
-    worstOccupancy: "lease up or sell the emptiest building",
-    buybackPct: "buy back shares (Finance screen)",
-    equityIssuedPct: "sell new shares (Finance screen) and buy buildings with the money",
-    beatRivals: "total return is share price plus dividends: beat the league table average",
-    sharePriceGrowthPct: "raise the dividend, cut debt, fill empty space: the price follows",
-    priceToNav: "raise the dividend or buy back shares, and cut debt",
-    esgScore: "back Grace's initiatives when he brings them",
-    esgNew: "say yes to Grace's next initiative",
-    ffoGrowthPct: "buy buildings that yield more than your borrowing cost, fill empty space, trim overheads",
-    noUnsecured: "retire the unsecured notes early from the debt table (a small call premium), with cash, a sale or new shares"
+    noCheapEquity: __LS("if you need money, borrow or sell a building; sell new shares only when they trade at 85% of NAV or more"),
+    dividendGrowthPct: __LS("raise the quarterly dividend (Finance screen), and keep cash profit above it"),
+    noDividendCut: __LS("keep the dividend where it is, even if retained cash dips for a quarter"),
+    payoutOk: __LS("cut the dividend to what cash profit pays (Finance screen), or grow cash profit by buying and filling buildings"),
+    acquisitionsThisYear: __LS("buy any building on the market (Map or Properties)"),
+    accretiveBuysThisYear: __LS("pick a market building whose yield beats the number; pay with bonds, the credit line or preferred shares"),
+    debtToAssets: __LS("repay bonds or the credit line, sell a building, or sell new shares"),
+    interestCoverage: __LS("repay the dearest debt, refinance cheaper, or fill empty space"),
+    noOverdraft: __LS("keep cash above zero all year"),
+    occupancyPortfolio: __LS("lease up the emptiest buildings (Properties, Lease up); an Asset Manager speeds it up"),
+    worstOccupancy: __LS("lease up or sell the emptiest building"),
+    buybackPct: __LS("buy back shares (Finance screen)"),
+    equityIssuedPct: __LS("sell new shares (Finance screen) and buy buildings with the money"),
+    beatRivals: __LS("total return is share price plus dividends: beat the league table average"),
+    sharePriceGrowthPct: __LS("raise the dividend, cut debt, fill empty space: the price follows"),
+    priceToNav: __LS("raise the dividend or buy back shares, and cut debt"),
+    esgScore: __LS("back Grace's initiatives when he brings them"),
+    esgNew: __LS("say yes to Grace's next initiative"),
+    ffoGrowthPct: __LS("buy buildings that yield more than your borrowing cost, fill empty space, trim overheads"),
+    noUnsecured: __LS("retire the unsecured notes early from the debt table (a small call premium), with cash, a sale or new shares")
   };
   var SHARE_METRICS = { debtToAssets: 1, minDebtToAssets: 1, occupancyPortfolio: 1, worstOccupancy: 1, priceToNav: 1 };
   function isBinary(m) { return m.target === 1 && !COUNT_METRICS[m.metric] && m.metric !== "ffoGrowthPct"; }
@@ -576,7 +576,7 @@ window.Board = (() => {
   }
   function fmtMetric(m, v) {
     if (v == null || isNaN(v)) return "—";
-    if (isBinary(m)) return v >= 1 ? "kept" : "broken";
+    if (isBinary(m)) return v >= 1 ? __LS("kept") : __LS("broken");
     if (COUNT_METRICS[m.metric]) return String(Math.round(v));
     if (SHARE_METRICS[m.metric]) return Math.round(v * 100) + "%";
     if (m.metric === "interestCoverage") return v.toFixed(1) + "x";
@@ -592,7 +592,7 @@ window.Board = (() => {
       target: fmtMetric(m, m.target),
       eased:  isBinary(m) ? null : fmtMetric(m, easedTarget(m)),
       now:    fmtMetric(m, now),
-      nowLabel: growth ? "Last year" : "Now",
+      nowLabel: growth ? __LS("Last year") : __LS("Now"),
       sign:   m.higher ? "≥" : "≤",
       how:    HOW[m.metric] || "",
     };
@@ -619,8 +619,8 @@ window.Board = (() => {
       var dir = getDirectorState(mandate.directorId);
       if (dir) {
         GameState._attCause = GameState._attCause || {};
-        GameState._attCause[dir.id] = (achieved ? "you met his demand: " : "you missed his demand: ") + mandate.text;
-        if (mandate.promise) GameState._attCause[dir.id] = (achieved ? "you kept your promise: " : "you broke your promise: ") + mandate.text;
+        GameState._attCause[dir.id] = (achieved ? __LS("you met his demand: ") : __LS("you missed his demand: ")) + mandate.text;
+        if (mandate.promise) GameState._attCause[dir.id] = (achieved ? __LS("you kept your promise: ") : __LS("you broke your promise: ")) + mandate.text;
         if (achieved) {
           var gain = mandate.response === "doubledown" ? 4 : mandate.response === "accept" ? 2.5 : 1;
           if (mandate.promise) gain += 1;                    // round 11: your word, kept
@@ -657,25 +657,25 @@ window.Board = (() => {
       : 0;
     if (divGrowth >= 0.25) {
       b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 2);
-      earned.push("Dividend raised >" + fmt(divGrowth * 100, 0) + "% — +2 political capital");
+      earned.push(__LS("Dividend raised >") + fmt(divGrowth * 100, 0) + __LS("% — +2 political capital"));
     } else if (divGrowth >= 0.10) {
       b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-      earned.push("Dividend raised " + fmt(divGrowth * 100, 0) + "% — +1 political capital");
+      earned.push(__LS("Dividend raised ") + fmt(divGrowth * 100, 0) + __LS("% — +1 political capital"));
     }
 
     // Share price up >15%
     var startPrice = b.startYearSharePrice || co.sharePrice;
     if (co.sharePrice >= startPrice * 1.15) {
       b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-      earned.push("Share price up >" + fmt(((co.sharePrice / startPrice) - 1) * 100, 0) + "% — +1 political capital");
+      earned.push(__LS("Share price up >") + fmt(((co.sharePrice / startPrice) - 1) * 100, 0) + __LS("% — +1 political capital"));
     }
 
     // Credit rating improved
-    var ratingOrder = ["CCC","B","BB","BBB","A","AA","AAA"];
+    var ratingOrder = [__LS("CCC"),"B",__LS("BB"),__LS("BBB"),"A",__LS("AA"),__LS("AAA")];
     var startRating = h.length >= 4 ? h[h.length - 4].creditRating : GameState.credit.rating;
     if (ratingOrder.indexOf(GameState.credit.rating) > ratingOrder.indexOf(startRating)) {
       b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-      earned.push("Credit rating upgraded to " + GameState.credit.rating + " — +1 political capital");
+      earned.push(__LS("Credit rating upgraded to ") + GameState.credit.rating + __LS(" — +1 political capital"));
     }
 
     // FFO growth >20%
@@ -684,7 +684,7 @@ window.Board = (() => {
       var prevFFO = h[h.length - 4].ffo || currFFO;
       if (prevFFO > 0 && (currFFO - prevFFO) / prevFFO >= 0.20) {
         b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-        earned.push("FFO grew >20% — +1 political capital");
+        earned.push(__LS("FFO grew >20% — +1 political capital"));
       }
     }
 
@@ -692,18 +692,18 @@ window.Board = (() => {
     var dirs = b.directors || [], avg = dirs.length ? dirs.reduce(function(a, d) { return a + d.attitude; }, 0) / dirs.length : 5;
     if (!b.probation && avg >= 4.75) {
       b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-      earned.push("A content board, a year of goodwill — +1 political capital");
+      earned.push(__LS("A content board, a year of goodwill — +1 political capital"));
     }
     // round 46: a crisis year gives none of the above (no dividend rise, no share price gain). Standing through it earns one.
     var ph = typeof Arc !== "undefined" && Arc.phase ? Arc.phase() : null;
     if (!b.probation && (ph === "crisis" || ph === "aftershock")) {
       b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-      earned.push("You kept the company standing through a crisis year — +1 political capital");
+      earned.push(__LS("You kept the company standing through a crisis year — +1 political capital"));
     }
     var yt = typeof Directors !== "undefined" && Directors.ytd ? Directors.ytd() : null;
     if (yt && yt.you > yt.sector) {
       b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-      earned.push("Beat the rivals' total return — +1 political capital");
+      earned.push(__LS("Beat the rivals' total return — +1 political capital"));
     }
     return earned;
   }
@@ -715,12 +715,12 @@ window.Board = (() => {
   function galaOk() { return !galaNext() || GameState.meta.year >= galaNext(); }
   function hostGala() {
     var b = GameState.board, cost = galaCost();
-    if (!galaOk()) return { success: false, message: "One gala every 2 years. Next one in Year " + galaNext() + "." };
-    if (b.politicalCapital >= b.maxCapital) return { success: false, message: "Your political capital is already full." };
+    if (!galaOk()) return { success: false, message: __LS("One gala every 2 years. Next one in Year ") + galaNext() + "." };
+    if (b.politicalCapital >= b.maxCapital) return { success: false, message: __LS("Your political capital is already full.") };
     b.galaYear = GameState.meta.year; b.galaCount = (b.galaCount || 0) + 1;
     GameState._pendingUnusual = Math.round(((GameState._pendingUnusual || 0) - cost) * 100) / 100;
     b.politicalCapital = Math.min(b.maxCapital, b.politicalCapital + 1);
-    return { success: true, message: "The Riverton Children's Hospital gala: the mayor sat at your table. +1 political capital ($" + cost.toFixed(1) + "M, a one-off cost). Next gala: Year " + galaNext() + ", $" + galaCost().toFixed(1) + "M." };
+    return { success: true, message: __LS("The Riverton Children's Hospital gala: the mayor sat at your table. +1 political capital ($") + cost.toFixed(1) + __LS("M, a one-off cost). Next gala: Year ") + galaNext() + ", $" + galaCost().toFixed(1) + "M." };
   }
 
   // ----------------------------------------------------------
@@ -781,38 +781,38 @@ window.Board = (() => {
 
     var speeches = {
       williams: {
-        happy:   ["The dividend programme has been exemplary. Shareholders are well served.", "I am pleased with how you have managed distributions. Keep it up."],
-        neutral: ["The board expects continued commitment to shareholder distributions.", "Dividend discipline remains our top priority."],
-        angry:   ["I am deeply concerned about our dividend policy. This cannot continue.", "Shareholders are not being adequately rewarded. This must change."],
+        happy:   [__LS("The dividend programme has been exemplary. Shareholders are well served."), __LS("I am pleased with how you have managed distributions. Keep it up.")],
+        neutral: [__LS("The board expects continued commitment to shareholder distributions."), __LS("Dividend discipline remains our top priority.")],
+        angry:   [__LS("I am deeply concerned about our dividend policy. This cannot continue."), __LS("Shareholders are not being adequately rewarded. This must change.")],
       },
       chen: {
-        happy:   ["Excellent growth momentum. The portfolio is moving in the right direction.", "This is the kind of aggressive expansion I expect. Well done."],
-        neutral: ["Growth is acceptable but we can do more. The market has opportunities.", "I want to see bolder acquisition strategy going forward."],
-        angry:   ["We are standing still while competitors grow. This is unacceptable.", "Where are the deals? I see cash sitting idle while properties go unsold."],
+        happy:   [__LS("Excellent growth momentum. The portfolio is moving in the right direction."), __LS("This is the kind of aggressive expansion I expect. Well done.")],
+        neutral: [__LS("Growth is acceptable but we can do more. The market has opportunities."), __LS("I want to see bolder acquisition strategy going forward.")],
+        angry:   [__LS("We are standing still while competitors grow. This is unacceptable."), __LS("Where are the deals? I see cash sitting idle while properties go unsold.")],
       },
       okafor: {
-        happy:   ["The balance sheet is in excellent shape. Well managed.", "Risk metrics are within acceptable parameters. I am satisfied."],
-        neutral: ["I am monitoring our leverage closely. Stay disciplined.", "The balance sheet requires careful attention going forward."],
-        angry:   ["Our financial position concerns me greatly.", "I cannot support continued mismanagement of our capital structure."],
+        happy:   [__LS("The balance sheet is in excellent shape. Well managed."), __LS("Risk metrics are within acceptable parameters. I am satisfied.")],
+        neutral: [__LS("I am monitoring our leverage closely. Stay disciplined."), __LS("The balance sheet requires careful attention going forward.")],
+        angry:   [__LS("Our financial position concerns me greatly."), __LS("I cannot support continued mismanagement of our capital structure.")],
       },
       petrova: {
-        happy:   ["Shareholders are being rewarded. The market is responding positively.", "Share price performance has been strong. Investors are pleased."],
-        neutral: ["I expect continued focus on shareholder value creation.", "The market is watching. Do not disappoint investors."],
-        angry:   ["Shareholders are losing patience. The stock performance is embarrassing.", "I am fielding calls from institutional investors. They are not happy."],
+        happy:   [__LS("Shareholders are being rewarded. The market is responding positively."), __LS("Share price performance has been strong. Investors are pleased.")],
+        neutral: [__LS("I expect continued focus on shareholder value creation."), __LS("The market is watching. Do not disappoint investors.")],
+        angry:   [__LS("Shareholders are losing patience. The stock performance is embarrassing."), __LS("I am fielding calls from institutional investors. They are not happy.")],
       },
       hassan: {
-        happy:   ["The portfolio is operationally strong. Occupancy is excellent.", "Properties are performing well. The team has done good work."],
-        neutral: ["I want to see continued attention to occupancy levels.", "Some properties need work. Do not let standards slip."],
-        angry:   ["Occupancy levels are a disgrace. This is a management failure.", "I visited our properties personally. What I saw was not acceptable."],
+        happy:   [__LS("The portfolio is operationally strong. Occupancy is excellent."), __LS("Properties are performing well. The team has done good work.")],
+        neutral: [__LS("I want to see continued attention to occupancy levels."), __LS("Some properties need work. Do not let standards slip.")],
+        angry:   [__LS("Occupancy levels are a disgrace. This is a management failure."), __LS("I visited our properties personally. What I saw was not acceptable.")],
       },
     };
 
-    var tone = attitude >= 7 ? "happy" : attitude >= 4 ? "neutral" : "angry";
-    var pool = speeches[directorId] ? speeches[directorId][tone] : ["No comment."];
+    var tone = attitude >= 7 ? __LS("happy") : attitude >= 4 ? __LS("neutral") : __LS("angry");
+    var pool = speeches[directorId] ? speeches[directorId][tone] : [__LS("No comment.")];
     var intro = pick(pool);
 
     // Add mandate text
-    return intro + " My mandate for Year " + (GameState.meta.year + 1) + ": " + mandate.text;
+    return intro + __LS(" My mandate for Year ") + (GameState.meta.year + 1) + ": " + mandate.text;
   }
 
   // ----------------------------------------------------------
@@ -830,7 +830,7 @@ window.Board = (() => {
     var inversePressure = Math.round((10 - avgAttitude) / 10 * GameState.board.maxPressure);
     GameState.board.pressurePoints = Math.max(0, Math.min(GameState.board.maxPressure, inversePressure));
 
-    var mood = avgAttitude >= 8 ? "pleased" : avgAttitude >= 6 ? "neutral" : avgAttitude >= 4 ? "concerned" : avgAttitude >= 2 ? "angry" : "furious";
+    var mood = avgAttitude >= 8 ? __LS("pleased") : avgAttitude >= 6 ? __LS("neutral") : avgAttitude >= 4 ? __LS("concerned") : avgAttitude >= 2 ? __LS("angry") : __LS("furious");
     GameState.board.mood = mood;
 
     // No game over from quarterly check — only from annual vote
@@ -849,19 +849,19 @@ window.Board = (() => {
     var isTut   = GameState.meta.tutorialYear;
 
     var moodHeadlines = {
-      pleased:   "✅ " + period + " — Strong Results",
-      neutral:   "📋 " + period + " — Steady Quarter",
-      concerned: "⚠️ " + period + " — Challenges Emerging",
-      angry:     "🔴 " + period + " — Board Dissatisfied",
-      furious:   "🚨 " + period + " — Crisis Situation",
+      pleased:   "✅ " + period + __LS(" — Strong Results"),
+      neutral:   "📋 " + period + __LS(" — Steady Quarter"),
+      concerned: "⚠️ " + period + __LS(" — Challenges Emerging"),
+      angry:     "🔴 " + period + __LS(" — Board Dissatisfied"),
+      furious:   "🚨 " + period + __LS(" — Crisis Situation"),
     };
-    var headline = isTut ? "📚 " + period + " — Orientation Year" : (moodHeadlines[boardResult.mood] || "📋 " + period);
+    var headline = isTut ? "📚 " + period + __LS(" — Orientation Year") : (moodHeadlines[boardResult.mood] || "📋 " + period);
 
-    var body = "NOI: $" + fmt(pnl.noi, 1) + "M | FFO: $" + fmt(pnl.ffo, 1) + "M ($" + fmt(ratios.ffoPerShare, 2) + "/share) | Coverage: " + fmt(ratios.dividendCoverage, 2) + "x\n" +
-      "Occupancy: " + fmt(ratios.occupancyPortfolio * 100, 1) + "% | Debt/Assets: " + fmt(ratios.debtToAssets * 100, 1) + "% | Rating: " + credit.rating + "\n" +
-      "Base rate: " + fmt(market.baseInterestRate, 2) + "% | Borrow at: " + fmt(market.baseInterestRate + credit.spread, 2) + "% | Cycle: " + market.cycle + "\n" +
+    var body = __LS("NOI: $") + fmt(pnl.noi, 1) + __LS("M | FFO: $") + fmt(pnl.ffo, 1) + "M ($" + fmt(ratios.ffoPerShare, 2) + __LS("/share) | Coverage: ") + fmt(ratios.dividendCoverage, 2) + "x\n" +
+      __LS("Occupancy: ") + fmt(ratios.occupancyPortfolio * 100, 1) + __LS("% | Debt/Assets: ") + fmt(ratios.debtToAssets * 100, 1) + __LS("% | Rating: ") + credit.rating + "\n" +
+      __LS("Base rate: ") + fmt(market.baseInterestRate, 2) + __LS("% | Borrow at: ") + fmt(market.baseInterestRate + credit.spread, 2) + __LS("% | Cycle: ") + market.cycle + "\n" +
       (quarterResult.maturityMsgs && quarterResult.maturityMsgs.length ? quarterResult.maturityMsgs.join(" ") + "\n" : "") +
-      (isTut ? "\n[ORIENTATION YEAR — Board is watching silently. No firing until Year 2.]" : "");
+      (isTut ? __LS("\n[ORIENTATION YEAR — Board is watching silently. No firing until Year 2.]") : "");
 
     var events = quarterResult.firedEvents || [];
     GameState.eventLog.push({ quarter: GameState.meta.quarter, year: GameState.meta.year, headline: headline, body: body, events: events, pressure: boardResult });
@@ -898,12 +898,12 @@ window.Board = (() => {
       endAssets:      fmt(yearHistory[yearHistory.length-1].totalAssets, 1),
       startDebt:      fmt(priorSnapshot ? priorSnapshot.endDebt : yearHistory[0].totalDebt, 1),
       endDebt:        fmt(yearHistory[yearHistory.length-1].totalDebt, 1),
-      startRating:    priorSnapshot ? priorSnapshot.endRating : (yearHistory[0].creditRating || "BBB"),
+      startRating:    priorSnapshot ? priorSnapshot.endRating : (yearHistory[0].creditRating || __LS("BBB")),
       endRating:      yearHistory[yearHistory.length-1].creditRating || GameState.credit.rating,
       startProps:     priorSnapshot ? priorSnapshot.endProps : 0,
       endProps:       yearHistory[yearHistory.length-1].portfolioSize,
       yearEvents:     GameState.eventLog.filter(function(e) { return e.year === year; }).flatMap(function(e) { return e.events || []; }).slice(0, 5),
-      boardAssessment:{ letter: "The board will convene at the annual meeting to review Year " + year + " performance and issue mandates for Year " + (year+1) + "." },
+      boardAssessment:{ letter: __LS("The board will convene at the annual meeting to review Year ") + year + __LS(" performance and issue mandates for Year ") + (year+1) + "." },
       nextYearGoals:  [],
     };
 
@@ -927,7 +927,7 @@ window.Board = (() => {
       pct:        fmt(pct * 100),
       mood:       GameState.board.mood,
       moodLabel:  GameState.board.mood,
-      color:      pct > 0.75 ? "#ef4444" : pct > 0.50 ? "#f59e0b" : "#22c55e",
+      color:      pct > 0.75 ? __LS("#ef4444") : pct > 0.50 ? "#f59e0b" : "#22c55e",
       isTutorial: GameState.meta.tutorialYear,
       hostileCount: hostileCount,
     };
@@ -936,14 +936,14 @@ window.Board = (() => {
   // ----------------------------------------------------------
   // STUBS for compatibility
   // ----------------------------------------------------------
-  function assessYear1() { return { letter: "Year 1 orientation complete.", startingPressure: 0, performance: "acceptable" }; }
+  function assessYear1() { return { letter: __LS("Year 1 orientation complete."), startingPressure: 0, performance: __LS("acceptable") }; }
   function setAnnualGoals() { return []; }
   function getTutorialMessage() {
     var msgs = {
-      1: "Welcome. Focus on growing your portfolio this year. Buy properties, issue some debt.",
-      2: "Your interest coverage needs attention. Check NOI vs interest expense.",
-      3: "Review your debt maturity ladder. Avoid clustering maturities.",
-      4: "Final quarter of Year 1. The annual board meeting happens at year end from Year 2.",
+      1: __LS("Welcome. Focus on growing your portfolio this year. Buy properties, issue some debt."),
+      2: __LS("Your interest coverage needs attention. Check NOI vs interest expense."),
+      3: __LS("Review your debt maturity ladder. Avoid clustering maturities."),
+      4: __LS("Final quarter of Year 1. The annual board meeting happens at year end from Year 2."),
     };
     return msgs[GameState.meta.quarter] || "";
   }

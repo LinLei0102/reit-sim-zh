@@ -18,21 +18,21 @@ window.MAP = (() => {
   // 2.0: 50% bigger (Alexander: they are the key data points)
   const TIER_W = { tier1:60, tier2:46, suburban:36 };
 
-  let mode = 'owner', labels = true;   // round 38: labels on by default
+  let mode = __LS('owner'), labels = true;   // round 38: labels on by default
   let wrap, card, mapEl;
 
   /* -- marker geometry ----------------------------------------------------- */
   function shape(sector, c) {
-    const S = 'stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"';
+    const S = __LS('stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"');
     if (sector === 'office')
-      return '<rect x="14" y="8" width="12" height="34" rx="1" fill="' + c + '" ' + S + '/>';
+      return __LS('<rect x="14" y="8" width="12" height="34" rx="1" fill="') + c + '" ' + S + '/>';
     if (sector === 'retail')
-      return '<rect x="5" y="27" width="30" height="15" rx="1" fill="' + c + '" ' + S + '/>';
+      return __LS('<rect x="5" y="27" width="30" height="15" rx="1" fill="') + c + '" ' + S + '/>';
     if (sector === 'multifamily')
-      return '<path d="M9,42 L9,25 L20,12 L31,25 L31,42 Z" fill="' + c + '" ' + S + '/>';
-    return '<rect x="5" y="27" width="30" height="15" fill="' + c + '" ' + S + '/>' +
-           '<path d="M5,27 L14,19 L23,27 Z" fill="' + c + '" ' + S + '/>' +
-           '<rect x="26" y="15" width="4" height="12" fill="' + c + '" ' + S + '/>';
+      return __LS('<path d="M9,42 L9,25 L20,12 L31,25 L31,42 Z" fill="') + c + '" ' + S + '/>';
+    return __LS('<rect x="5" y="27" width="30" height="15" fill="') + c + '" ' + S + '/>' +
+           __LS('<path d="M5,27 L14,19 L23,27 Z" fill="') + c + '" ' + S + '/>' +
+           __LS('<rect x="26" y="15" width="4" height="12" fill="') + c + '" ' + S + '/>';
   }
 
   function colourOf(p) {
@@ -45,13 +45,13 @@ window.MAP = (() => {
   function glyph(p) {
     const c = colourOf(p);
     const gold = p.ti === 'tier1'
-      ? '<circle cx="20" cy="43.5" r="2.6" fill="#ecc84b" stroke="#fff" stroke-width="1"/>' : '';
+      ? __LS('<circle cx="20" cy="43.5" r="2.6" fill="#ecc84b" stroke="#fff" stroke-width="1"/>') : '';
     // for sale: a tilted SALE tag instead of a $ badge
     // round 38: a short line under ours and under those for sale (Labels on/off in the map controls)
     const mine = R.isMine(p), tag = labels && (mine || (p.listed && !mine))
-      ? '<span class="mk-lbl' + (mine ? ' own' : ' sale') + '">' + (mine ? R.money(p.v) + ' · ' + R.pct(p.yNow) + ' · ' + p.occ + '%' : 'SALE ' + R.money(p.ask || p.v) + ' · ' + R.pct(p.yNow)) + '</span>' : '';
-    const sale = p.listed && !tag ? '<span class="mk-sale">SALE</span>' : '';
-    return '<svg width="' + TIER_W[p.ti] + '" viewBox="0 0 40 46">' + shape(p.t, c) + gold + '</svg>' + sale + tag;
+      ? __LS('<span class="mk-lbl') + (mine ? __LS(' own') : __LS(' sale')) + '">' + (mine ? R.money(p.v) + ' · ' + R.pct(p.yNow) + ' · ' + p.occ + '%' : __LS('SALE ') + R.money(p.ask || p.v) + ' · ' + R.pct(p.yNow)) + __LS('</span>') : '';
+    const sale = p.listed && !tag ? __LS('<span class="mk-sale">SALE</span>') : '';
+    return __LS('<svg width="') + TIER_W[p.ti] + __LS('" viewBox="0 0 40 46">') + shape(p.t, c) + gold + __LS('</svg>') + sale + tag;
   }
 
   /* -- card ---------------------------------------------------------------- */
@@ -59,14 +59,14 @@ window.MAP = (() => {
     const mr = mapEl.getBoundingClientRect(), br = anchor.getBoundingClientRect();
     let lx = br.left - mr.left + 16, ly = br.top - mr.top - 6;
     if (lx > mr.width - 256) lx = br.left - mr.left - 256;
-    card.style.left = lx + 'px';
-    card.style.top = Math.max(2, ly) + 'px';
-    card.style.display = 'block';
+    card.style.left = lx + __LS('px');
+    card.style.top = Math.max(2, ly) + __LS('px');
+    card.style.display = __LS('block');
   }
   // round 42: cards open after the mouse rests on a marker (0.45 s), never on a quick pass
   let hoverT = null;
   const later = fn => { clearTimeout(hoverT); hoverT = setTimeout(fn, 450); };
-  const hide = () => { clearTimeout(hoverT); card.style.display = 'none'; };
+  const hide = () => { clearTimeout(hoverT); card.style.display = __LS('none'); };
 
   function showProperty(p, anchor) {
     const o = OWN()[p.o] || OWN().none;
@@ -74,60 +74,60 @@ window.MAP = (() => {
     /* The action line encodes the whole trading model in one sentence. */
     let act;
     if (R.isMine(p))
-      act = bar('#2f6fb0', p.listed ? 'LISTED AT ' + R.money(p.ask) + ' &mdash; click for details' : 'Click: details, lease up, sell');
+      act = bar(__LS('#2f6fb0'), p.listed ? __LS('LISTED AT ') + R.money(p.ask) + __LS(' &mdash; click for details') : __LS('Click: details, lease up, sell'));
     else if (p.note)
       act = bar('#5a6b7d', R.esc(p.note));
     else if (p.listed)
-      act = bar('#14a85a', 'FOR SALE &mdash; click to buy at ' + R.money(p.ask || p.v));
+      act = bar('#14a85a', __LS('FOR SALE &mdash; click to buy at ') + R.money(p.ask || p.v));
     else if (p.o === 'none')
-      act = bar('#5a6b7d', 'Privately held &mdash; click to make an offer');
+      act = bar('#5a6b7d', __LS('Privately held &mdash; click to make an offer'));
     else if (atWar(p))
-      act = bar('#3a4756', 'Held by ' + o.short + ' &mdash; at war: click for their profile');
+      act = bar('#3a4756', __LS('Held by ') + o.short + __LS(' &mdash; at war: click for their profile'));
     else
-      act = bar('#3a4756', 'Held by ' + o.short + ' &mdash; click to make an offer');
+      act = bar('#3a4756', __LS('Held by ') + o.short + __LS(' &mdash; click to make an offer'));
 
     card.innerHTML =
-      '<div class="cardbox"><div class="chead">' +
-        '<div class="tx"><div class="nm">' + R.esc(p.n) + '</div>' +
-        '<div class="tt">' + R.TN[p.t] + ' &middot; ' + R.TI[p.ti] + '</div></div>' +
-        R.photoImg(p.ph, 'thumb') +
-      '</div><div class="divl"></div><div class="grid">' +
-        row('Owner', '<span style="color:' + o.color + '">' + o.short + '</span>' +
-            (p.jv ? ' &middot; ' + p.jv.mine + '% (JV)' : '')) +
-        row('Est. value', R.money(p.v)) +
-        row(p.atAsk ? 'Cap rate at asking' : 'Cap rate', R.pct(p.cap)) +                          // round 35b: stabilised rent / price
-        row('Yield today', R.pct(p.yNow)) +                                                       // rent collected now / price
-        row('Occupancy', p.occ + '%') +
-        row('Rent if fully let', R.money(p.noi) + ' / yr') +   // round 35b: say what it is
-        row('Tenants', p.count || '—') +
+      __LS('<div class="cardbox"><div class="chead">') +
+        __LS('<div class="tx"><div class="nm">') + R.esc(p.n) + __LS('</div>') +
+        __LS('<div class="tt">') + R.TN[p.t] + __LS(' &middot; ') + R.TI[p.ti] + __LS('</div></div>') +
+        R.photoImg(p.ph, __LS('thumb')) +
+      __LS('</div><div class="divl"></div><div class="grid">') +
+        row(__LS('Owner'), __LS('<span style="color:') + o.color + '">' + o.short + __LS('</span>') +
+            (p.jv ? __LS(' &middot; ') + p.jv.mine + __LS('% (JV)') : '')) +
+        row(__LS('Est. value'), R.money(p.v)) +
+        row(p.atAsk ? __LS('Cap rate at asking') : __LS('Cap rate'), R.pct(p.cap)) +                          // round 35b: stabilised rent / price
+        row(__LS('Yield today'), R.pct(p.yNow)) +                                                       // rent collected now / price
+        row(__LS('Occupancy'), p.occ + '%') +
+        row(__LS('Rent if fully let'), R.money(p.noi) + __LS(' / yr')) +   // round 35b: say what it is
+        row(__LS('Tenants'), p.count || '—') +
         (p.tenants && p.tenants.length === 1 && !p.tenants[0].vacant && (p._raw.lease || {}).type === 'single'
-          ? row('Occupier', R.esc(p.tenants[0].name) +
-                (p.tenants[0].coverage != null ? ' &middot; ' + p.tenants[0].coverage.toFixed(1) + 'x' : ''))
+          ? row(__LS('Occupier'), R.esc(p.tenants[0].name) +
+                (p.tenants[0].coverage != null ? __LS(' &middot; ') + p.tenants[0].coverage.toFixed(1) + 'x' : ''))
           : '') +
-      '</div>' + act + '</div>';
+      __LS('</div>') + act + __LS('</div>');
     place(anchor);
   }
 
   /* round 22: Rennick's buildings at war open his profile (the war's weapons live there) */
-  const atWar = p => p.o === 'ren' && window.War && ['war', 'crisis'].indexOf(War.W().stage) > -1;
+  const atWar = p => p.o === 'ren' && window.War && [__LS('war'), __LS('crisis')].indexOf(War.W().stage) > -1;
   function showLot(l, anchor) {
     const rsv = window.Deals && Deals.reserved(l), mine = window.Deals && Deals.D().list.some(d => d.kind === 'lot' && d.lid === l.id && d.stage === 'out');
     card.innerHTML =
-      '<div class="cardbox"><div class="chead">' +
-        '<div class="tx"><div class="nm">' + R.esc(l.name || l.n) + '</div>' +
-        '<div class="tt" style="color:#e69500">VACANT LAND</div></div>' +
-        R.photoImg(l.photo, 'thumb') +
-      '</div><div class="divl"></div><div class="grid">' +
-        row('Zoned for', R.TN[l.zone]) +
-        row('Land + build', '~' + R.money(l.cost)) +
-        row('Status', rsv ? 'Reserved' : mine ? 'Your bid is in' : 'Open for bids') +
-      '</div>' + bar(rsv ? '#7a8796' : '#c8892b', rsv ? '&#128274; RESERVED: THE CHAIRMAN HAS PLANS' : mine ? 'AUCTION CLOSES THIS QUARTER' : 'CLICK TO BID') +
-      '</div>';
+      __LS('<div class="cardbox"><div class="chead">') +
+        __LS('<div class="tx"><div class="nm">') + R.esc(l.name || l.n) + __LS('</div>') +
+        __LS('<div class="tt" style="color:#e69500">VACANT LAND</div></div>') +
+        R.photoImg(l.photo, __LS('thumb')) +
+      __LS('</div><div class="divl"></div><div class="grid">') +
+        row(__LS('Zoned for'), R.TN[l.zone]) +
+        row(__LS('Land + build'), '~' + R.money(l.cost)) +
+        row(__LS('Status'), rsv ? __LS('Reserved') : mine ? __LS('Your bid is in') : __LS('Open for bids')) +
+      __LS('</div>') + bar(rsv ? '#7a8796' : '#c8892b', rsv ? __LS('&#128274; RESERVED: THE CHAIRMAN HAS PLANS') : mine ? __LS('AUCTION CLOSES THIS QUARTER') : __LS('CLICK TO BID')) +
+      __LS('</div>');
     place(anchor);
   }
 
-  const row = (k, v) => '<span class="k">' + k + '</span><span class="v">' + v + '</span>';
-  const bar = (bg, t) => '<div class="cardact" style="background:' + bg + '">' + t + '</div>';
+  const row = (k, v) => __LS('<span class="k">') + k + __LS('</span><span class="v">') + v + __LS('</span>');
+  const bar = (bg, t) => __LS('<div class="cardact" style="background:') + bg + '">' + t + __LS('</div>');
 
   /* -- render -------------------------------------------------------------- */
   function render() {
@@ -143,8 +143,8 @@ window.MAP = (() => {
     const C = R.city();
 
     C.all.forEach(p => {
-      const el = document.createElement('div');
-      el.className = 'mk' + (R.isMine(p) ? ' mine' : '');
+      const el = document.createElement(__LS('div'));
+      el.className = __LS('mk') + (R.isMine(p) ? __LS(' mine') : '');
       el.style.left = p.x + '%';
       el.style.top  = p.y + '%';
       el.dataset.id = p.id;
@@ -170,8 +170,8 @@ window.MAP = (() => {
        properties tab always show the same city. Future lots stay hidden
        until their unlockQuarter — releasing one should feel like news. */
     C.lots.forEach(l => {
-      const el = document.createElement('div');
-      el.className = 'lot';
+      const el = document.createElement(__LS('div'));
+      el.className = __LS('lot');
       el.style.left = l.x + '%';
       el.style.top  = l.y + '%';
       el.dataset.id = l.id;
@@ -187,26 +187,26 @@ window.MAP = (() => {
   }
 
   function legend() {
-    const dot = (c, t) => '<span style="color:' + c + '">&#9679;</span> ' + t;
+    const dot = (c, t) => __LS('<span style="color:') + c + __LS('">&#9679;</span> ') + t;
     const L = {
       owner: Object.keys(OWN()).map(k => dot(OWN()[k].color, OWN()[k].short)).join(' &nbsp;') +
-             '<br><span class="lg-sale">SALE</span> for sale &nbsp;<span style="color:#c8892b">&#9632;</span> development lot',
-      cap:   dot(R.capColor(6.6), 'low') + ' &rarr; ' + dot(R.capColor(10.4), 'high cap rate'),
-      occ:   dot(R.occColor(75), 'low') + ' &rarr; ' + dot(R.occColor(98), 'full occupancy'),
-      val:   dot(R.valColor(20), 'low') + ' &rarr; ' + dot(R.valColor(120), 'high value')
+             __LS('<br><span class="lg-sale">SALE</span> for sale &nbsp;<span style="color:#c8892b">&#9632;</span> development lot'),
+      cap:   dot(R.capColor(6.6), __LS('low')) + __LS(' &rarr; ') + dot(R.capColor(10.4), __LS('high cap rate')),
+      occ:   dot(R.occColor(75), __LS('low')) + __LS(' &rarr; ') + dot(R.occColor(98), __LS('full occupancy')),
+      val:   dot(R.valColor(20), __LS('low')) + __LS(' &rarr; ') + dot(R.valColor(120), __LS('high value'))
     };
     document.getElementById('legend').innerHTML = L[mode];
   }
 
   /* Called when the properties tab says "locate on map". */
   function flash(id) {
-    const el = wrap.querySelector('[data-id="' + id + '"]');
+    const el = wrap.querySelector(__LS('[data-id="') + id + '"]');
     if (!el) return;
-    el.scrollIntoView({ block:'center', behavior:'smooth' });
+    el.scrollIntoView({ block:__LS('center'), behavior:__LS('smooth') });
     let n = 0;
     const t = setInterval(() => {
       el.style.transform = (n % 2)
-        ? 'translate(-50%,-100%) scale(1.6)' : 'translate(-50%,-100%)';
+        ? __LS('translate(-50%,-100%) scale(1.6)') : __LS('translate(-50%,-100%)');
       if (++n > 5) { clearInterval(t); el.style.transform = ''; }
     }, 180);
   }
@@ -231,7 +231,7 @@ window.MAP = (() => {
        but the open card would be left pointing at nothing. */
     window.addEventListener('resize', hide);
     const lb = document.getElementById('map-labels');
-    if (lb) lb.onclick = e => { e.stopPropagation(); labels = !labels; lb.classList.toggle('on', labels); lb.textContent = labels ? 'Labels: on' : 'Labels: off'; render(); };
+    if (lb) lb.onclick = e => { e.stopPropagation(); labels = !labels; lb.classList.toggle('on', labels); lb.textContent = labels ? __LS('Labels: on') : __LS('Labels: off'); render(); };
     render();
   }
 

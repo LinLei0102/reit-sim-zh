@@ -23,18 +23,18 @@
 window.Directors = (() => {
 
   const FADE_Q = 10;                                   // memory fades over ~2.5 years
-  const ALLY = { williams: 'petrova', petrova: 'williams' };
-  const RIVAL = { chen: 'okafor', okafor: 'chen' };
+  const ALLY = { williams: __LS('petrova'), petrova: __LS('williams') };
+  const RIVAL = { chen: __LS('okafor'), okafor: __LS('chen') };
   // 5 out of 10 is neutral, and neutral reads as Content
   // Unhappy and Furious vote against you (meeting.js AGAINST = 3)
-  const LEVELS = [[7.5, 'Delighted', 'lv-5'], [4.75, 'Content', 'lv-4'], [3, 'Uneasy', 'lv-3'], [1.75, 'Unhappy', 'lv-2'], [-1, 'Furious', 'lv-1']];
-  const ROLE = { williams: 'Chairman', chen: 'Growth', okafor: 'Balance sheet', petrova: 'Shareholders', hassan: 'Operations', activist: 'Activist investor',
-                 mansour: 'Operations', grace: 'Sustainability', tex: 'Government affairs', voss: 'Rennick\u2019s nominee' };
+  const LEVELS = [[7.5, __LS('Delighted'), __LS('lv-5')], [4.75, __LS('Content'), __LS('lv-4')], [3, __LS('Uneasy'), __LS('lv-3')], [1.75, __LS('Unhappy'), __LS('lv-2')], [-1, __LS('Furious'), __LS('lv-1')]];
+  const ROLE = { williams: __LS('Chairman'), chen: __LS('Growth'), okafor: __LS('Balance sheet'), petrova: __LS('Shareholders'), hassan: __LS('Operations'), activist: __LS('Activist investor'),
+                 mansour: __LS('Operations'), grace: __LS('Sustainability'), tex: __LS('Government affairs'), voss: __LS('Rennick\u2019s nominee') };
   const RED = {
-    williams: 'a dividend cut', petrova: 'selling more than 10% new shares in a year below 85% of NAV', chen: 'three years without buying a building',
-    okafor: 'a frozen credit line or a broken bank condition', hassan: 'occupancy below 80%',
-    activist: 'selling new shares below NAV',
-    mansour: 'any building below 75% occupancy', grace: 'cancelling a sustainability initiative', tex: 'none: he is your friend', voss: 'none: he answers to Kessler'
+    williams: __LS('a dividend cut'), petrova: __LS('selling more than 10% new shares in a year below 85% of NAV'), chen: __LS('three years without buying a building'),
+    okafor: __LS('a frozen credit line or a broken bank condition'), hassan: __LS('occupancy below 80%'),
+    activist: __LS('selling new shares below NAV'),
+    mansour: __LS('any building below 75% occupancy'), grace: __LS('cancelling a sustainability initiative'), tex: __LS('none: he is your friend'), voss: __LS('none: he answers to Kessler')
   };
   const GRUMPY = { activist: -1.5 };                   // starts sour, stays demanding
   const has = id => (GameState.board.directors || []).some(d => d.id === id);
@@ -53,19 +53,19 @@ window.Directors = (() => {
      chairman) the lead independent director speaks for the board. */
   function chair() {
     const b = GameState.board || {}, ds = b.directors || [];
-    if (b.chair === 'you') return ds.some(d => d.id === 'petrova') ? 'petrova' : (ds.find(d => d.id !== 'tex' && d.id !== 'voss') || ds[0] || {}).id;
+    if (b.chair === 'you') return ds.some(d => d.id === 'petrova') ? __LS('petrova') : (ds.find(d => d.id !== 'tex' && d.id !== 'voss') || ds[0] || {}).id;
     if (b.chair && ds.some(d => d.id === b.chair)) return b.chair;
-    return ds.some(d => d.id === 'williams') ? 'williams' : (ds[0] || {}).id;
+    return ds.some(d => d.id === 'williams') ? __LS('williams') : (ds[0] || {}).id;
   }
   /* A new chair brings a red line of their own in place of Williams's dividend rule. */
   const CHAIR_RED = {
-    okafor:  { text: 'debt above 55% of assets', crossed: () => (GameState.ratios.debtToAssets || 0) > 0.55 },
-    petrova: { text: 'share price below 85% of NAV', crossed: () => pnav() < 0.85 },
-    chen:    { text: 'cash profit per share falling', crossed: () => { const a1 = sumLast(4, 'affoPerShare'), a0 = H().length >= 8 ? sumLast(4, 'affoPerShare', 4) : null; return a1 != null && a0 > 0.1 && a1 < a0; } },
+    okafor:  { text: __LS('debt above 55% of assets'), crossed: () => (GameState.ratios.debtToAssets || 0) > 0.55 },
+    petrova: { text: __LS('share price below 85% of NAV'), crossed: () => pnav() < 0.85 },
+    chen:    { text: __LS('cash profit per share falling'), crossed: () => { const a1 = sumLast(4, __LS('affoPerShare')), a0 = H().length >= 8 ? sumLast(4, __LS('affoPerShare'), 4) : null; return a1 != null && a0 > 0.1 && a1 < a0; } },
   };
   const chairRed = id => GameState.board && GameState.board.chair === id ? CHAIR_RED[id] || null : null;
   const short = id => name(id).replace(/^(Chairman|Director) /, '');
-  const face = id => 'assets/faces/' + id + '.jpg';
+  const face = id => 'assets/faces/' + id + __LS('.jpg');
   const level = a => LEVELS.find(l => a >= l[0]);
 
   function B() {
@@ -78,7 +78,7 @@ window.Directors = (() => {
 
   // -- context ------------------------------------------------------------
   function crisis() {
-    const s = window.Situation && Situation.get ? Situation.get().state : 'stable';
+    const s = window.Situation && Situation.get ? Situation.get().state : __LS('stable');
     const ph = window.Arc && Arc.phase ? Arc.phase() : null;
     return s === 'crisis' || s === 'distress' || ph === 'crisis';
   }
@@ -90,7 +90,7 @@ window.Directors = (() => {
   function remember(id, d, text) {
     if (!id || !d) return;
     const m = B().memory;
-    m.push({ id, d: fmt(d), t: text || 'something you did', q: tq() });
+    m.push({ id, d: fmt(d), t: text || __LS('something you did'), q: tq() });
     while (m.length > 80) m.shift();
   }
   const weight = e => Math.max(0, 1 - (tq() - e.q) / FADE_Q);
@@ -112,131 +112,131 @@ window.Directors = (() => {
   const bondPts = id => { const x = (B().bonds || {})[id]; return x ? Math.max(-2, Math.min(2, x.pts)) : 0; };
   function bondOf(id) {
     const x = (B().bonds || {})[id]; if (!x || Math.abs(x.pts) < 1) return null;
-    return { pts: x.pts, label: x.pts >= 2 ? 'Ally' : x.pts >= 1 ? 'Friendly' : x.pts <= -2 ? 'Enemy' : 'Cold', why: x.why[0] || '' };
+    return { pts: x.pts, label: x.pts >= 2 ? __LS('Ally') : x.pts >= 1 ? __LS('Friendly') : x.pts <= -2 ? __LS('Enemy') : __LS('Cold'), why: x.why[0] || '' };
   }
 
   // -- what each director is judging ----------------------------------------
   /* Returns [{pts, why}] for one director. Thresholds match the scorecard. */
   /* round 46: is a dividend rise forbidden right now? (the bank's freeze, or the government loan) */
-  function divBlocked() { return (window.Revolver && GameState.revolver && Revolver.dividendFrozen()) ? 'the bank' : (window.CfoAid && CfoAid.strings()) ? 'the government loan' : ''; }
+  function divBlocked() { return (window.Revolver && GameState.revolver && Revolver.dividendFrozen()) ? __LS('the bank') : (window.CfoAid && CfoAid.strings()) ? __LS('the government loan') : ''; }
   function judge(id) {
     const G = GameState, r = G.ratios, out = [], cr = crisis();
     const add = (pts, why) => out.push({ pts, why });
     const econ = !!(window.Arc && Arc.phase && Arc.phase() === 'crisis');
     if (id === 'williams') {
-      const d0 = ago(4, 'dividendPerShare') != null ? ago(4, 'dividendPerShare') : (G.board.startYearDividend || G.company.dividendPerShare);
+      const d0 = ago(4, __LS('dividendPerShare')) != null ? ago(4, __LS('dividendPerShare')) : (G.board.startYearDividend || G.company.dividendPerShare);
       const d1 = G.company.dividendPerShare, g = d0 > 0 ? d1 / d0 - 1 : 0, want = williamsTarget();
       const pr = payout(), over = overPaying() > 0;
-      if (B().red.williams) add(-4, 'you cut the dividend');
+      if (B().red.williams) add(-4, __LS('you cut the dividend'));
       else if (over) {
         // round 21: he loves a good dividend, not at the cost of survival. Growth earns little while it is not earned.
-        if (g > 0.005) add(0.5, 'dividend up ' + pct(g) + ' in a year, but not paid from profit');
+        if (g > 0.005) add(0.5, __LS('dividend up ') + pct(g) + __LS(' in a year, but not paid from profit'));
         add(-Math.min(5, overPaying() * (pr >= 2 ? 1 : 0.6)),   // twice what we earn: a point a quarter; a little over: slower
-           'dividend ' + (pr >= 9 ? 'with no cash profit behind it' : 'is ' + Math.round(pr * 100) + '% of cash profit') + ': he loves a good dividend, not at the cost of survival');
+           __LS('dividend ') + (pr >= 9 ? __LS('with no cash profit behind it') : __LS('is ') + Math.round(pr * 100) + __LS('% of cash profit')) + __LS(': he loves a good dividend, not at the cost of survival'));
       }
-      else if (d1 < d0 - 0.0005 && cutForgiven()) add(-0.5, GameState._eCut && tq() - GameState._eCut.q <= 5 ? 'you halved the dividend in the crisis, with the board\u2019s blessing' : 'you cut the dividend back to what we earn; he accepts it');
-      else if ((G.meta.totalQuarters || 0) <= 4) add(0, 'no dividend target until after the first meeting');   // round 17: Year 1 is for learning
-      else if (econ && g >= 0) add(0.5, 'you held the dividend through a hard year');   // round 46: only when the ECONOMY is in crisis (it also fired when the company alone was under strain, in a calm market)
-      else if (divBlocked() && g >= -0.0005) add(0.5, 'you held the dividend: ' + divBlocked() + ' forbids a rise');   // round 46: he cannot blame you for a rise you are not allowed to make
-      else if (g >= want) add(2.5, 'dividend up ' + pct(g) + ' in a year (target ' + pct(want) + ')');
-      else if (g > 0.005) add(0.5 + 1.5 * g / want, 'dividend up ' + pct(g) + ' in a year, short of the ' + pct(want) + ' target');
-      else if (cr && g >= -0.0005) add(-0.5, 'no dividend rise this year; he is giving you time while the company is under strain');   // round 46: our own trouble: no praise, a little patience
-      else add(-1.5, 'no dividend rise in a year (target ' + pct(want) + ')');
+      else if (d1 < d0 - 0.0005 && cutForgiven()) add(-0.5, GameState._eCut && tq() - GameState._eCut.q <= 5 ? __LS('you halved the dividend in the crisis, with the board\u2019s blessing') : __LS('you cut the dividend back to what we earn; he accepts it'));
+      else if ((G.meta.totalQuarters || 0) <= 4) add(0, __LS('no dividend target until after the first meeting'));   // round 17: Year 1 is for learning
+      else if (econ && g >= 0) add(0.5, __LS('you held the dividend through a hard year'));   // round 46: only when the ECONOMY is in crisis (it also fired when the company alone was under strain, in a calm market)
+      else if (divBlocked() && g >= -0.0005) add(0.5, __LS('you held the dividend: ') + divBlocked() + __LS(' forbids a rise'));   // round 46: he cannot blame you for a rise you are not allowed to make
+      else if (g >= want) add(2.5, __LS('dividend up ') + pct(g) + __LS(' in a year (target ') + pct(want) + ')');
+      else if (g > 0.005) add(0.5 + 1.5 * g / want, __LS('dividend up ') + pct(g) + __LS(' in a year, short of the ') + pct(want) + __LS(' target'));
+      else if (cr && g >= -0.0005) add(-0.5, __LS('no dividend rise this year; he is giving you time while the company is under strain'));   // round 46: our own trouble: no praise, a little patience
+      else add(-1.5, __LS('no dividend rise in a year (target ') + pct(want) + ')');
     }
     if (id === 'petrova') {
       const y = ytd();
-      if (y) { const gap = y.you - y.sector; add(Math.max(-3, Math.min(3, gap * 100 / 4)), 'total return ' + pct(y.you, 1) + ' vs ' + (y.bench === 'rivals' ? 'the rivals’ ' : 'the sector’s ') + pct(y.sector, 1) + ' (' + y.label + ')'); }
+      if (y) { const gap = y.you - y.sector; add(Math.max(-3, Math.min(3, gap * 100 / 4)), __LS('total return ') + pct(y.you, 1) + __LS(' vs ') + (y.bench === 'rivals' ? __LS('the rivals’ ') : __LS('the sector’s ')) + pct(y.sector, 1) + ' (' + y.label + ')'); }
       const dil = dilution();
-      if (overPaying() >= 2) { const pr = payout(); add(-Math.min(3, 0.6 * (overPaying() - 1)), 'dividend ' + (pr >= 9 ? 'with no cash profit behind it' : Math.round(pr * 100) + '% of cash profit') + ': investors price it as a one-off'); }
+      if (overPaying() >= 2) { const pr = payout(); add(-Math.min(3, 0.6 * (overPaying() - 1)), __LS('dividend ') + (pr >= 9 ? __LS('with no cash profit behind it') : Math.round(pr * 100) + __LS('% of cash profit')) + __LS(': investors price it as a one-off')); }
       // round 35: her line is cheap shares (below 85% of NAV); shares that bought buildings, once explained, she accepts
-      if (B().red.petrova) add(-3, 'you sold ' + pct(cheapDilution()) + ' new shares below 85% of NAV in a year');
-      else if (dil > 0.01 && !(B().explainedQ && tq() - B().explainedQ < 4)) add(-1, 'you sold ' + pct(dil) + ' new shares');
+      if (B().red.petrova) add(-3, __LS('you sold ') + pct(cheapDilution()) + __LS(' new shares below 85% of NAV in a year'));
+      else if (dil > 0.01 && !(B().explainedQ && tq() - B().explainedQ < 4)) add(-1, __LS('you sold ') + pct(dil) + __LS(' new shares'));
     }
     if (id === 'chen') {
       // two full years of history, and a real base: early quarters make silly percentages
-      const a1 = sumLast(4, 'affoPerShare'), a0 = H().length >= 8 ? sumLast(4, 'affoPerShare', 4) : null;
+      const a1 = sumLast(4, __LS('affoPerShare')), a0 = H().length >= 8 ? sumLast(4, __LS('affoPerShare'), 4) : null;
       if (a1 != null && a0 && a0 > 0.1) {
         const g = a1 / a0 - 1;
-        if (a1 <= 0) add(-1.5, 'cash profit per share fell below zero');
-        else add(g > 0.08 ? 2 : g > 0.03 ? 1 : g >= -0.03 ? 0 : -1.5, 'cash profit per share ' + pct(g) + ' in a year');
+        if (a1 <= 0) add(-1.5, __LS('cash profit per share fell below zero'));
+        else add(g > 0.08 ? 2 : g > 0.03 ? 1 : g >= -0.03 ? 0 : -1.5, __LS('cash profit per share ') + pct(g) + __LS(' in a year'));
       }
       const n = buysIn(4);
       const sk = shrink();
-      if (sk > 0.15) add(-Math.min(4, sk * 10), 'sold ' + Math.round(sk * 100) + '% more of the portfolio than you bought in two years: a landlord, not a piggy bank');
-      if (B().red.chen) add(-2.5, 'no building bought in three years');
-      else if (n > 0) add(Math.min(2, n), n + ' building' + (n > 1 ? 's' : '') + ' bought in a year');
-      else add(cr ? -1.5 : -0.5, cr ? 'no buying in a crisis, when prices are lowest' : 'no building bought this year');
+      if (sk > 0.15) add(-Math.min(4, sk * 10), __LS('sold ') + Math.round(sk * 100) + __LS('% more of the portfolio than you bought in two years: a landlord, not a piggy bank'));
+      if (B().red.chen) add(-2.5, __LS('no building bought in three years'));
+      else if (n > 0) add(Math.min(2, n), n + __LS(' building') + (n > 1 ? 's' : '') + __LS(' bought in a year'));
+      else add(cr ? -1.5 : -0.5, cr ? __LS('no buying in a crisis, when prices are lowest') : __LS('no building bought this year'));
     }
     if (id === 'okafor') {
       // round 18: borrowing to buy good buildings is fine; he worries above 55% (50% in a crisis), with the bond covenant at 60%
       // round 34: one line, 55%, crisis or not. Above it he wants a step a year (his demand: 3 points down), not a miracle.
       const d2a = r.debtToAssets || 0, cov = r.interestCoverage || 9, T = okaforTarget(), D = Math.round(d2a * 100);
-      const was = ago(4, 'debtToAssets'), falling = was != null && was > d2a + 0.01;
-      if (d2a < 0.40) add(1.5, 'debt at ' + D + '% of assets');
-      else if (d2a < 0.50) add(0.5, 'debt at ' + D + '% of assets');
-      else if (d2a <= OK_LINE + 0.005) add(0, 'debt at ' + D + '% of assets, close to his 55% line');
-      else if (d2a <= T + 0.005) add(-0.5, 'debt at ' + D + '%, above his 55% line but on his plan (' + Math.round(T * 100) + '% this year)');
-      else if (falling) add(-1, 'debt at ' + D + '%, above his plan (' + Math.round(T * 100) + '%), but coming down');
-      else add(d2a >= 0.60 ? -2.5 : -1.5, 'debt at ' + D + '% of assets and not coming down (his line is 55%' + (T > OK_LINE ? ', ' + Math.round(T * 100) + '% this year' : '') + ')');
-      add(cov > 3 ? 1 : cov >= 2 ? 0 : cov >= 1.5 ? -1 : -2, 'interest cover ' + cov.toFixed(1) + 'x');
+      const was = ago(4, __LS('debtToAssets')), falling = was != null && was > d2a + 0.01;
+      if (d2a < 0.40) add(1.5, __LS('debt at ') + D + __LS('% of assets'));
+      else if (d2a < 0.50) add(0.5, __LS('debt at ') + D + __LS('% of assets'));
+      else if (d2a <= OK_LINE + 0.005) add(0, __LS('debt at ') + D + __LS('% of assets, close to his 55% line'));
+      else if (d2a <= T + 0.005) add(-0.5, __LS('debt at ') + D + __LS('%, above his 55% line but on his plan (') + Math.round(T * 100) + __LS('% this year)'));
+      else if (falling) add(-1, __LS('debt at ') + D + __LS('%, above his plan (') + Math.round(T * 100) + __LS('%), but coming down'));
+      else add(d2a >= 0.60 ? -2.5 : -1.5, __LS('debt at ') + D + __LS('% of assets and not coming down (his line is 55%') + (T > OK_LINE ? ', ' + Math.round(T * 100) + __LS('% this year') : '') + ')');
+      add(cov > 3 ? 1 : cov >= 2 ? 0 : cov >= 1.5 ? -1 : -2, __LS('interest cover ') + cov.toFixed(1) + 'x');
       // round 19: unsecured notes. He wants them gone within a year.
       const uns = (G.debtTranches || []).filter(t => t.unsecured), U = uns.reduce((a, t) => a + t.amount, 0);
       if (U > 0) {
         const oldest = Math.min.apply(null, uns.map(t => t.issuedQ || tq()));
-        add(tq() - oldest >= 4 ? -4 : -2.5, '$' + U.toFixed(0) + 'M of unsecured notes' + (tq() - oldest >= 4 ? ', still out after a year' : ': he wants them repaid within a year'));
+        add(tq() - oldest >= 4 ? -4 : -2.5, '$' + U.toFixed(0) + __LS('M of unsecured notes') + (tq() - oldest >= 4 ? __LS(', still out after a year') : __LS(': he wants them repaid within a year')));
       }
       const R = G.revolver;
-      if (B().red.okafor) add(-3, 'your credit line is frozen');
-      else if (R && Math.max(0, -G.balance.cash) > R.limit * 0.75) add(-1, 'credit line ' + Math.round(-G.balance.cash / R.limit * 100) + '% used');
+      if (B().red.okafor) add(-3, __LS('your credit line is frozen'));
+      else if (R && Math.max(0, -G.balance.cash) > R.limit * 0.75) add(-1, __LS('credit line ') + Math.round(-G.balance.cash / R.limit * 100) + __LS('% used'));
     }
     if (id === 'hassan') {
       const o = r.occupancyPortfolio || 0;
-      add(o >= 0.92 ? 2 : o >= 0.89 ? 1 : o >= 0.86 ? 0 : o >= 0.83 ? -1 : o >= 0.80 ? -2 : -3, 'occupancy ' + (o * 100).toFixed(0) + '% (target 86%)');
+      add(o >= 0.92 ? 2 : o >= 0.89 ? 1 : o >= 0.86 ? 0 : o >= 0.83 ? -1 : o >= 0.80 ? -2 : -3, __LS('occupancy ') + (o * 100).toFixed(0) + __LS('% (target 86%)'));
       const sk = shrink();
-      if (sk > 0.15) add(-Math.min(3.5, sk * 8), 'sold ' + Math.round(sk * 100) + '% more of the portfolio than you bought in two years');
+      if (sk > 0.15) add(-Math.min(3.5, sk * 8), __LS('sold ') + Math.round(sk * 100) + __LS('% more of the portfolio than you bought in two years'));
       const worst = G.portfolio.filter(p => !p.underConstruction).sort((a, b) => a.occupancy - b.occupancy)[0];
-      if (worst && worst.occupancy < 0.70 && !(window.Tenants && Tenants.isLocked(worst))) add(-1, worst.name + ' only ' + Math.round(worst.occupancy * 100) + '% let');
+      if (worst && worst.occupancy < 0.70 && !(window.Tenants && Tenants.isLocked(worst))) add(-1, worst.name + __LS(' only ') + Math.round(worst.occupancy * 100) + __LS('% let'));
     }
     if (id === 'activist') {
       const y = ytd(), pn = pnav();
-      if (y) { const gap = y.you - y.sector; add(Math.max(-3, Math.min(2, gap * 100 / 3)), 'total return ' + pct(y.you, 1) + ' vs the rivals\u2019 ' + pct(y.sector, 1)); }
+      if (y) { const gap = y.you - y.sector; add(Math.max(-3, Math.min(2, gap * 100 / 3)), __LS('total return ') + pct(y.you, 1) + __LS(' vs the rivals\u2019 ') + pct(y.sector, 1)); }
       const w = actWant();
-      add(pn >= w + 0.1 ? 1.5 : pn >= w ? 0.5 : pn >= w - 0.1 ? -1 : -2, 'shares at ' + Math.round(pn * 100) + '% of NAV (wants ' + Math.round(w * 100) + '%, the rivals\u2019 level)');
-      if (B().red.activist) add(-3, 'you sold new shares below NAV');
+      add(pn >= w + 0.1 ? 1.5 : pn >= w ? 0.5 : pn >= w - 0.1 ? -1 : -2, __LS('shares at ') + Math.round(pn * 100) + __LS('% of NAV (wants ') + Math.round(w * 100) + __LS('%, the rivals\u2019 level)'));
+      if (B().red.activist) add(-3, __LS('you sold new shares below NAV'));
       const bb = GameState.company.lastBuybackYear;
-      if (bb && GameState.meta.year - bb <= 1) add(1, 'you bought back shares');
+      if (bb && GameState.meta.year - bb <= 1) add(1, __LS('you bought back shares'));
     }
     if (id === 'mansour') {                                     // Hassan's job, done harder
       const o = r.occupancyPortfolio || 0;
-      add(o >= 0.91 ? 2 : o >= 0.89 ? 1 : o >= 0.87 ? 0 : o >= 0.84 ? -1 : o >= 0.81 ? -2 : -3, 'occupancy ' + (o * 100).toFixed(0) + '% (she wants 87%)');   // round 35: was 90
+      add(o >= 0.91 ? 2 : o >= 0.89 ? 1 : o >= 0.87 ? 0 : o >= 0.84 ? -1 : o >= 0.81 ? -2 : -3, __LS('occupancy ') + (o * 100).toFixed(0) + __LS('% (she wants 87%)'));   // round 35: was 90
       const worst = G.portfolio.filter(p => !p.underConstruction).sort((a, b) => a.occupancy - b.occupancy)[0];
-      if (worst && worst.occupancy < 0.75) add(-1.5, worst.name + ' only ' + Math.round(worst.occupancy * 100) + '% let');
+      if (worst && worst.occupancy < 0.75) add(-1.5, worst.name + __LS(' only ') + Math.round(worst.occupancy * 100) + __LS('% let'));
     }
     if (id === 'grace') {                                      // the ESG score, and whether you back his ideas
       const e = window.Story && Story.esgScore ? Story.esgScore() : 0;
-      add(e >= 70 ? 2 : e >= 60 ? 1 : e >= 40 ? 0 : e >= 25 ? -1 : -2, 'ESG score ' + e + ' (he wants 60)');
-      if (window.Story && Story.esgRefusedRecently && Story.esgRefusedRecently()) add(-1, 'you turned down his last initiative');
-      if (B().red.grace) add(-3, 'you cancelled one of his initiatives');
+      add(e >= 70 ? 2 : e >= 60 ? 1 : e >= 40 ? 0 : e >= 25 ? -1 : -2, __LS('ESG score ') + e + __LS(' (he wants 60)'));
+      if (window.Story && Story.esgRefusedRecently && Story.esgRefusedRecently()) add(-1, __LS('you turned down his last initiative'));
+      if (B().red.grace) add(-3, __LS('you cancelled one of his initiatives'));
     }
     const cr2 = chairRed(id);
-    if (cr2) { if (cr2.crossed()) add(-2.5, 'as chair: ' + cr2.text); else add(0.5, 'as chair: no ' + cr2.text); }
-    if (id === 'tex') add(1.5, 'he owes you his seat');
-    if (id === 'voss') add(-4, 'he works for Kessler');
+    if (cr2) { if (cr2.crossed()) add(-2.5, __LS('as chair: ') + cr2.text); else add(0.5, __LS('as chair: no ') + cr2.text); }
+    if (id === 'tex') add(1.5, __LS('he owes you his seat'));
+    if (id === 'voss') add(-4, __LS('he works for Kessler'));
 
     // their own money (2.0): a director who bought our shares takes the price personally
     // round 11: every director owns shares from the start, so the price is personal for all of them
     const st = stakeOf(id);
     if (st && G.company.sharePrice > 0 && (G.meta.totalQuarters || 0) > 4) {   // round 24: not in the first year; you just arrived
       const ch = G.company.sharePrice / st.avg - 1;
-      if (ch <= -0.10) add(Math.max(-2.5, ch * 8), 'own ' + st.n.toLocaleString() + ' shares, down ' + pct(ch) + ' on cost');
-      else if (ch >= 0.15) add(Math.min(1.5, ch * 5), 'own shares up ' + pct(ch) + ' on cost');
+      if (ch <= -0.10) add(Math.max(-2.5, ch * 8), __LS('own ') + st.n.toLocaleString() + __LS(' shares, down ') + pct(ch) + __LS(' on cost'));
+      else if (ch >= 0.15) add(Math.min(1.5, ch * 5), __LS('own shares up ') + pct(ch) + __LS(' on cost'));
     }
     return out;
   }
   /* -- round 35: a shock you did not cause (events.js, tower.js, the crisis) ------
      For 4 quarters what your NUMBERS do to moods counts half, and directors say
      "not your fault". What you DO is judged as usual. */
-  function shock(why) { const G = GameState; G._shock = { until: tq() + 3, why: why || 'the shock hit us all' }; }
+  function shock(why) { const G = GameState; G._shock = { until: tq() + 3, why: why || __LS('the shock hit us all') }; }
   function shockOn() { const S = GameState._shock; return S && tq() <= S.until ? S.why : null; }
   /* -- round 35: Petrova and new shares ------------------------------------------
      Every share sale is remembered with its price against NAV. Her red line is
@@ -245,10 +245,10 @@ window.Directors = (() => {
     const b = B(), G = GameState; b.issues = b.issues || [];
     b.issues.push({ q: tq(), n, pnav: pn, cash: proceeds || 0 }); while (b.issues.length > 30) b.issues.shift();
     if (pn < 0.85) G.board.cheapIssueThisYear = fmt((G.board.cheapIssueThisYear || 0) + n);
-    if (G.meta.year === 1 && !b.y1warned && pn < 0.85 && window.Inbox && has('petrova')) {
+    if (G.meta.year === 1 && !b.y1warned && pn < 0.85 && window.Inbox && has(__LS('petrova'))) {
       const y1 = b.issues.filter(x => x.q <= 4 && x.pnav < 0.85).reduce((a, x) => a + x.n, 0), base = (b.shares[0] || G.company.sharesOutstanding);
       if (y1 / base > 0.10) { b.y1warned = true;
-        Inbox.message(name('petrova'), ROLE.petrova, 'This year I let it go', 'You sold ' + Math.round(y1 / base * 100) + '% new shares at ' + Math.round(pn * 100) + '% of what our buildings are worth. It is your first year, so I let it go. From next year, more than 10% in a year below 85% of NAV crosses my line. Sell shares when they are dear, not when they are cheap.', face('petrova')); }
+        Inbox.message(name(__LS('petrova')), ROLE.petrova, __LS('This year I let it go'), __LS('You sold ') + Math.round(y1 / base * 100) + __LS('% new shares at ') + Math.round(pn * 100) + __LS('% of what our buildings are worth. It is your first year, so I let it go. From next year, more than 10% in a year below 85% of NAV crosses my line. Sell shares when they are dear, not when they are cheap.'), face(__LS('petrova'))); }
     }
   }
   function cheapDilution() {
@@ -262,7 +262,7 @@ window.Directors = (() => {
     const bought = b.buys.filter(x => tq() - x.q < 4).reduce((a, x) => a + (x.v || 0), 0);
     return raised > 0 && bought >= raised * 0.9;
   }
-  function explainIssue() { B().explainedQ = tq(); remember('petrova', 1.5, 'the new shares bought buildings'); }
+  function explainIssue() { B().explainedQ = tq(); remember(__LS('petrova'), 1.5, __LS('the new shares bought buildings')); }
 
   /* round 34: Okafor's line, and this year's step toward it: the leverage demand from the
      last meeting if there is one, else 55%. */
@@ -296,13 +296,13 @@ window.Directors = (() => {
     if (G.meta.year >= 2 && pr != null && pr > payLine()) { b.uncovQ = (b.uncovQ || 0) + 1; b.uncovLastQ = tq(); }
     else b.uncovQ = Math.max(0, (b.uncovQ || 0) - 2);
     if (!window.Inbox) return;
-    const P = pr == null ? '' : (pr >= 9 ? 'more than' : Math.round(pr * 100) + '% of');
-    if (b.uncovQ === 2 && has('williams'))
-      Inbox.message(name('williams'), ROLE.williams, 'Not at the cost of survival',
-        'I love a good dividend. You know I do. But we are paying out ' + P + ' what we earn, and the difference comes out of the company itself. I want a dividend for the next fifteen years, not a big one for the next two. Bring it back within what we earn, and I will not hold the cut against you.', face('williams'));
-    if (b.uncovQ === 4 && has('petrova'))
-      Inbox.message(name('petrova'), ROLE.petrova, 'The market can count',
-        'Our dividend is ' + P + ' our cash profit. Investors know a payout funded by the company’s own capital when they see one, and they price it that way. It flatters this year and costs us every year after.', face('petrova'));
+    const P = pr == null ? '' : (pr >= 9 ? __LS('more than') : Math.round(pr * 100) + __LS('% of'));
+    if (b.uncovQ === 2 && has(__LS('williams')))
+      Inbox.message(name(__LS('williams')), ROLE.williams, __LS('Not at the cost of survival'),
+        __LS('I love a good dividend. You know I do. But we are paying out ') + P + __LS(' what we earn, and the difference comes out of the company itself. I want a dividend for the next fifteen years, not a big one for the next two. Bring it back within what we earn, and I will not hold the cut against you.'), face(__LS('williams')));
+    if (b.uncovQ === 4 && has(__LS('petrova')))
+      Inbox.message(name(__LS('petrova')), ROLE.petrova, __LS('The market can count'),
+        __LS('Our dividend is ') + P + __LS(' our cash profit. Investors know a payout funded by the company’s own capital when they see one, and they price it that way. It flatters this year and costs us every year after.'), face(__LS('petrova')));
   }
   function shrink() {
     const G = GameState, b = B(), win = q => tq() - q < 8;
@@ -316,10 +316,10 @@ window.Directors = (() => {
     const b = B(), s = shrink();
     if (s > 0.15 && !b.shrinkWarned) {
       b.shrinkWarned = true;
-      if (window.Inbox && has('chen')) Inbox.message(name('chen'), ROLE.chen, 'We are a landlord, not a piggy bank',
-        'In two years we have sold ' + Math.round(s * 100) + '% more of the portfolio than we bought. Every building you sell is rent we never see again. Shareholders can sell their own shares if they want cash. Our job is to grow.', face('chen'));
-      if (window.Inbox && has('hassan')) Inbox.message(name('hassan'), ROLE.hassan, 'Selling the company off',
-        'I spent years getting those buildings full. Now they are going out the door one a quarter. A REIT with no buildings is a bank account with a board. Stop selling.', face('hassan'));
+      if (window.Inbox && has(__LS('chen'))) Inbox.message(name(__LS('chen')), ROLE.chen, __LS('We are a landlord, not a piggy bank'),
+        __LS('In two years we have sold ') + Math.round(s * 100) + __LS('% more of the portfolio than we bought. Every building you sell is rent we never see again. Shareholders can sell their own shares if they want cash. Our job is to grow.'), face(__LS('chen')));
+      if (window.Inbox && has(__LS('hassan'))) Inbox.message(name(__LS('hassan')), ROLE.hassan, __LS('Selling the company off'),
+        __LS('I spent years getting those buildings full. Now they are going out the door one a quarter. A REIT with no buildings is a bank account with a board. Stop selling.'), face(__LS('hassan')));
     }
     if (s < 0.08) b.shrinkWarned = false;
   }
@@ -332,15 +332,15 @@ window.Directors = (() => {
 
   // -- red lines ------------------------------------------------------------
   function redLines() {
-    const G = GameState, r = {}, d0 = ago(4, 'dividendPerShare');
+    const G = GameState, r = {}, d0 = ago(4, __LS('dividendPerShare'));
     r.williams = d0 != null && G.company.dividendPerShare < d0 - 0.0005 && !cutForgiven();
     r.petrova = cheapDilution() > 0.10;                     // round 35: only shares sold below 85% of NAV, from Year 2
     r.chen = G.meta.year >= 4 && tq() - (B().lastBuyQ || 0) >= 12;
     r.okafor = !!(G.revolver && G.revolver.frozen);
     r.hassan = H().length > 0 && (G.ratios.occupancyPortfolio || 1) < 0.80;
-    r.activist = has('activist') && dilution() > 0.02 && pnav() < 0.95;
-    r.mansour = has('mansour') && G.portfolio.some(p => !p.underConstruction && p.occupancy < 0.75);
-    r.grace = has('grace') && !!(window.Story && Story.esgCancelledRecently && Story.esgCancelledRecently());
+    r.activist = has(__LS('activist')) && dilution() > 0.02 && pnav() < 0.95;
+    r.mansour = has(__LS('mansour')) && G.portfolio.some(p => !p.underConstruction && p.occupancy < 0.75);
+    r.grace = has(__LS('grace')) && !!(window.Story && Story.esgCancelledRecently && Story.esgCancelledRecently());
     if (G.meta.year < 2) Object.keys(r).forEach(k => { r[k] = false; });   // round 35: Year 1 is practice: no red lines
     return r;
   }
@@ -357,13 +357,13 @@ window.Directors = (() => {
     // anything that moved a mood directly since last time becomes a memory
     dirs.forEach(d => {
       if (d._shown != null && Math.abs(d.attitude - d._shown) > 0.01)
-        remember(d.id, d.attitude - d._shown, G._attCause && G._attCause[d.id] || 'your recent decisions');
+        remember(d.id, d.attitude - d._shown, G._attCause && G._attCause[d.id] || __LS('your recent decisions'));
     });
     G._attCause = {};
 
     // round 35: the crisis (and the aftershock) is a shock you did not cause: 4 quarters of grace when it starts
     if (!live && window.Arc && Arc.phase) { const ph = Arc.phase(); b.shocked = b.shocked || {};
-      if ((ph === 'crisis' || ph === 'aftershock') && !b.shocked[ph]) { b.shocked[ph] = true; shock(ph === 'crisis' ? 'the crisis hit us all' : 'the second shock hit us all'); } }
+      if ((ph === 'crisis' || ph === 'aftershock') && !b.shocked[ph]) { b.shocked[ph] = true; shock(ph === 'crisis' ? __LS('the crisis hit us all') : __LS('the second shock hit us all')); } }
     // bookkeeping once a quarter: buys, share count, the sector index
     if (!live) {
       const ids = G.portfolio.map(p => p.id);
@@ -378,14 +378,14 @@ window.Directors = (() => {
     // once a year: reputations recover a little while nothing goes wrong
     if (!live && G.meta.quarter === 1 && b._repYear !== G.meta.year) {
       b._repYear = G.meta.year;
-      dirs.forEach(d => { const r0 = REP0[d.id] != null ? REP0[d.id] : 55; if (rep(d.id) < r0) repChange(d.id, Math.min(3, r0 - rep(d.id)), 'a quiet year'); });
+      dirs.forEach(d => { const r0 = REP0[d.id] != null ? REP0[d.id] : 55; if (rep(d.id) < r0) repChange(d.id, Math.min(3, r0 - rep(d.id)), __LS('a quiet year')); });
     }
     if (!G.board.startBoard) G.board.startBoard = dirs.map(d => d.id);
     if (!live) ensureStakes();
 
     // red lines: new breaches are remembered, and flagged
     const red = redLines(), newRed = [];
-    if (!live) Object.keys(red).forEach(id => { if (red[id] && !b.red[id]) { remember(id, -1.5, 'you crossed the line: ' + RED[id]); newRed.push(id); } });
+    if (!live) Object.keys(red).forEach(id => { if (red[id] && !b.red[id]) { remember(id, -1.5, __LS('you crossed the line: ') + RED[id]); newRed.push(id); } });
     if (!live) b.red = red;
 
     // raw mood per director
@@ -404,11 +404,11 @@ window.Directors = (() => {
       // allies move together, rivals pull apart, and that can be the reason they give
       if (ALLY[d.id] && raw[ALLY[d.id]] != null) {
         const s = 0.25 * (raw[ALLY[d.id]] - 5); a += s;
-        if (Math.abs(s) >= 0.4) parts[d.id].push({ pts: s, why: s < 0 ? short(ALLY[d.id]) + ' is unhappy with you, and they stand together' : short(ALLY[d.id]) + ' is pleased, and they stand together' });
+        if (Math.abs(s) >= 0.4) parts[d.id].push({ pts: s, why: s < 0 ? short(ALLY[d.id]) + __LS(' is unhappy with you, and they stand together') : short(ALLY[d.id]) + __LS(' is pleased, and they stand together') });
       }
       if (RIVAL[d.id] && raw[RIVAL[d.id]] != null) {
         const s = -0.15 * (raw[RIVAL[d.id]] - 5); a += s;
-        if (Math.abs(s) >= 0.4) parts[d.id].push({ pts: s, why: s < 0 ? 'you are giving ' + short(RIVAL[d.id]) + ' too much of what he wants' : 'you are not indulging ' + short(RIVAL[d.id]) });
+        if (Math.abs(s) >= 0.4) parts[d.id].push({ pts: s, why: s < 0 ? __LS('you are giving ') + short(RIVAL[d.id]) + __LS(' too much of what he wants') : __LS('you are not indulging ') + short(RIVAL[d.id]) });
       }
       a = Math.max(0, Math.min(10, fmt(a)));
       if (!isFinite(a)) a = isFinite(d.attitude) ? d.attitude : 5;   // round 22: a bad number upstream must not break the board
@@ -421,18 +421,18 @@ window.Directors = (() => {
       const j = parts[d.id].filter(x => same(x.pts)).sort((x, y) => down ? x.pts - y.pts : y.pts - x.pts);
       const mem = memories(d.id).filter(e => same(e.d))[0];
       b.causeKind = b.causeKind || {};   // round 43: a number on the scorecard, or something you did
-      b.causeKind[d.id] = (j[0] && Math.abs(j[0].pts) >= 0.5) ? 'metric' : (mem && Math.abs(mem.d) >= 0.5 ? 'memory' : 'metric');
-      b.causes[d.id] = (j[0] && Math.abs(j[0].pts) >= 0.5) ? (j[0].pts < 0 && shockOn() ? 'not your fault, ' + shockOn() + ', but ' + j[0].why : j[0].why)
+      b.causeKind[d.id] = (j[0] && Math.abs(j[0].pts) >= 0.5) ? __LS('metric') : (mem && Math.abs(mem.d) >= 0.5 ? __LS('memory') : __LS('metric'));
+      b.causes[d.id] = (j[0] && Math.abs(j[0].pts) >= 0.5) ? (j[0].pts < 0 && shockOn() ? __LS('not your fault, ') + shockOn() + __LS(', but ') + j[0].why : j[0].why)
                      : mem && Math.abs(mem.d) >= 0.5 ? mem.t
-                     : a >= 4.75 ? 'no complaints for now' : (j[0] ? j[0].why : 'no complaints for now');
+                     : a >= 4.75 ? __LS('no complaints for now') : (j[0] ? j[0].why : __LS('no complaints for now'));
       /* Worth a letter: a red line; dropping INTO Unhappy/Furious; climbing OUT
          of them, or into Delighted. Each director writes at most once a year
          (red lines excepted), and the inbox gets at most one a quarter. */
       const L0 = level(before), L1 = level(a), bad = L => L[0] < 3, cool = tq() - (b.wrote && b.wrote[d.id] || -99) >= 4;
       if (live) return;                                        // no letters, no history mid-meeting
-      if (newRed.indexOf(d.id) > -1) lines.push({ id: d.id, kind: 'red', size: 9 });
+      if (newRed.indexOf(d.id) > -1) lines.push({ id: d.id, kind: __LS('red'), size: 9 });
       else if (cool && G.meta.totalQuarters > 1 && L0 !== L1 && (bad(L1) && !bad(L0) || bad(L0) && !bad(L1) || L1[1] === 'Delighted'))
-        lines.push({ id: d.id, kind: a > before ? 'up' : 'down', size: Math.abs(a - before) });
+        lines.push({ id: d.id, kind: a > before ? __LS('up') : __LS('down'), size: Math.abs(a - before) });
       b.prev[d.id] = a;
     });
     const out = lines.sort((x, y) => y.size - x.size).slice(0, lines.some(l => l.kind === 'red') ? 2 : 1);
@@ -442,31 +442,31 @@ window.Directors = (() => {
 
   /* Letters from directors, in their own voice, always with the number. */
   const VOICE = {
-    williams: { down: ['I expected a rising dividend. {c}. Fix it before we meet.', 'Shareholders bought us for income. {c}. I notice these things.'],
-                up: ['{c}. That is what this company is for. Keep it coming.', 'Good. {c}. The shareholders noticed, and so did I.'],
-                red: ['You cut the dividend. I will not pretend that is acceptable. We will discuss it at the meeting.'] },
-    petrova: { down: ['{c}. Investors have other places to put their money.', '{c}. I field the calls from our shareholders. Give me something to tell them.'],
-               up: ['{c}. Our shareholders are pleased, which means I am.', 'Nice work. {c}.'],
-               red: ['More than 10% new shares in a year. You are spending our shareholders’ ownership. Stop.'] },
-    chen: { down: ['{c}. Standing still is falling behind.', '{c}. Our rivals are not waiting for us.'],
-            up: ['{c}. This is how a REIT grows. More, please.', 'Good. {c}. Now find the next one.'],
-            red: ['Three years without a single purchase. I did not join this board to watch.'] },
-    okafor: { down: ['{c}. I want a plan for the balance sheet, not a hope.', 'Careful. {c}. This is how companies end up in trouble.'],
-              up: ['{c}. Prudent. Thank you.', 'The balance sheet looks sound: {c}.'],
-              red: ['The bank has frozen our credit line. That is the one thing I asked you never to let happen.'] },
-    hassan: { down: ['{c}. Empty space earns nothing. Fill it.', '{c}. I walked one of our buildings last week. It felt empty.'],
-              up: ['{c}. The buildings are working. Good.', 'Nice. {c}. The tenants are happy, the space is full.'],
-              red: ['Occupancy below 80%. Our buildings are half asleep. This needs your attention now.'] },
-    mansour: { down: ['{c}. Every empty unit is rent we will never see again.', '{c}. I ran stores for twenty years. This would not have survived a Monday.'],
-             up: ['{c}. Now that is a well-let portfolio.', '{c}. Good. Keep the leasing team hungry.'],
-             red: ['A building below 75% occupancy. In my old job, that manager would be gone by Friday.'] },
-    grace: { down: ['{c}. Investors are watching our ESG score, and so am I.', '{c}. I have three initiatives ready. Just say the word.'],
-            up: ['{c}. This is what leadership looks like!', '{c}. The bees send their thanks.'],
-            red: ['You cancelled an initiative behind my back. I am drafting a statement.'] },
-    tex: { down: ['{c}. Even I can\u2019t spin this one, friend.'], up: ['{c}. Nice work. Drinks are on me.'], red: [] },
-    activist: { down: ['{c}. Sterling Park did not buy 5% of this company to watch it drift.', '{c}. I have a 41-page letter about this. I can write a longer one.'],
-                up: ['{c}. Better. Not good. Better.', '{c}. Keep going, and I may stop sending letters.'],
-                red: ['You sold new shares below NAV. You handed our discount to strangers. My fund will vote accordingly.'] },
+    williams: { down: [__LS('I expected a rising dividend. {c}. Fix it before we meet.'), __LS('Shareholders bought us for income. {c}. I notice these things.')],
+                up: [__LS('{c}. That is what this company is for. Keep it coming.'), __LS('Good. {c}. The shareholders noticed, and so did I.')],
+                red: [__LS('You cut the dividend. I will not pretend that is acceptable. We will discuss it at the meeting.')] },
+    petrova: { down: [__LS('{c}. Investors have other places to put their money.'), __LS('{c}. I field the calls from our shareholders. Give me something to tell them.')],
+               up: [__LS('{c}. Our shareholders are pleased, which means I am.'), __LS('Nice work. {c}.')],
+               red: [__LS('More than 10% new shares in a year. You are spending our shareholders’ ownership. Stop.')] },
+    chen: { down: [__LS('{c}. Standing still is falling behind.'), __LS('{c}. Our rivals are not waiting for us.')],
+            up: [__LS('{c}. This is how a REIT grows. More, please.'), __LS('Good. {c}. Now find the next one.')],
+            red: [__LS('Three years without a single purchase. I did not join this board to watch.')] },
+    okafor: { down: [__LS('{c}. I want a plan for the balance sheet, not a hope.'), __LS('Careful. {c}. This is how companies end up in trouble.')],
+              up: [__LS('{c}. Prudent. Thank you.'), __LS('The balance sheet looks sound: {c}.')],
+              red: [__LS('The bank has frozen our credit line. That is the one thing I asked you never to let happen.')] },
+    hassan: { down: [__LS('{c}. Empty space earns nothing. Fill it.'), __LS('{c}. I walked one of our buildings last week. It felt empty.')],
+              up: [__LS('{c}. The buildings are working. Good.'), __LS('Nice. {c}. The tenants are happy, the space is full.')],
+              red: [__LS('Occupancy below 80%. Our buildings are half asleep. This needs your attention now.')] },
+    mansour: { down: [__LS('{c}. Every empty unit is rent we will never see again.'), __LS('{c}. I ran stores for twenty years. This would not have survived a Monday.')],
+             up: [__LS('{c}. Now that is a well-let portfolio.'), __LS('{c}. Good. Keep the leasing team hungry.')],
+             red: [__LS('A building below 75% occupancy. In my old job, that manager would be gone by Friday.')] },
+    grace: { down: [__LS('{c}. Investors are watching our ESG score, and so am I.'), __LS('{c}. I have three initiatives ready. Just say the word.')],
+            up: [__LS('{c}. This is what leadership looks like!'), __LS('{c}. The bees send their thanks.')],
+            red: [__LS('You cancelled an initiative behind my back. I am drafting a statement.')] },
+    tex: { down: [__LS('{c}. Even I can\u2019t spin this one, friend.')], up: [__LS('{c}. Nice work. Drinks are on me.')], red: [] },
+    activist: { down: [__LS('{c}. Sterling Park did not buy 5% of this company to watch it drift.'), __LS('{c}. I have a 41-page letter about this. I can write a longer one.')],
+                up: [__LS('{c}. Better. Not good. Better.'), __LS('{c}. Keep going, and I may stop sending letters.')],
+                red: [__LS('You sold new shares below NAV. You handed our discount to strangers. My fund will vote accordingly.')] },
   };
   function letters(list) {
     if (!window.Inbox) return;
@@ -475,10 +475,10 @@ window.Directors = (() => {
       const c = (B().causes[x.id] || '').replace(/^./, m => m.toUpperCase());
       const body = pool[Math.floor(Math.random() * pool.length)].replace('{c}', c);
       const L = level(GameState.board.directors.find(d => d.id === x.id).attitude);
-      const title = x.kind === 'red' ? 'Line crossed: ' + RED[x.id]
-                  : x.kind === 'up' ? (L[1] === 'Delighted' ? 'Delighted' : 'Less worried')
-                  : (L[1] === 'Furious' ? 'Furious' : 'Not happy');
-      Inbox.message(name(x.id), ROLE[x.id], title, body + (GameState.board.probation && x.kind !== 'up' ? '<br><i>You are on probation. This will weigh at the meeting.</i>' : ''), face(x.id));
+      const title = x.kind === 'red' ? __LS('Line crossed: ') + RED[x.id]
+                  : x.kind === 'up' ? (L[1] === 'Delighted' ? __LS('Delighted') : __LS('Less worried'))
+                  : (L[1] === 'Furious' ? __LS('Furious') : __LS('Not happy'));
+      Inbox.message(name(x.id), ROLE[x.id], title, body + (GameState.board.probation && x.kind !== 'up' ? __LS('<br><i>You are on probation. This will weigh at the meeting.</i>') : ''), face(x.id));
     });
   }
 
@@ -514,7 +514,7 @@ window.Directors = (() => {
     // round 5: the benchmark is the three rivals' average (the sector index was a stand-in)
     const rivals = window.Rivals && G.rivals;
     const sector = rivals ? Rivals.avg(n) : s[s.length - 1].level / s[s.length - 1 - n].level - 1;
-    return { you, sector, label: G.meta.quarter === 1 ? 'last year' : 'this year so far', n, bench: rivals ? 'rivals' : 'sector' };
+    return { you, sector, label: G.meta.quarter === 1 ? __LS('last year') : __LS('this year so far'), n, bench: rivals ? __LS('rivals') : __LS('sector') };
   }
 
   // -- the scorecard: what each director is judging, visible all year -------
@@ -522,32 +522,32 @@ window.Directors = (() => {
     const G = GameState, r = G.ratios, rows = [], cr = crisis(), y = ytd();
     const econ = !!(window.Arc && Arc.phase && Arc.phase() === 'crisis');
     // same base as the Chairman's judgement: 12 months ago, or the start of the year
-    const d0 = ago(4, 'dividendPerShare') != null ? ago(4, 'dividendPerShare') : (G.board.startYearDividend || null),
+    const d0 = ago(4, __LS('dividendPerShare')) != null ? ago(4, __LS('dividendPerShare')) : (G.board.startYearDividend || null),
           d1 = G.company.dividendPerShare, g = d0 > 0 && H().length ? d1 / d0 - 1 : null;
-    const a1 = sumLast(4, 'affoPerShare'), a0 = H().length >= 8 ? sumLast(4, 'affoPerShare', 4) : null, ag = a1 != null && a0 > 0.1 ? a1 / a0 - 1 : null;
+    const a1 = sumLast(4, __LS('affoPerShare')), a0 = H().length >= 8 ? sumLast(4, __LS('affoPerShare'), 4) : null, ag = a1 != null && a0 > 0.1 ? a1 / a0 - 1 : null;
     const d2a = r.debtToAssets || 0, okT = okaforTarget(), cov = r.interestCoverage, occ = r.occupancyPortfolio;
-    rows.push({ id: 'petrova', k: 'Total return, ' + (y ? y.label : 'this year'), v: y ? pct(y.you, 1) : '—', want: y ? (y.bench === 'rivals' ? 'rivals avg ' : 'sector ') + pct(y.sector, 1) : '', ok: y ? y.you >= y.sector - 0.005 : null });
+    rows.push({ id: __LS('petrova'), k: __LS('Total return, ') + (y ? y.label : __LS('this year')), v: y ? pct(y.you, 1) : '—', want: y ? (y.bench === 'rivals' ? __LS('rivals avg ') : __LS('sector ')) + pct(y.sector, 1) : '', ok: y ? y.you >= y.sector - 0.005 : null });
     const y1 = (G.meta.totalQuarters || 0) <= 4;
-    rows.push({ id: 'williams', k: 'Dividend growth, 12 months', v: g == null ? '—' : pct(g, 1), want: y1 ? 'from Year 2' : econ ? 'no cut (crisis)' : divBlocked() ? 'no cut (' + divBlocked() + ' forbids a rise)' : '≥ ' + pct(williamsTarget()), ok: g == null || y1 ? null : econ || divBlocked() ? g >= -0.0005 : g >= williamsTarget() });
+    rows.push({ id: __LS('williams'), k: __LS('Dividend growth, 12 months'), v: g == null ? '—' : pct(g, 1), want: y1 ? __LS('from Year 2') : econ ? __LS('no cut (crisis)') : divBlocked() ? __LS('no cut (') + divBlocked() + __LS(' forbids a rise)') : '≥ ' + pct(williamsTarget()), ok: g == null || y1 ? null : econ || divBlocked() ? g >= -0.0005 : g >= williamsTarget() });
     const pr = payout();
-    if (!y1 && pr != null) { const pv = pr >= 9 ? 'no profit' : Math.round(pr * 100) + '%', pw = '\u2264 ' + Math.round(payLine() * 100) + '%';
-      rows.push({ id: 'williams', k: 'Dividend / cash profit, 12 months', v: pv, want: pw, ok: pr <= payLine() });
-      rows.push({ id: 'petrova', k: 'Dividend / cash profit, 12 months', v: pv, want: pw, ok: pr <= payLine() }); }
+    if (!y1 && pr != null) { const pv = pr >= 9 ? __LS('no profit') : Math.round(pr * 100) + '%', pw = '\u2264 ' + Math.round(payLine() * 100) + '%';
+      rows.push({ id: __LS('williams'), k: __LS('Dividend / cash profit, 12 months'), v: pv, want: pw, ok: pr <= payLine() });
+      rows.push({ id: __LS('petrova'), k: __LS('Dividend / cash profit, 12 months'), v: pv, want: pw, ok: pr <= payLine() }); }
     const sk = shrink();
-    if (sk > 0) ['chen', 'hassan'].forEach(id => rows.push({ id, k: 'Portfolio sold, net of buys, 2 years', v: Math.round(sk * 100) + '%', want: '\u2264 15%', ok: sk <= 0.15 }));
-    rows.push({ id: 'chen', k: 'Cash profit per share growth', v: ag == null ? '—' : pct(ag, 1), want: '≥ +3%', ok: ag == null ? null : ag >= 0.03 });
-    rows.push({ id: 'chen', k: 'Buildings bought, 12 months', v: String(buysIn(4)), want: '≥ 1', ok: G.meta.totalQuarters < 4 ? null : buysIn(4) >= 1 });
-    rows.push({ id: 'okafor', k: 'Debt / assets', v: Math.round(d2a * 100) + '%', want: '\u2264 ' + Math.round(okT * 100) + '%' + (okT > OK_LINE ? ' this year' : ''), ok: H().length ? d2a <= okT + 0.005 : null });
+    if (sk > 0) [__LS('chen'), __LS('hassan')].forEach(id => rows.push({ id, k: __LS('Portfolio sold, net of buys, 2 years'), v: Math.round(sk * 100) + '%', want: '\u2264 15%', ok: sk <= 0.15 }));
+    rows.push({ id: __LS('chen'), k: __LS('Cash profit per share growth'), v: ag == null ? '—' : pct(ag, 1), want: '≥ +3%', ok: ag == null ? null : ag >= 0.03 });
+    rows.push({ id: __LS('chen'), k: __LS('Buildings bought, 12 months'), v: String(buysIn(4)), want: '≥ 1', ok: G.meta.totalQuarters < 4 ? null : buysIn(4) >= 1 });
+    rows.push({ id: __LS('okafor'), k: __LS('Debt / assets'), v: Math.round(d2a * 100) + '%', want: '\u2264 ' + Math.round(okT * 100) + '%' + (okT > OK_LINE ? __LS(' this year') : ''), ok: H().length ? d2a <= okT + 0.005 : null });
     const U0 = (G.debtTranches || []).reduce((t, x) => t + (x.unsecured ? x.amount : 0), 0);
-    if (U0 > 0) rows.push({ id: 'okafor', k: 'Unsecured notes', v: '$' + U0.toFixed(0) + 'M', want: 'none', ok: false });
-    rows.push({ id: 'okafor', k: 'Interest cover', v: cov ? cov.toFixed(1) + 'x' : '—', want: '≥ 2.0x', ok: cov ? cov >= 2 : null });
-    rows.push({ id: 'hassan', k: 'Occupancy', v: occ ? Math.round(occ * 100) + '%' : '—', want: '≥ 86%', ok: occ ? occ >= 0.86 : null });
-    if (has('activist')) rows.push({ id: 'activist', k: 'Share price / NAV', v: Math.round(pnav() * 100) + '%', want: '≥ ' + Math.round(actWant() * 100) + '% (rivals)', ok: H().length ? pnav() >= actWant() : null });
-    rows.push({ id: 'mansour', k: 'Occupancy', v: occ ? Math.round(occ * 100) + '%' : '—', want: '≥ 87%', ok: occ ? occ >= 0.87 : null });
+    if (U0 > 0) rows.push({ id: __LS('okafor'), k: __LS('Unsecured notes'), v: '$' + U0.toFixed(0) + 'M', want: __LS('none'), ok: false });
+    rows.push({ id: __LS('okafor'), k: __LS('Interest cover'), v: cov ? cov.toFixed(1) + 'x' : '—', want: '≥ 2.0x', ok: cov ? cov >= 2 : null });
+    rows.push({ id: __LS('hassan'), k: __LS('Occupancy'), v: occ ? Math.round(occ * 100) + '%' : '—', want: '≥ 86%', ok: occ ? occ >= 0.86 : null });
+    if (has(__LS('activist'))) rows.push({ id: __LS('activist'), k: __LS('Share price / NAV'), v: Math.round(pnav() * 100) + '%', want: '≥ ' + Math.round(actWant() * 100) + __LS('% (rivals)'), ok: H().length ? pnav() >= actWant() : null });
+    rows.push({ id: __LS('mansour'), k: __LS('Occupancy'), v: occ ? Math.round(occ * 100) + '%' : '—', want: '≥ 87%', ok: occ ? occ >= 0.87 : null });
     const esg = window.Story && Story.esgScore ? Story.esgScore() : 0;
-    rows.push({ id: 'grace', k: 'ESG score', v: String(esg), want: '≥ 60', ok: esg >= 60 });
+    rows.push({ id: __LS('grace'), k: __LS('ESG score'), v: String(esg), want: '≥ 60', ok: esg >= 60 });
     const ch = GameState.board.chair, cr3 = ch && CHAIR_RED[ch];
-    if (cr3) rows.push({ id: ch, k: 'The chair\u2019s red line', v: cr3.crossed() ? 'crossed' : 'clear', want: 'no ' + cr3.text, ok: !cr3.crossed() });
+    if (cr3) rows.push({ id: ch, k: __LS('The chair\u2019s red line'), v: cr3.crossed() ? __LS('crossed') : __LS('clear'), want: __LS('no ') + cr3.text, ok: !cr3.crossed() });
     return rows.filter(x => has(x.id));
   }
 
@@ -558,7 +558,7 @@ window.Directors = (() => {
     const a = d.attitude, L = level(a), prev = B().prev[id], b = B();
     const hist = b.hist && b.hist[id];
     return { id, name: name(id), role: ROLE[id], face: face(id), attitude: a, label: L[1], cls: L[2],
-             trend: d._trend || 0, cause: b.causes[id] || '', causeKind: (b.causeKind || {})[id] || 'metric', red: RED[id] + (chairRed(id) ? '; as chair: ' + chairRed(id).text : ''), redNow: !!b.red[id],
+             trend: d._trend || 0, cause: b.causes[id] || '', causeKind: (b.causeKind || {})[id] || __LS('metric'), red: RED[id] + (chairRed(id) ? __LS('; as chair: ') + chairRed(id).text : ''), redNow: !!b.red[id],
              ally: ALLY[id] ? short(ALLY[id]) : null, rival: RIVAL[id] ? short(RIVAL[id]) : null,
              memory: memories(id).map(e => e.t + (e.d > 0 ? ' (+)' : ' (−)')), bond: bondOf(id),
              rep: rep(id), repWhy: (B().repWhy || {})[id] || [], stake: stakeOf(id) };
@@ -634,7 +634,7 @@ window.Directors = (() => {
     if (has(id)) return false;
     b.directors.push({ id, attitude: attitude, mandates: [] });
     B().prev[id] = attitude; rep(id); giveStake(id);
-    logBoard(text || name(id) + ' joined the board.');
+    logBoard(text || name(id) + __LS(' joined the board.'));
     return true;
   }
   function removeDirector(id, text) {
@@ -643,7 +643,7 @@ window.Directors = (() => {
     b.directors = b.directors.filter(d => d.id !== id);
     b.formerly = b.formerly || {}; b.formerly[id] = true;   // round 38: once gone, gone (no re-offers)
     b.activeMandates = (b.activeMandates || []).filter(m => m.directorId !== id);
-    logBoard(text || name(id) + ' left the board.');
+    logBoard(text || name(id) + __LS(' left the board.'));
     return true;
   }
 
@@ -652,13 +652,13 @@ window.Directors = (() => {
   const ACT_FEE_Q = 0.075;                              // ~$0.3M a year: board fees up by a sixth
   function addActivist() {
     const G = GameState, b = G.board;
-    if (has('activist')) return '';
-    addDirector('activist', 3.5, 'Director Marlowe (Sterling Park Capital, activist) joined: a sixth seat.');
+    if (has(__LS('activist'))) return '';
+    addDirector(__LS('activist'), 3.5, __LS('Director Marlowe (Sterling Park Capital, activist) joined: a sixth seat.'));
     b.activist = { since: tq(), feeQ: ACT_FEE_Q };
     G._gaSurcharge = Math.round(((G._gaSurcharge || 0) + ACT_FEE_Q) * 10000) / 10000;
-    remember('activist', -1, 'he thinks management is the discount');
+    remember(__LS('activist'), -1, __LS('he thinks management is the discount'));
     refresh();
-    return 'Director Marlowe of Sterling Park joins the board: six directors now. Board fees up by a sixth (+$' + (ACT_FEE_Q * 4).toFixed(1) + 'M a year).';
+    return __LS('Director Marlowe of Sterling Park joins the board: six directors now. Board fees up by a sixth (+$') + (ACT_FEE_Q * 4).toFixed(1) + __LS('M a year).');
   }
 
   /* Personal moments for the meeting (2.0). A director buys our shares with
@@ -673,7 +673,7 @@ window.Directors = (() => {
       if (!h.start && !h.fee && d && d.attitude < 3 && now - h.q >= 4) {   // round 24: nor their fee shares          // they sell what they bought, not their founding stake
         h.sold = now; const ch = G.company.sharePrice / h.price - 1;
         G.company.sharePrice = fmt(G.company.sharePrice * 0.985);
-        out.push({ id: h.id, kind: 'sold', text: 'I sold my ' + h.n.toLocaleString() + ' shares last week, ' + pct(ch) + ' on what I paid. I couldn\u2019t watch any more.' });
+        out.push({ id: h.id, kind: __LS('sold'), text: __LS('I sold my ') + h.n.toLocaleString() + __LS(' shares last week, ') + pct(ch) + __LS(' on what I paid. I couldn\u2019t watch any more.') });
       }
     });
     /* a buy: only at a really good moment. Cheap against NAV, cheaper than the
@@ -687,9 +687,9 @@ window.Directors = (() => {
       if (cand) {
         const n = 10000, price = G.company.sharePrice;
         b.holdings.push({ id: cand.id, n, price, q: now });
-        if (window.Financials && Financials.capLog) Financials.capLog('director', short(cand.id) + ' bought ' + n.toLocaleString() + ' shares');
-        out.push({ id: cand.id, kind: 'bought', text: 'Something personal. I bought ' + n.toLocaleString() + ' of our shares last week at $' + price.toFixed(2) +
-                   '. We trade at ' + Math.round(pn * 100) + '% of what our buildings are worth, ' + Math.round(-dip * 100) + '% off the high. I hope you make that a good decision.' });
+        if (window.Financials && Financials.capLog) Financials.capLog(__LS('director'), short(cand.id) + __LS(' bought ') + n.toLocaleString() + __LS(' shares'));
+        out.push({ id: cand.id, kind: __LS('bought'), text: __LS('Something personal. I bought ') + n.toLocaleString() + __LS(' of our shares last week at $') + price.toFixed(2) +
+                   __LS('. We trade at ') + Math.round(pn * 100) + __LS('% of what our buildings are worth, ') + Math.round(-dip * 100) + __LS('% off the high. I hope you make that a good decision.') });
       }
     }
     return out;
@@ -699,24 +699,24 @@ window.Directors = (() => {
   function hint() {
     const G = GameState, r = G.ratios, pn = pnav(), list = [];
     const dR = window.Rivals && G.rivals ? Rivals.distressed() : null;
-    if (dR) { const O = (window.PROPERTIES_MASTER && PROPERTIES_MASTER.OWNERS || {})[dR] || {}; list.push({ id: 'chen', text: 'I had dinner with a banker. ' + (O.name || 'One of our rivals') + ' is in trouble with its lenders. Their buildings may come cheap this year.' }); }
+    if (dR) { const O = (window.PROPERTIES_MASTER && PROPERTIES_MASTER.OWNERS || {})[dR] || {}; list.push({ id: __LS('chen'), text: __LS('I had dinner with a banker. ') + (O.name || __LS('One of our rivals')) + __LS(' is in trouble with its lenders. Their buildings may come cheap this year.') }); }
     const ph = window.Arc && Arc.phase ? Arc.phase() : null;
-    if (ph === 'warning') list.push({ id: 'okafor', text: 'My contacts at the banks are nervous. They are quietly cutting credit lines. I would not borrow short this year.' });
-    if (ph === 'cheap' && (G.market.baseInterestRate || 3) < 3) list.push({ id: 'okafor', text: 'Money is cheap right now. It will not stay that way. Long fixed-rate debt is worth a look.' });
+    if (ph === 'warning') list.push({ id: __LS('okafor'), text: __LS('My contacts at the banks are nervous. They are quietly cutting credit lines. I would not borrow short this year.') });
+    if (ph === 'cheap' && (G.market.baseInterestRate || 3) < 3) list.push({ id: __LS('okafor'), text: __LS('Money is cheap right now. It will not stay that way. Long fixed-rate debt is worth a look.') });
     /* round 25: Petrova on shares, by band: below 70% of NAV buy back; 70-95% do not
        sell new ones; from 95% new shares are fine if the money goes into buildings.
        She says it only when the band changes, not at every meeting. */
-    const band = pn < 0.70 ? 'buy' : pn < 0.85 ? 'hold' : 'issue', bb = B();   // round 35: 85%, the same line as her red line
+    const band = pn < 0.70 ? __LS('buy') : pn < 0.85 ? __LS('hold') : __LS('issue'), bb = B();   // round 35: 85%, the same line as her red line
     if (bb.petBand !== band) {
       const P = Math.round(pn * 100);
-      list.push({ id: 'petrova', band, text: band === 'buy' ? 'At ' + P + '% of NAV our shares are cheap. I would buy some back: every dollar buys more than a dollar of buildings.'
-        : band === 'hold' ? 'We trade at ' + P + '% of NAV. I would not sell new shares at this discount: it is an expensive way to raise money.'
-        : 'We trade at ' + P + '% of NAV. I do not mind new shares at this price, as long as the money goes into buildings.' });
+      list.push({ id: __LS('petrova'), band, text: band === 'buy' ? __LS('At ') + P + __LS('% of NAV our shares are cheap. I would buy some back: every dollar buys more than a dollar of buildings.')
+        : band === 'hold' ? __LS('We trade at ') + P + __LS('% of NAV. I would not sell new shares at this discount: it is an expensive way to raise money.')
+        : __LS('We trade at ') + P + __LS('% of NAV. I do not mind new shares at this price, as long as the money goes into buildings.') });
     }
     const worst = (G.portfolio || []).filter(p => !p.underConstruction).sort((a, b) => a.occupancy - b.occupancy)[0];
-    if (worst && worst.occupancy < 0.78) list.push({ id: 'hassan', text: 'I drove past ' + worst.name + '. ' + Math.round(worst.occupancy * 100) + '% let, and it looks it. A lease-up drive would pay for itself.' });
-    if (G.balance.cash > Math.max(40, (G.balance.totalAssets || 0) * 0.08)) list.push({ id: 'chen', text: 'We are sitting on $' + Math.round(G.balance.cash) + 'M of cash. Cash earns almost nothing. Buildings earn rent.' });
-    if ((r.interestCoverage || 9) < 2.2) list.push({ id: 'okafor', text: 'Interest cover is ' + (r.interestCoverage || 0).toFixed(1) + 'x. One bad quarter and the rating agencies will notice. I would pay some debt down.' });
+    if (worst && worst.occupancy < 0.78) list.push({ id: __LS('hassan'), text: __LS('I drove past ') + worst.name + '. ' + Math.round(worst.occupancy * 100) + __LS('% let, and it looks it. A lease-up drive would pay for itself.') });
+    if (G.balance.cash > Math.max(40, (G.balance.totalAssets || 0) * 0.08)) list.push({ id: __LS('chen'), text: __LS('We are sitting on $') + Math.round(G.balance.cash) + __LS('M of cash. Cash earns almost nothing. Buildings earn rent.') });
+    if ((r.interestCoverage || 9) < 2.2) list.push({ id: __LS('okafor'), text: __LS('Interest cover is ') + (r.interestCoverage || 0).toFixed(1) + __LS('x. One bad quarter and the rating agencies will notice. I would pay some debt down.') });
     const pool = list.filter(x => has(x.id));
     const pick = pool.length ? (pool.find(x => x.band) || pool[Math.floor(Math.random() * pool.length)]) : null;   // a change in Petrova's advice comes first
     if (pick && pick.band) B().petBand = pick.band;
