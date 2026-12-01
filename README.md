@@ -8,6 +8,8 @@
 
 你在 15 年里经营一家上市房地产投资信托（REIT）：低价借钱、买下收益高于利息的楼、给股东派发持续增长的股息，并且别让现金耗尽。每隔一年，董事会都要就你去留投一次票。多结局。
 
+**在线游玩：<https://linlei0102.github.io/reit-sim-zh/>**（GitHub Pages，桌面浏览器最佳）
+
 > 上游原作：<https://github.com/albanacht/reit-game-2> · 线上版 <https://albanacht.github.io/reit-game-2/> · 本仓库基于 commit `b859627`（"Final BUgs"）。
 > 本仓库是它的**简体中文汉化版**，玩法、数值、美术与代码结构全部沿用原作，仅增加中文语言层与语言切换入口。汉化细节见 [LOCALIZATION-zh.md](LOCALIZATION-zh.md)。
 
