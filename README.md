@@ -125,6 +125,19 @@ node tools/i18n/4-merge.mjs               # 合并译文 → js/i18n-zh.js（缺
 
 新键允许先回退英文上线，再按 `4-merge.mjs` 报出的 id 补译。脚本默认读 `work/` 下的中间产物（语料、分片、白名单），目录结构见 `tools/i18n/README.md`。
 
+### 静态资源压缩
+
+仓库里的 178 张图片做过一次瘦身，原始文件留在本地 `backup/assets-original/`（不进仓库）：
+
+| 处理 | 结果 |
+|---|---|
+| 先跑无损（oxipng / 剥 EXIF / Huffman 重排） | **收益 0%**：上游的 JPEG 已无元数据，PNG 也已优化过 |
+| 改用 JPEG 重编码 q72、progressive、mozjpeg | 12.95 MB → **7.96 MB（-38.6%）**，尺寸不变 |
+| PNG（7 张董事会立绘） | 重新以 zlib 最高级别编码，**像素逐字节一致**（已用 sharp raw 对比校验），143 KB → 96 KB |
+| 目录总计 | `assets/` 13 MB → 8 MB；整站仓库约 26 MB |
+
+这是**有损**的一步（q72），不是"无损压缩"；要更高画质可把 `work/compress.mjs` 的 `Q` 调回 82（-16%）或 90（几乎不省），原图在 `backup/assets-original/` 可直接覆盖回去。
+
 ### 已知限制
 
 * **刻意保留英文**：人名（Gary、Kessler、Jenkins…）、公司名、地名 Riverton、代码标识符、`$1.2M` 这类金额与 `Q1–Q4`/`Y3` 期号。
